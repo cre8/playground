@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 6
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "de",
-            "content": "Um Ihren Anspruch auf den Anwohnerrabatt zu prüfen"
-          },
-          {
-            "lang": "en",
-            "content": "To check your eligibility for the resident discount"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "de",
+          "content": "Um Ihren Anspruch auf den Anwohnerrabatt zu prüfen"
+        },
+        {
+          "lang": "en",
+          "content": "To check your eligibility for the resident discount"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "resident-city",
     "description": "Resident City Verification - Only requests city/locality for residency discount eligibility",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/museum-discount/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/museum-discount/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {
@@ -94,6 +91,13 @@
               "urn:de:eaa:ehrenamtskarte:1"
             ]
           },
+          "claims": [
+            {
+              "path": [
+                "card_id"
+              ]
+            }
+          ],
           "trusted_authorities": [
             {
               "type": "etsi_tl",

@@ -1,15 +1,16 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/ClientConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v4/ClientConfigFile.schema.json",
   "metadata": {
     "generation": 5
   },
   "spec": {
     "clientId": "playground",
-    "secret": "${PLAYGROUND_CLIENT_SECRET}",
+    "secret": "${EUDIPLO_PLAYGROUND__CLIENT_SECRET}",
     "description": "Client for playground.eudi-wallet.org",
     "roles": [
       "presentation:manage",
-      "issuance:offer"
+      "issuance:offer",
+      "keys:manage"
     ]
   }
 }

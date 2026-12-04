@@ -1,25 +1,44 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v2/TrustListConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v3/TrustListConfigFile.schema.json",
   "metadata": {
     "generation": 2
   },
   "spec": {
     "id": "playground-wallet-providers",
     "description": "Wallet providers whose wallet attestations the playground accepts",
+    "profile": "wallet-providers",
     "keyChainId": "570852d7-7e7f-40af-a0e3-a6ebffd75ed0",
     "entities": [
       {
         "type": "external",
-        "providerType": "wallet-provider",
         "issuerCertPem": "MIIDPjCCAuSgAwIBAgIURzO5cW26SCt71utqb+U/a1JgT3AwCgYIKoZIzj0EAwIwVzEZMBcGA1UEAwwQUElEIElzc3VlciBDQSAwMjEtMCsGA1UECgwkRVVESSBXYWxsZXQgUmVmZXJlbmNlIEltcGxlbWVudGF0aW9uMQswCQYDVQQGEwJFVTAeFw0yNjA5MzAxMTAwMDNaFw0yODA5MjkxMTAwMDJaMHcxHzAdBgNVBAMMFldhbGxldCBQcm92aWRlciBQUkQgMDExGDAWBgNVBGEMD0xFSUVVLTEyMzQ1Njc4OTEtMCsGA1UECgwkRVVESSBXYWxsZXQgUmVmZXJlbmNlIEltcGxlbWVudGF0aW9uMQswCQYDVQQGEwJFVTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABE+iZVNAZxufgurCJgub5hi/0EAhryg1LcrTr63eEMk5XoccR97o/JUd4YTV+2lsBjv/+dHI6H9Q+Io1+FUzPnyjggFsMIIBaDAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFEJQUL4QuBDwnURcjb+rEAjuJ9xJMFkGCCsGAQUFBwEBBE0wSzBJBggrBgEFBQcwAoY9aHR0cHM6Ly9wcmVwcm9kLnBraS5ldWRpdy5kZXYvYWlhL1BJRElzc3VlckNBMDItRVUuY2FjZXJ0LnBlbTAuBgNVHSAEJzAlMCMGAyoDBDAcMBoGCCsGAQUFBwIBFg5leGFtcGxlLnBvbGljeTATBgNVHSUEDDAKBggrgQICAAABAjBDBgNVHR8EPDA6MDigNqA0hjJodHRwczovL3ByZXByb2QucGtpLmV1ZGl3LmRldi9jcmwvcGlkX0NBX0VVXzAyLmNybDAdBgNVHQ4EFgQUBhJYl30U413b/5RHpODyiNVgwBEwDgYDVR0PAQH/BAQDAgeAMCMGCCsGAQUFBwEDBBcwFTATBgYEAI5GAQYwCQYHBACL7E4BAjAKBggqhkjOPQQDAgNIADBFAiBvNWkxkjZQJSSKCGA7sEHkwP/hfEouvjydj9dmQu0/CQIhAJl4QlPh3+scGUPJcfduW1NILPr2ZMi9pQ+CyCRcN8l3",
         "revocationCertPem": "MIIDPjCCAuSgAwIBAgIURzO5cW26SCt71utqb+U/a1JgT3AwCgYIKoZIzj0EAwIwVzEZMBcGA1UEAwwQUElEIElzc3VlciBDQSAwMjEtMCsGA1UECgwkRVVESSBXYWxsZXQgUmVmZXJlbmNlIEltcGxlbWVudGF0aW9uMQswCQYDVQQGEwJFVTAeFw0yNjA5MzAxMTAwMDNaFw0yODA5MjkxMTAwMDJaMHcxHzAdBgNVBAMMFldhbGxldCBQcm92aWRlciBQUkQgMDExGDAWBgNVBGEMD0xFSUVVLTEyMzQ1Njc4OTEtMCsGA1UECgwkRVVESSBXYWxsZXQgUmVmZXJlbmNlIEltcGxlbWVudGF0aW9uMQswCQYDVQQGEwJFVTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABE+iZVNAZxufgurCJgub5hi/0EAhryg1LcrTr63eEMk5XoccR97o/JUd4YTV+2lsBjv/+dHI6H9Q+Io1+FUzPnyjggFsMIIBaDAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFEJQUL4QuBDwnURcjb+rEAjuJ9xJMFkGCCsGAQUFBwEBBE0wSzBJBggrBgEFBQcwAoY9aHR0cHM6Ly9wcmVwcm9kLnBraS5ldWRpdy5kZXYvYWlhL1BJRElzc3VlckNBMDItRVUuY2FjZXJ0LnBlbTAuBgNVHSAEJzAlMCMGAyoDBDAcMBoGCCsGAQUFBwIBFg5leGFtcGxlLnBvbGljeTATBgNVHSUEDDAKBggrgQICAAABAjBDBgNVHR8EPDA6MDigNqA0hjJodHRwczovL3ByZXByb2QucGtpLmV1ZGl3LmRldi9jcmwvcGlkX0NBX0VVXzAyLmNybDAdBgNVHQ4EFgQUBhJYl30U413b/5RHpODyiNVgwBEwDgYDVR0PAQH/BAQDAgeAMCMGCCsGAQUFBwEDBBcwFTATBgYEAI5GAQYwCQYHBACL7E4BAjAKBggqhkjOPQQDAgNIADBFAiBvNWkxkjZQJSSKCGA7sEHkwP/hfEouvjydj9dmQu0/CQIhAJl4QlPh3+scGUPJcfduW1NILPr2ZMi9pQ+CyCRcN8l3",
         "info": {
           "name": "EUDI Wallet Reference Implementation (Wallet Provider PRD 01)",
           "lang": "en",
           "contactUri": "no-reply@eudiplo.dev",
-          "website": "https://github.com/cre8/playground/issues"
+          "website": "https://github.com/cre8/playground/issues",
+          "uri": "https://github.com/eu-digital-identity-wallet",
+          "streetAddress": "Not published (demo playground)",
+          "country": "EU",
+          "memberState": "DE"
+        },
+        "walletSolution": {
+          "name": "EUDI Wallet Reference Implementation",
+          "uniqueIdentifier": "urn:eudiplo:playground:wallet-solution:eudi-reference"
         }
       }
-    ]
+    ],
+    "scheme": {
+      "name": "EUDI Wallet Playground wallet providers",
+      "operatorAddress": {
+        "streetAddress": "Not published (demo playground)",
+        "country": "EU",
+        "contactUri": "no-reply@eudiplo.dev",
+        "website": "https://github.com/cre8/playground"
+      },
+      "informationUri": "https://github.com/cre8/playground",
+      "legalNotice": "Demo list of the EUDI Wallet Playground. Not for production use; it carries no legal effect."
+    }
   }
 }

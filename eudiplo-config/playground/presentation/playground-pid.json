@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 5
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "de",
-            "content": "Um ein Bankkonto zu eröffnen"
-          },
-          {
-            "lang": "en",
-            "content": "To open a bank account"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "de",
+          "content": "Um ein Bankkonto zu eröffnen"
+        },
+        {
+          "lang": "en",
+          "content": "To open a bank account"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "playground-pid",
     "description": "Full PID Verification - Complete identity verification for KYC, SIM activation, and similar use cases",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/bank-onboarding/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/bank-onboarding/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {

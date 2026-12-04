@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 2
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "en",
-            "content": "To let your EUDIMON use move 2 in the battle against Gary"
-          },
-          {
-            "lang": "de",
-            "content": "Damit dein EUDIMON im Kampf gegen Gary Attacke 2 einsetzen kann"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "en",
+          "content": "To let your EUDIMON use move 2 in the battle against Gary"
+        },
+        {
+          "lang": "de",
+          "content": "Damit dein EUDIMON im Kampf gegen Gary Attacke 2 einsetzen kann"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "eudimon-move-2",
     "description": "EUDIMON battle - use move 2: species and nickname to match the EUDIMON in battle, plus move_2",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/eudimon/arena/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/eudimon/arena/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {

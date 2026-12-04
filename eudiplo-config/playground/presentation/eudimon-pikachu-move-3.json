@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 1
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "en",
-            "content": "To let your PIKACHU use move 3 in the battle against Gary"
-          },
-          {
-            "lang": "de",
-            "content": "Damit dein PIKACHU im Kampf gegen Gary Attacke 3 einsetzen kann"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "en",
+          "content": "To let your PIKACHU use move 3 in the battle against Gary"
+        },
+        {
+          "lang": "de",
+          "content": "Damit dein PIKACHU im Kampf gegen Gary Attacke 3 einsetzen kann"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "eudimon-pikachu-move-3",
     "description": "EUDIMON battle - Pikachu uses move 3: species and nickname to match the EUDIMON in battle, plus move_3",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/eudimon/arena/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/eudimon/arena/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {

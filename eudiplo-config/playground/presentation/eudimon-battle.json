@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 4
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "en",
-            "content": "To send your EUDIMON into the battle against Gary"
-          },
-          {
-            "lang": "de",
-            "content": "Um dein EUDIMON in den Kampf gegen Gary zu schicken"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "en",
+          "content": "To send your EUDIMON into the battle against Gary"
+        },
+        {
+          "lang": "de",
+          "content": "Um dein EUDIMON in den Kampf gegen Gary zu schicken"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "eudimon-battle",
     "description": "EUDIMON battle - send out one EUDIMON of any species (DCQL credential_sets): species, nickname and level, no moves",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/eudimon/arena/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/eudimon/arena/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/WebhookEndpointConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v2/WebhookEndpointConfigFile.schema.json",
   "metadata": {
     "generation": 5
   },
@@ -7,7 +7,7 @@
     "id": "notification",
     "name": "Notification Webhook",
     "description": "Receives credential issuance lifecycle events",
-    "url": "${PLAYGROUND_WEBHOOK_NOTIFICATION_URL:http://localhost:8787}",
+    "url": "${EUDIPLO_PLAYGROUND__WEBHOOK_NOTIFICATION_URL:http://localhost:8787}",
     "auth": {
       "type": "none"
     }

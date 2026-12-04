@@ -1,11 +1,12 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v2/TrustListConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v3/TrustListConfigFile.schema.json",
   "metadata": {
     "generation": 6
   },
   "spec": {
     "id": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3",
     "description": "trust list for pid issuance",
+    "profile": "pid-providers",
     "keyChainId": "570852d7-7e7f-40af-a0e3-a6ebffd75ed0",
     "entities": [
       {
@@ -16,7 +17,11 @@
           "name": "PID Provider",
           "lang": "en",
           "contactUri": "no-reply@eudiplo.dev",
-          "website": "https://github.com/cre8/playground/issues"
+          "website": "https://github.com/cre8/playground/issues",
+          "uri": "https://github.com/cre8/playground",
+          "streetAddress": "Not published (demo playground)",
+          "country": "EU",
+          "memberState": "DE"
         }
       }
     ],
@@ -115,6 +120,17 @@
           ]
         }
       ]
+    },
+    "scheme": {
+      "name": "EUDI Wallet Playground PID providers",
+      "operatorAddress": {
+        "streetAddress": "Not published (demo playground)",
+        "country": "EU",
+        "contactUri": "no-reply@eudiplo.dev",
+        "website": "https://github.com/cre8/playground"
+      },
+      "informationUri": "https://github.com/cre8/playground",
+      "legalNotice": "Demo list of the EUDI Wallet Playground. Not for production use; it carries no legal effect."
     }
   }
 }

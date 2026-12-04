@@ -1,10 +1,10 @@
 {
-    "$schema": "https://eudiplo.dev/schemas/v1/TenantConfigFile.schema.json",
-    "metadata": {
-        "generation": 5
-    },
-    "spec": {
-        "name": "Playground",
-        "description": "Showing use cases at playground.eudi-wallet.org"
-    }
+  "$schema": "https://eudiplo.dev/schemas/v5/TenantConfigFile.schema.json",
+  "metadata": {
+    "generation": 5
+  },
+  "spec": {
+    "name": "Playground",
+    "description": "Showing use cases at playground.eudi-wallet.org"
+  }
 }

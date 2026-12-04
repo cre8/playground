@@ -7,7 +7,7 @@
     "id": "claims-provider",
     "name": "Claims Provider",
     "description": "Provides dynamic claim values during credential issuance",
-    "url": "${PLAYGROUND_ATTRIBUTE_PROVIDER_URL:http://localhost:8787/claims}",
+    "url": "${EUDIPLO_PLAYGROUND__ATTRIBUTE_PROVIDER_URL:http://localhost:8787/claims}",
     "auth": {
       "type": "none"
     }

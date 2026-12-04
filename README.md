@@ -97,10 +97,16 @@ The folder name `playground` is the tenant ID.
 
 Secrets are not stored in the repository. The config files reference them as
 `${VAR}` placeholders, which EUDIPLO resolves from its environment during config
-import. All required variables are listed in
-[`eudiplo-config/.env.example`](eudiplo-config/.env.example). Their names start
-with `PLAYGROUND_`, so the tenant can share an EUDIPLO instance with other
-tenants without name clashes.
+import or reads as secret references when it uses them. All required
+variables are listed in [`eudiplo-config/.env.example`](eudiplo-config/.env.example).
+Their names start with `EUDIPLO_PLAYGROUND__`, the prefix of the tenant
+`playground`: EUDIPLO 11.0 lets a tenant name exactly the variables of its
+prefix, without a secret policy, and no other tenant can name them
+([a tenant's variables](https://docs.eudiplo.dev/operate/secret-references#a-tenants-variables)).
+The upstream client secret of the chained authorization server is the one
+exception: it is an operator secret, `PLAYGROUND_CHAINED_AUTH_CLIENT_SECRET`,
+that the instance's `secret-policy.json` grants to the tenant only as that
+client secret toward `https://auth.sandbox.eudi-wallet.org` (a `bound` grant).
 
 `registrar.json` is the exception: EUDIPLO does not resolve placeholders in it yet
 ([EUDIPLO/eudiplo#1087](https://github.com/EUDIPLO/eudiplo/issues/1087)),

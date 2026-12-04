@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 6
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "de",
-            "content": "Um Ihren Abschluss für Ihre Bewerbung zu prüfen"
-          },
-          {
-            "lang": "en",
-            "content": "To verify your diploma for your job application"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "de",
+          "content": "Um Ihren Abschluss für Ihre Bewerbung zu prüfen"
+        },
+        {
+          "lang": "en",
+          "content": "To verify your diploma for your job application"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "diploma",
     "description": "Presentation for verifying a diploma",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/job-portal/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/job-portal/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {
@@ -33,6 +30,28 @@
               "urn:eudi:eaa:university-diploma:1"
             ]
           },
+          "claims": [
+            {
+              "path": [
+                "degree_type"
+              ]
+            },
+            {
+              "path": [
+                "degree_name"
+              ]
+            },
+            {
+              "path": [
+                "issuing_authority"
+              ]
+            },
+            {
+              "path": [
+                "graduation_date"
+              ]
+            }
+          ],
           "trusted_authorities": [
             {
               "type": "etsi_tl",

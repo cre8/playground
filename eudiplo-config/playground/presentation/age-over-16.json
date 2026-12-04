@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 6
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "de",
-            "content": "Um Alkohol zu kaufen"
-          },
-          {
-            "lang": "en",
-            "content": "To buy alcohol"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "de",
+          "content": "Um Alkohol zu kaufen"
+        },
+        {
+          "lang": "en",
+          "content": "To buy alcohol"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "age-over-16",
     "description": "Age Over 16 Verification - Proves user is 16+ without revealing exact birthdate",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/alcohol-shop/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/alcohol-shop/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {

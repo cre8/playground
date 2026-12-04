@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 2
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "de",
-            "content": "Um Sie als Spontanhelfer:in im Krisenfall zu registrieren und Ihre Qualifikation zu prüfen"
-          },
-          {
-            "lang": "en",
-            "content": "To register you as a spontaneous volunteer for crisis response and verify your qualification"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "de",
+          "content": "Um Sie als Spontanhelfer:in im Krisenfall zu registrieren und Ihre Qualifikation zu prüfen"
+        },
+        {
+          "lang": "en",
+          "content": "To register you as a spontaneous volunteer for crisis response and verify your qualification"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "crisis-helper",
     "description": "Crisis helper registration - PID plus a first aid certificate or an Ehrenamtskarte",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/crisis-helper/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/crisis-helper/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {

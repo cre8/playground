@@ -1,28 +1,25 @@
 {
-  "$schema": "https://eudiplo.dev/schemas/v1/PresentationConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
     "generation": 5
   },
   "spec": {
     "registration_cert": {
-      "body": {
-        "purpose": [
-          {
-            "lang": "de",
-            "content": "Um Sie als Lieferant zu registrieren"
-          },
-          {
-            "lang": "en",
-            "content": "To onboard you as a supplier"
-          }
-        ],
-        "privacy_policy": "https://example.com/privacy",
-        "support_uri": "https://example.com/support"
-      }
+      "purpose": [
+        {
+          "lang": "de",
+          "content": "Um Sie als Lieferant zu registrieren"
+        },
+        {
+          "lang": "en",
+          "content": "To onboard you as a supplier"
+        }
+      ],
+      "privacy_policy": "https://example.com/privacy"
     },
     "id": "datev-pid",
     "description": "Present PID and Datev Company credential",
-    "redirectUri": "${PLAYGROUND_URL:https://playground.eudi-wallet.org}/supplier-onboarding/?session={sessionId}",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/supplier-onboarding/?session={sessionId}",
     "dcql_query": {
       "credentials": [
         {
