@@ -73,12 +73,12 @@ function isDcApiEnabled(): boolean {
 function handleSubmit(): void {
   alert(
     '🎓 Application Submitted!\n\n' +
-    'This is a demo application. In a real scenario:\n\n' +
-    '1. Your verified credentials would be securely transmitted to the university\n' +
-    '2. You would receive a confirmation email\n' +
-    '3. The admissions team would review your application\n' +
-    '4. You would be notified of the decision within 2-4 weeks\n\n' +
-    'Thank you for trying the EUDIPLO verification demo!'
+      'This is a demo application. In a real scenario:\n\n' +
+      '1. Your verified credentials would be securely transmitted to the university\n' +
+      '2. You would receive a confirmation email\n' +
+      '3. The admissions team would review your application\n' +
+      '4. You would be notified of the decision within 2-4 weeks\n\n' +
+      'Thank you for trying the EUDIPLO verification demo!'
   );
 }
 
@@ -239,10 +239,12 @@ function updateStatus(status: string, message: string): void {
 }
 
 // Extract all claims from credentials array into a flat object
-function extractCredentialData(credentials?: Array<Record<string, unknown>>): Record<string, unknown> {
+function extractCredentialData(
+  credentials?: Array<Record<string, unknown>>
+): Record<string, unknown> {
   const data: Record<string, unknown> = {};
   if (!credentials) return data;
-  
+
   for (const credential of credentials) {
     const values = credential.values as Array<Record<string, unknown>> | undefined;
     if (values && values.length > 0) {
@@ -306,7 +308,7 @@ function populateSuccessSummary(data: Record<string, unknown>, sessionId?: strin
   // Set degree
   const summaryDegreeEl = document.getElementById('summaryDegree');
   if (summaryDegreeEl) {
-    summaryDegreeEl.textContent = (data.degree_type as string) ?? 'Bachelor\'s Degree';
+    summaryDegreeEl.textContent = (data.degree_type as string) ?? "Bachelor's Degree";
   }
 
   // Set field of study
@@ -362,7 +364,11 @@ function populateSuccessSummary(data: Record<string, unknown>, sessionId?: strin
 }
 
 // Display verification data (Diploma) in the credential display
-function displayVerificationData(data: Record<string, unknown>, isDcApi = false, sessionId?: string): void {
+function displayVerificationData(
+  data: Record<string, unknown>,
+  isDcApi = false,
+  sessionId?: string
+): void {
   // Diploma fields
   const degreeType = data.degree_type ?? 'N/A';
   const degreeName = data.degree_name ?? 'N/A';

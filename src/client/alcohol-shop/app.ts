@@ -41,7 +41,7 @@ function init(): void {
 
   // Setup DC API toggle if available
   setupDcApiToggle();
-  
+
   // Check if returning from wallet with session
   const sessionId = getSessionFromUrl();
   if (sessionId) {
@@ -69,7 +69,9 @@ function isDcApiEnabled(): boolean {
 }
 
 // Extract all claims from credentials array into a flat object
-function extractCredentialData(credentials?: Array<Record<string, unknown>>): Record<string, unknown> {
+function extractCredentialData(
+  credentials?: Array<Record<string, unknown>>
+): Record<string, unknown> {
   const data: Record<string, unknown> = {};
   if (!credentials) return data;
   for (const credential of credentials) {
@@ -86,18 +88,18 @@ function extractCredentialData(credentials?: Array<Record<string, unknown>>): Re
 // Resume an existing session (from redirect)
 async function resumeSession(sessionId: string): Promise<void> {
   _currentSessionId = sessionId;
-  
+
   // Show verification section in processing state
   checkoutSection.classList.add('hidden');
   verificationSection.classList.remove('hidden');
   infoSection.classList.add('hidden');
-  
+
   // Hide QR code and same-device link (we're returning from wallet)
   qrPlaceholder.innerHTML = '<div class="processing-icon">🔄</div>';
   qrPlaceholder.classList.remove('has-qr');
   sameDeviceLink.classList.add('hidden');
   updateStatus('processing', 'Completing verification...');
-  
+
   try {
     // Wait for verification to complete
     const session = await waitForSession(sessionId, {
@@ -109,7 +111,7 @@ async function resumeSession(sessionId: string): Promise<void> {
         }
       },
     });
-    
+
     // Clear session from URL on success
     clearSessionFromUrl();
     showSuccess(session);
@@ -143,7 +145,7 @@ async function handleCheckout(): Promise<void> {
 async function handleQrCodeVerification(): Promise<void> {
   // Build redirect URL with {sessionId} placeholder - backend will replace it
   const redirectUrl = buildRedirectUrl('{sessionId}');
-  
+
   // Create request with redirect URI containing placeholder
   const result = await createVerificationRequest(USE_CASE, redirectUrl);
   _currentSessionId = result.sessionId;
@@ -234,12 +236,12 @@ function handleError(error: unknown): void {
   } else if (error && typeof error === 'object' && 'message' in error) {
     message = String((error as { message: unknown }).message);
   }
-  
+
   // Show verification section with error state
   checkoutSection.classList.add('hidden');
   verificationSection.classList.remove('hidden');
   infoSection.classList.add('hidden');
-  
+
   // Clear QR placeholder and show error
   qrPlaceholder.innerHTML = '<div class="error-icon">⚠️</div>';
   qrPlaceholder.classList.remove('has-qr');

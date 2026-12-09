@@ -47,7 +47,9 @@ const sameDeviceLink = getElement<HTMLDivElement>('sameDeviceLink');
 const statusText = getElement<HTMLParagraphElement>('statusText');
 const registerBtn = getElement<HTMLButtonElement>('registerBtn');
 const registerSecureBtn = getElement<HTMLButtonElement>('registerSecureBtn');
-const registerAnotherBtn = document.getElementById('registerAnotherBtn') as HTMLButtonElement | null;
+const registerAnotherBtn = document.getElementById(
+  'registerAnotherBtn'
+) as HTMLButtonElement | null;
 
 // Transaction code elements
 const txCodeSection = getElement<HTMLElement>('txCodeSection');
@@ -80,7 +82,9 @@ function getSelectedTier(): string {
 // Generate a random member ID
 function generateMemberId(): string {
   const year = new Date().getFullYear();
-  const random = Math.floor(Math.random() * 999999).toString().padStart(6, '0');
+  const random = Math.floor(Math.random() * 999999)
+    .toString()
+    .padStart(6, '0');
   return `FL-${year}-${random}`;
 }
 

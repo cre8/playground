@@ -20,8 +20,7 @@ const STORAGE_VERSION = 2;
 
 /** A wallet request: sending out the EUDIMON, or one move slot */
 export type RequestKind =
-  | { kind: 'send-out'; choice: SendOutChoice }
-  | { kind: 'move'; slot: number };
+  { kind: 'send-out'; choice: SendOutChoice } | { kind: 'move'; slot: number };
 
 export interface LogEntry {
   turn: number;

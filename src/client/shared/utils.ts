@@ -4,7 +4,10 @@
 
 // qrcode-generator library loaded from CDN
 // https://github.com/kazuhikoarase/qrcode-generator
-declare function qrcode(typeNumber: number, errorCorrectionLevel: string): {
+declare function qrcode(
+  typeNumber: number,
+  errorCorrectionLevel: string
+): {
   addData(data: string): void;
   make(): void;
   createImgTag(cellSize?: number, margin?: number): string;
@@ -147,7 +150,7 @@ export async function createIssuanceOffer(
       'preferredAuthServer' in options);
 
   const issuanceOptions: IssuanceOptions = hasIssuanceOptionKeys
-    ? options as IssuanceOptions
+    ? (options as IssuanceOptions)
     : { claims: options as Record<string, unknown> | undefined };
 
   const response = await fetch('/api/issue', {

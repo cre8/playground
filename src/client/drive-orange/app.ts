@@ -37,7 +37,7 @@ function showSection(section: HTMLElement): void {
 function init(): void {
   verifyBtn.addEventListener('click', handleVerify);
   doneBtn?.addEventListener('click', handleDone);
-  
+
   // Check if returning from wallet with session
   const sessionId = getSessionFromUrl();
   if (sessionId) {
@@ -53,7 +53,7 @@ async function resumeSession(sessionId: string): Promise<void> {
   qrCodeDiv.classList.remove('has-qr');
   sameDeviceLink.classList.add('hidden');
   statusText.textContent = 'Almost there... verifying your license';
-  
+
   try {
     const session = await waitForSession(sessionId, {
       onUpdate: (s) => {
@@ -64,7 +64,7 @@ async function resumeSession(sessionId: string): Promise<void> {
         }
       },
     });
-    
+
     clearSessionFromUrl();
     showSuccess(session);
   } catch (error) {
@@ -81,7 +81,7 @@ async function handleVerify(): Promise<void> {
   try {
     // Build redirect URL with {sessionId} placeholder - backend will replace it
     const redirectUrl = buildRedirectUrl('{sessionId}');
-    
+
     // Create request with redirect URI containing placeholder
     const result = await createVerificationRequest(USE_CASE, redirectUrl);
 
@@ -153,7 +153,7 @@ function handleError(error: unknown): void {
   } else if (error && typeof error === 'object' && 'message' in error) {
     message = String((error as { message: unknown }).message);
   }
-  
+
   // Show verification section with error state
   showSection(verificationSection);
   qrCodeDiv.innerHTML = '<div class="error-icon">😬</div>';
@@ -164,7 +164,9 @@ function handleError(error: unknown): void {
 }
 
 // Merge claim values from all presented credentials into one object
-function extractCredentialData(credentials?: Array<Record<string, unknown>>): Record<string, unknown> {
+function extractCredentialData(
+  credentials?: Array<Record<string, unknown>>
+): Record<string, unknown> {
   const data: Record<string, unknown> = {};
   if (!credentials) return data;
   for (const credential of credentials) {
@@ -192,7 +194,6 @@ function showSuccess(session: Session): void {
   const resultsDiv = document.getElementById('verificationResults');
   const p = extractCredentialData(session.credentials);
   if (resultsDiv && Object.keys(p).length > 0) {
-
     const fields = [
       {
         label: 'Driver Name',
@@ -210,7 +211,10 @@ function showSuccess(session: Session): void {
       { label: 'Expiry Date', value: formatDate(p.expiry_date) },
       { label: 'Issuing Authority', value: p.issuing_authority },
       { label: 'Country', value: p.un_distinguishing_sign },
-      { label: 'Session ID', value: `<span style="font-family: monospace; font-size: 0.75rem;">${session.sessionId}</span>` },
+      {
+        label: 'Session ID',
+        value: `<span style="font-family: monospace; font-size: 0.75rem;">${session.sessionId}</span>`,
+      },
     ].filter((f) => f.value);
 
     resultsDiv.innerHTML = fields
@@ -253,7 +257,8 @@ function formatCategories(privileges: unknown): string {
     const codes = privileges
       .map((p) =>
         p && typeof p === 'object'
-          ? (p as Record<string, unknown>).vehicle_category_code || (p as Record<string, unknown>).code
+          ? (p as Record<string, unknown>).vehicle_category_code ||
+            (p as Record<string, unknown>).code
           : p
       )
       .filter((c) => typeof c === 'string' && c.length > 0);

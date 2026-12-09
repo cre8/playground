@@ -46,7 +46,7 @@ function init(): void {
 
   // Setup DC API toggle if available
   setupDcApiToggle();
-  
+
   // Check if returning from wallet with session (same-device redirect)
   const sessionId = getSessionFromUrl();
   if (sessionId) {
@@ -75,10 +75,12 @@ function isDcApiEnabled(): boolean {
 }
 
 // Extract all claims from credentials array into a flat object
-function extractCredentialData(credentials?: Array<Record<string, unknown>>): Record<string, unknown> {
+function extractCredentialData(
+  credentials?: Array<Record<string, unknown>>
+): Record<string, unknown> {
   const data: Record<string, unknown> = {};
   if (!credentials) return data;
-  
+
   for (const credential of credentials) {
     const values = credential.values as Array<Record<string, unknown>> | undefined;
     if (values && values.length > 0) {
@@ -99,7 +101,7 @@ async function resumeSession(sessionId: string, responseCode: string | null = nu
   qrCodeDiv.classList.remove('has-qr');
   sameDeviceLink.classList.add('hidden');
   statusText.textContent = 'Completing verification...';
-  
+
   try {
     const session = await waitForSession(sessionId, {
       onUpdate: (s) => {
@@ -110,7 +112,7 @@ async function resumeSession(sessionId: string, responseCode: string | null = nu
         }
       },
     });
-    
+
     clearSessionFromUrl();
     showSuccess(session, responseCode ? 'same-device' : 'cross-device', responseCode);
   } catch (error) {
@@ -142,7 +144,7 @@ async function handleStart(): Promise<void> {
 async function handleQrCodeVerification(): Promise<void> {
   // Build redirect URL with {sessionId} placeholder - backend will replace it
   const redirectUrl = buildRedirectUrl('{sessionId}');
-  
+
   // Create request with redirect URI containing placeholder
   const result = await createVerificationRequest(USE_CASE, redirectUrl);
 
@@ -222,7 +224,7 @@ function handleError(error: unknown): void {
   } else if (error && typeof error === 'object' && 'message' in error) {
     message = String((error as { message: unknown }).message);
   }
-  
+
   // Show verification section with error state
   showSection(verificationSection);
   qrCodeDiv.innerHTML = '<div class="error-icon">⚠️</div>';
@@ -233,7 +235,11 @@ function handleError(error: unknown): void {
 }
 
 // Show success state
-function showSuccess(session: Session, flowType: FlowType = 'cross-device', responseCode: string | null = null): void {
+function showSuccess(
+  session: Session,
+  flowType: FlowType = 'cross-device',
+  responseCode: string | null = null
+): void {
   showSection(successSection);
 
   // Display verified data
@@ -260,10 +266,16 @@ function showSuccessFromDcApi(result: DcApiResult): void {
 }
 
 // Display verification results in the results div
-function displayVerificationResults(resultsDiv: HTMLElement, p: Record<string, unknown>, flowType: FlowType = 'cross-device', sessionId?: string, responseCode?: string | null): void {
+function displayVerificationResults(
+  resultsDiv: HTMLElement,
+  p: Record<string, unknown>,
+  flowType: FlowType = 'cross-device',
+  sessionId?: string,
+  responseCode?: string | null
+): void {
   // Handle nationality which can be an array (mDOC) or string (SD-JWT VC)
   const nationality = Array.isArray(p.nationality) ? p.nationality.join(', ') : p.nationality;
-  
+
   const fields = [
     {
       label: 'Full Name',
@@ -283,7 +295,10 @@ function displayVerificationResults(resultsDiv: HTMLElement, p: Record<string, u
     case 'same-device':
       fields.push({ label: 'Method', value: 'Same-Device (Redirect)' });
       if (responseCode) {
-        fields.push({ label: 'Response Code', value: `<span style="font-family: monospace; font-size: 0.75rem;">\u2713 ${responseCode.slice(0, 8)}\u2026</span>` });
+        fields.push({
+          label: 'Response Code',
+          value: `<span style="font-family: monospace; font-size: 0.75rem;">\u2713 ${responseCode.slice(0, 8)}\u2026</span>`,
+        });
       }
       break;
     case 'dc-api':
@@ -295,7 +310,10 @@ function displayVerificationResults(resultsDiv: HTMLElement, p: Record<string, u
   }
 
   if (sessionId) {
-    fields.push({ label: 'Session ID', value: `<span style="font-family: monospace; font-size: 0.75rem;">${sessionId}</span>` });
+    fields.push({
+      label: 'Session ID',
+      value: `<span style="font-family: monospace; font-size: 0.75rem;">${sessionId}</span>`,
+    });
   }
 
   resultsDiv.innerHTML = fields

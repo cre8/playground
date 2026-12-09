@@ -43,7 +43,7 @@ function init(): void {
 
   // Setup DC API toggle if available
   setupDcApiToggle();
-  
+
   // Check if returning from wallet with session
   const sessionId = getSessionFromUrl();
   if (sessionId) {
@@ -76,7 +76,7 @@ async function resumeSession(sessionId: string): Promise<void> {
   qrCodeDiv.classList.remove('has-qr');
   sameDeviceLink.classList.add('hidden');
   statusText.textContent = 'Completing verification...';
-  
+
   try {
     const session = await waitForSession(sessionId, {
       onUpdate: (s) => {
@@ -87,7 +87,7 @@ async function resumeSession(sessionId: string): Promise<void> {
         }
       },
     });
-    
+
     clearSessionFromUrl();
     showSuccess(session);
   } catch (error) {
@@ -119,7 +119,7 @@ async function handleActivate(): Promise<void> {
 async function handleQrCodeVerification(): Promise<void> {
   // Build redirect URL with {sessionId} placeholder
   const redirectUrl = buildRedirectUrl('{sessionId}');
-  
+
   // Create verification request
   const result = await createVerificationRequest(USE_CASE, redirectUrl);
 
@@ -199,7 +199,7 @@ function handleError(error: unknown): void {
   } else if (error && typeof error === 'object' && 'message' in error) {
     message = String((error as { message: unknown }).message);
   }
-  
+
   showSection(verificationSection);
   qrCodeDiv.innerHTML = '<div class="error-icon">⚠️</div>';
   qrCodeDiv.classList.remove('has-qr');
@@ -231,7 +231,11 @@ function showSuccessFromDcApi(result: DcApiResult): void {
 }
 
 // Display success content
-function displaySuccessContent(presentation: Record<string, unknown> | undefined, isDcApi: boolean, sessionId?: string): void {
+function displaySuccessContent(
+  presentation: Record<string, unknown> | undefined,
+  isDcApi: boolean,
+  sessionId?: string
+): void {
   // Set activation ID
   const activationIdEl = document.getElementById('activationId');
   if (activationIdEl) {
@@ -242,24 +246,24 @@ function displaySuccessContent(presentation: Record<string, unknown> | undefined
   const verifiedDataEl = document.getElementById('verifiedData');
   if (verifiedDataEl && presentation) {
     verifiedDataEl.innerHTML = '';
-    
+
     // Map of claim keys to English labels
     const labelMap: Record<string, string> = {
-      'family_name': 'Last Name',
-      'given_name': 'First Name',
-      'birth_date': 'Date of Birth',
-      'birthdate': 'Date of Birth',
-      'resident_street': 'Street',
-      'resident_city': 'City',
-      'resident_postal_code': 'Postal Code',
-      'resident_country': 'Country',
-      'nationality': 'Nationality',
-      'age_over_18': 'Over 18 Years',
+      family_name: 'Last Name',
+      given_name: 'First Name',
+      birth_date: 'Date of Birth',
+      birthdate: 'Date of Birth',
+      resident_street: 'Street',
+      resident_city: 'City',
+      resident_postal_code: 'Postal Code',
+      resident_country: 'Country',
+      nationality: 'Nationality',
+      age_over_18: 'Over 18 Years',
     };
 
     // Try to extract claims from presentation
     const claims = extractClaims(presentation);
-    
+
     for (const [key, value] of Object.entries(claims)) {
       const label = labelMap[key];
       if (label && value !== undefined && value !== null) {
@@ -313,17 +317,17 @@ function extractClaims(presentation: Record<string, unknown>): Record<string, un
   if (presentation.given_name || presentation.family_name) {
     return presentation;
   }
-  
+
   // Nested in credentials array
   if (Array.isArray(presentation.credentials) && presentation.credentials.length > 0) {
     return presentation.credentials[0] as Record<string, unknown>;
   }
-  
+
   // Nested in credential object
   if (presentation.credential && typeof presentation.credential === 'object') {
     return presentation.credential as Record<string, unknown>;
   }
-  
+
   return presentation;
 }
 
@@ -332,7 +336,7 @@ function formatValue(key: string, value: unknown): string {
   if (value === null || value === undefined) {
     return '-';
   }
-  
+
   if (key === 'birth_date' || key === 'birthdate') {
     try {
       const date = new Date(String(value));
@@ -343,11 +347,11 @@ function formatValue(key: string, value: unknown): string {
       // Fall through to default
     }
   }
-  
+
   if (key === 'age_over_18') {
     return value ? 'Yes' : 'No';
   }
-  
+
   return String(value);
 }
 

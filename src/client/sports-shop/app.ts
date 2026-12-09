@@ -303,7 +303,11 @@ function showSuccessFromDcApi(result: DcApiResult): void {
 }
 
 // Display membership data in the credential display
-function displayMembershipData(data: Record<string, unknown>, isDcApi = false, sessionId?: string): void {
+function displayMembershipData(
+  data: Record<string, unknown>,
+  isDcApi = false,
+  sessionId?: string
+): void {
   const tier = data.membership_tier ?? 'N/A';
   const organization = data.organization_name ?? 'N/A';
   const validUntil = data.valid_until ?? 'N/A';

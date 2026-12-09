@@ -59,7 +59,9 @@ function isDcApiEnabled(): boolean {
 }
 
 // Extract all claims from credentials array into a flat object
-function extractCredentialData(credentials?: Array<Record<string, unknown>>): Record<string, unknown> {
+function extractCredentialData(
+  credentials?: Array<Record<string, unknown>>
+): Record<string, unknown> {
   const data: Record<string, unknown> = {};
   if (!credentials) return data;
   for (const credential of credentials) {

@@ -66,13 +66,17 @@ function formatDate(isoDate: string): string {
 
 function generateCertificateId(): string {
   const year = new Date().getFullYear();
-  const randomPart = Math.floor(Math.random() * 1_000_000).toString().padStart(6, '0');
+  const randomPart = Math.floor(Math.random() * 1_000_000)
+    .toString()
+    .padStart(6, '0');
   return `EH-${year}-${randomPart}`;
 }
 
 function updateValidUntilPreview(): void {
   const courseDate = courseDateInput.value;
-  validUntilPreview.textContent = courseDate ? formatDate(addYears(courseDate, VALIDITY_YEARS)) : '-';
+  validUntilPreview.textContent = courseDate
+    ? formatDate(addYears(courseDate, VALIDITY_YEARS))
+    : '-';
 }
 
 async function copyTxCode(): Promise<void> {

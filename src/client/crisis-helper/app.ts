@@ -150,7 +150,9 @@ async function handleVerify(): Promise<void> {
       qrPlaceholder.innerHTML = '<div class="processing-icon">🔐</div>';
       sameDeviceLink.classList.add('hidden');
       updateStatus('processing', 'Opening wallet...');
-      const result = await verifyWithDcApi(USE_CASE, (status) => updateStatus('processing', status));
+      const result = await verifyWithDcApi(USE_CASE, (status) =>
+        updateStatus('processing', status)
+      );
       displaySessionId(result.sessionId);
       showResult(result.credentials as PresentedCredential[] | undefined, result.sessionId);
     } else {
@@ -233,7 +235,13 @@ function normalizeName(value: unknown): string {
 }
 
 // SD-JWT PID: age_equal_or_over.18 / address.*, mdoc PID: age_over_18 / resident_*
-function readPid(pid: Claims): { givenName: string; familyName: string; isAdult: unknown; postalCode: string; city: string } {
+function readPid(pid: Claims): {
+  givenName: string;
+  familyName: string;
+  isAdult: unknown;
+  postalCode: string;
+  city: string;
+} {
   const ageEqualOrOver = (pid.age_equal_or_over ?? {}) as Claims;
   const address = (pid.address ?? {}) as Claims;
   return {
@@ -269,7 +277,11 @@ function row(label: string, value: string, extra = ''): string {
   `;
 }
 
-function renderQualification(firstAid: Claims | undefined, honorary: Claims | undefined, pidName: string): string {
+function renderQualification(
+  firstAid: Claims | undefined,
+  honorary: Claims | undefined,
+  pidName: string
+): string {
   if (firstAid) {
     const validUntil = asText(firstAid.valid_until);
     const certName = `${asText(firstAid.given_name)} ${asText(firstAid.family_name)}`.trim();
@@ -312,7 +324,9 @@ function renderQualification(firstAid: Claims | undefined, honorary: Claims | un
 }
 
 function generateRegistrationId(): string {
-  const randomPart = Math.floor(Math.random() * 1_000_000).toString().padStart(6, '0');
+  const randomPart = Math.floor(Math.random() * 1_000_000)
+    .toString()
+    .padStart(6, '0');
   return `HN-${new Date().getFullYear()}-${randomPart}`;
 }
 

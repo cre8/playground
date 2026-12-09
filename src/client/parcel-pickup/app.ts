@@ -64,7 +64,7 @@ function init(): void {
 
   // Setup DC API toggle if available
   setupDcApiToggle();
-  
+
   // Check if returning from wallet with session
   const sessionId = getSessionFromUrl();
   if (sessionId) {
@@ -97,7 +97,7 @@ async function resumeSession(sessionId: string): Promise<void> {
   qrCodeDiv.classList.remove('has-qr');
   sameDeviceLink.classList.add('hidden');
   statusText.textContent = 'Verifying recipient...';
-  
+
   try {
     const session = await waitForSession(sessionId, {
       onUpdate: (s) => {
@@ -108,7 +108,7 @@ async function resumeSession(sessionId: string): Promise<void> {
         }
       },
     });
-    
+
     clearSessionFromUrl();
     handleVerificationResult(session);
   } catch (error) {
@@ -140,7 +140,7 @@ async function handleVerify(): Promise<void> {
 async function handleQrCodeVerification(): Promise<void> {
   // Build redirect URL with {sessionId} placeholder
   const redirectUrl = buildRedirectUrl('{sessionId}');
-  
+
   // Create verification request
   const result = await createVerificationRequest(USE_CASE, redirectUrl);
 
@@ -217,7 +217,7 @@ function isRecipientMatch(_session: Session): boolean {
   // const claims = extractClaims(session.credentials);
   // const firstName = String(claims.given_name || claims.first_name || '').toLowerCase().trim();
   // const lastName = String(claims.family_name || claims.last_name || '').toLowerCase().trim();
-  // return firstName === EXPECTED_RECIPIENT.firstName.toLowerCase() && 
+  // return firstName === EXPECTED_RECIPIENT.firstName.toLowerCase() &&
   //        lastName === EXPECTED_RECIPIENT.lastName.toLowerCase();
   return true; // Always match for demo
 }
@@ -261,7 +261,7 @@ function handleError(error: unknown): void {
   } else if (error && typeof error === 'object' && 'message' in error) {
     message = String((error as { message: unknown }).message);
   }
-  
+
   showSection(verificationSection);
   qrCodeDiv.innerHTML = '<div class="error-icon">⚠️</div>';
   qrCodeDiv.classList.remove('has-qr');
@@ -285,7 +285,11 @@ function showSuccessFromDcApi(result: DcApiResult): void {
 }
 
 // Display success content
-function displaySuccessContent(claims: Record<string, unknown>, isDcApi: boolean, sessionId?: string): void {
+function displaySuccessContent(
+  claims: Record<string, unknown>,
+  isDcApi: boolean,
+  sessionId?: string
+): void {
   // Write the verified name on the parcel label
   const parcelBox = document.getElementById('parcelBox');
   const parcelRecipient = document.getElementById('parcelRecipient');
@@ -298,10 +302,10 @@ function displaySuccessContent(claims: Record<string, unknown>, isDcApi: boolean
   const verifiedDataEl = document.getElementById('verifiedData');
   if (verifiedDataEl) {
     verifiedDataEl.innerHTML = '';
-    
+
     const firstName = claims.given_name || claims.first_name;
     const lastName = claims.family_name || claims.last_name;
-    
+
     if (firstName) {
       const item = document.createElement('div');
       item.className = 'verified-item';
@@ -311,7 +315,7 @@ function displaySuccessContent(claims: Record<string, unknown>, isDcApi: boolean
       `;
       verifiedDataEl.appendChild(item);
     }
-    
+
     if (lastName) {
       const item = document.createElement('div');
       item.className = 'verified-item';
@@ -369,7 +373,7 @@ function displaySuccessContent(claims: Record<string, unknown>, isDcApi: boolean
 // Show mismatch state
 function showMismatch(session: Session): void {
   showSection(mismatchSection);
-  
+
   const verifiedNameEl = document.getElementById('verifiedName');
   if (verifiedNameEl) {
     verifiedNameEl.textContent = getFullName(session);
@@ -396,7 +400,9 @@ function handleCodeLink(e: Event): void {
   e.preventDefault();
   const code = prompt('Enter your pickup code from SMS:');
   if (code) {
-    alert(`Code "${code}" entered.\n\nIn a real system, this would verify via SMS code instead of wallet.`);
+    alert(
+      `Code "${code}" entered.\n\nIn a real system, this would verify via SMS code instead of wallet.`
+    );
   }
 }
 
@@ -407,7 +413,9 @@ function handleTryAgain(): void {
 
 // Handle help
 function handleHelp(): void {
-  alert('SwiftBox Customer Support\n\n📞 Hotline: 0800-SWIFT-BOX\n📧 Email: support@swiftbox.example\n\nOur team is available 24/7 to assist you.');
+  alert(
+    'SwiftBox Customer Support\n\n📞 Hotline: 0800-SWIFT-BOX\n📧 Email: support@swiftbox.example\n\nOur team is available 24/7 to assist you.'
+  );
 }
 
 // Handle done button

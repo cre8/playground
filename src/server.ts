@@ -11,10 +11,7 @@ import rateLimit from 'express-rate-limit';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  EudiploClient,
-  credentialOfferControllerGetOffer,
-} from '@eudiplo/sdk-core';
+import { EudiploClient, credentialOfferControllerGetOffer } from '@eudiplo/sdk-core';
 import 'dotenv/config';
 import { eudimonArena } from './eudimon-arena';
 
@@ -32,7 +29,8 @@ const config = {
   chainedAuthServer: process.env.CHAINED_AUTH_SERVER || 'chained-auth',
   // Origin the playground pages are served from. EUDIPLO binds DC API
   // presentations to it, so it never comes from the request
-  publicOrigin: new URL(process.env.PUBLIC_URL || `http://localhost:${process.env.PORT || '8080'}`).origin,
+  publicOrigin: new URL(process.env.PUBLIC_URL || `http://localhost:${process.env.PORT || '8080'}`)
+    .origin,
   // Comma-separated use case IDs (page paths) to list on the index page, empty lists all
   indexUseCases: (process.env.INDEX_USE_CASES || '')
     .split(',')
@@ -113,10 +111,22 @@ const USE_CASES: Record<string, { presentationConfigId: string; name: string }> 
     presentationConfigId: 'eudimon-battle-pikachu',
     name: 'EUDIMON Arena - Send out Pikachu',
   },
-  'eudimon-pikachu-move-1': { presentationConfigId: 'eudimon-pikachu-move-1', name: 'EUDIMON Arena - Pikachu Move 1' },
-  'eudimon-pikachu-move-2': { presentationConfigId: 'eudimon-pikachu-move-2', name: 'EUDIMON Arena - Pikachu Move 2' },
-  'eudimon-pikachu-move-3': { presentationConfigId: 'eudimon-pikachu-move-3', name: 'EUDIMON Arena - Pikachu Move 3' },
-  'eudimon-pikachu-move-4': { presentationConfigId: 'eudimon-pikachu-move-4', name: 'EUDIMON Arena - Pikachu Move 4' },
+  'eudimon-pikachu-move-1': {
+    presentationConfigId: 'eudimon-pikachu-move-1',
+    name: 'EUDIMON Arena - Pikachu Move 1',
+  },
+  'eudimon-pikachu-move-2': {
+    presentationConfigId: 'eudimon-pikachu-move-2',
+    name: 'EUDIMON Arena - Pikachu Move 2',
+  },
+  'eudimon-pikachu-move-3': {
+    presentationConfigId: 'eudimon-pikachu-move-3',
+    name: 'EUDIMON Arena - Pikachu Move 3',
+  },
+  'eudimon-pikachu-move-4': {
+    presentationConfigId: 'eudimon-pikachu-move-4',
+    name: 'EUDIMON Arena - Pikachu Move 4',
+  },
 };
 
 // Issuance use case configurations
@@ -125,13 +135,16 @@ type CredentialClaimDefinition =
   | { type: 'inline'; claims: Record<string, unknown> }
   | { type: 'attributeProvider'; attributeProviderId: string };
 
-const ISSUANCE_USE_CASES: Record<string, {
-  credentialConfigId: string;
-  name: string;
-  flow: FlowType;
-  preferredAuthServer?: string;
-  defaultCredentialClaims?: Record<string, CredentialClaimDefinition>;
-}> = {
+const ISSUANCE_USE_CASES: Record<
+  string,
+  {
+    credentialConfigId: string;
+    name: string;
+    flow: FlowType;
+    preferredAuthServer?: string;
+    defaultCredentialClaims?: Record<string, CredentialClaimDefinition>;
+  }
+> = {
   pid: {
     credentialConfigId: 'pid',
     name: 'Personal ID (PID)',
@@ -241,10 +254,10 @@ let eudiploClient: EudiploClient | null = null;
 
 function getClient(): EudiploClient {
   eudiploClient ??= new EudiploClient({
-      baseUrl: config.eudiploUrl,
-      clientId: config.clientId,
-      clientSecret: config.clientSecret,
-    });
+    baseUrl: config.eudiploUrl,
+    clientId: config.clientId,
+    clientSecret: config.clientSecret,
+  });
   return eudiploClient;
 }
 
@@ -282,17 +295,19 @@ async function createIssuanceOffer(options: {
 }): Promise<{ uri: string; sessionId: string }> {
   await getClient().authenticate();
 
-  const credentialClaims = options.credentialClaims ?? (options.claims
-    ? Object.fromEntries(
-        Object.entries(options.claims).map(([configId, claims]) => [
-          configId,
-          {
-            type: 'inline',
-            claims,
-          },
-        ])
-      )
-    : undefined);
+  const credentialClaims =
+    options.credentialClaims ??
+    (options.claims
+      ? Object.fromEntries(
+          Object.entries(options.claims).map(([configId, claims]) => [
+            configId,
+            {
+              type: 'inline',
+              claims,
+            },
+          ])
+        )
+      : undefined);
 
   const response = await credentialOfferControllerGetOffer({
     body: {
@@ -389,7 +404,9 @@ function generateTxCode(): string {
 
 function generateHonoraryCardId(): string {
   const now = Date.now().toString();
-  const randomPart = Math.floor(Math.random() * 1_000_000).toString().padStart(6, '0');
+  const randomPart = Math.floor(Math.random() * 1_000_000)
+    .toString()
+    .padStart(6, '0');
   return `${now}${randomPart}`;
 }
 
@@ -423,9 +440,10 @@ app.post('/api/issue', async (req: Request, res: Response) => {
           : generateHonoraryCardId();
     }
 
-    const effectiveCredentialClaims = credentialClaims
-      ?? issuanceUseCase.defaultCredentialClaims
-      ?? (Object.keys(claimPayload).length > 0
+    const effectiveCredentialClaims =
+      credentialClaims ??
+      issuanceUseCase.defaultCredentialClaims ??
+      (Object.keys(claimPayload).length > 0
         ? {
             [issuanceUseCase.credentialConfigId]: {
               type: 'inline' as const,
@@ -449,7 +467,8 @@ app.post('/api/issue', async (req: Request, res: Response) => {
       uri,
       sessionId,
       txCode,
-      cardId: credentialId === 'honorary-engagement-card' ? String(claimPayload.card_id) : undefined,
+      cardId:
+        credentialId === 'honorary-engagement-card' ? String(claimPayload.card_id) : undefined,
     });
   } catch (error: any) {
     console.error('API Error (issue):', error);
@@ -562,7 +581,7 @@ app.post('/api/dc-api/complete', async (req: Request, res: Response) => {
         ...(typeof walletResponse === 'string' ? { response: walletResponse } : walletResponse),
         sendResponse: true,
       }),
-    });    
+    });
 
     if (!submitResponse.ok) {
       const errorText = await submitResponse.text();

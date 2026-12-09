@@ -37,7 +37,7 @@ function showSection(section: HTMLElement): void {
 function init(): void {
   verifyBtn.addEventListener('click', handleVerify);
   doneBtn?.addEventListener('click', handleDone);
-  
+
   // Check if returning from wallet with session
   const sessionId = getSessionFromUrl();
   if (sessionId) {
@@ -53,7 +53,7 @@ async function resumeSession(sessionId: string): Promise<void> {
   qrCodeDiv.classList.remove('has-qr');
   sameDeviceLink.classList.add('hidden');
   statusText.textContent = 'Completing verification...';
-  
+
   try {
     const session = await waitForSession(sessionId, {
       onUpdate: (s) => {
@@ -64,7 +64,7 @@ async function resumeSession(sessionId: string): Promise<void> {
         }
       },
     });
-    
+
     clearSessionFromUrl();
     showSuccess(session);
   } catch (error) {
@@ -81,7 +81,7 @@ async function handleVerify(): Promise<void> {
   try {
     // Build redirect URL with {sessionId} placeholder - backend will replace it
     const redirectUrl = buildRedirectUrl('{sessionId}');
-    
+
     // Create request with redirect URI containing placeholder
     const result = await createVerificationRequest(USE_CASE, redirectUrl);
 
@@ -143,7 +143,7 @@ function handleError(error: unknown): void {
   } else if (error && typeof error === 'object' && 'message' in error) {
     message = String((error as { message: unknown }).message);
   }
-  
+
   // Show verification section with error state
   showSection(verificationSection);
   qrCodeDiv.innerHTML = '<div class="error-icon">⚠️</div>';
@@ -194,7 +194,10 @@ function showSuccess(session: Session): void {
       },
       { label: 'Valid Until', value: formatDate(p.expiry_date || p.valid_until) },
       { label: 'Issuing Country', value: p.issuing_country || p.issuing_authority },
-      { label: 'Session ID', value: `<span style="font-family: monospace; font-size: 0.75rem;">${session.sessionId}</span>` },
+      {
+        label: 'Session ID',
+        value: `<span style="font-family: monospace; font-size: 0.75rem;">${session.sessionId}</span>`,
+      },
     ].filter((f) => f.value);
 
     resultsDiv.innerHTML = fields
@@ -236,7 +239,12 @@ function formatCategories(privileges: unknown): string {
   if (!privileges) return 'B (Standard Car)';
   if (Array.isArray(privileges)) {
     const codes = privileges
-      .map((p) => (p as Record<string, unknown>).vehicle_category_code || (p as Record<string, unknown>).code || p)
+      .map(
+        (p) =>
+          (p as Record<string, unknown>).vehicle_category_code ||
+          (p as Record<string, unknown>).code ||
+          p
+      )
       .filter(Boolean);
     return codes.length > 0 ? codes.join(', ') : 'B';
   }

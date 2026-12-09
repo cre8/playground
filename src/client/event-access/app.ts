@@ -54,7 +54,10 @@ let verificationMethod = 'QR Code';
 
 type VerifiedClaims = Record<string, unknown>;
 
-function extractVerifiedClaims(data: { credentials?: Array<Record<string, unknown>>; presentation?: Record<string, unknown> }): VerifiedClaims {
+function extractVerifiedClaims(data: {
+  credentials?: Array<Record<string, unknown>>;
+  presentation?: Record<string, unknown>;
+}): VerifiedClaims {
   const credentials = data.credentials;
 
   if (Array.isArray(credentials) && credentials.length > 0) {

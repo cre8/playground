@@ -110,7 +110,7 @@ async function handleVerify(useCase: string): Promise<void> {
   _currentUseCase = useCase;
   const activeBtn = useCase === USE_CASE_DIPLOMA ? verifyDiplomaBtn : verifyFullBtn;
   const otherBtn = useCase === USE_CASE_DIPLOMA ? verifyFullBtn : verifyDiplomaBtn;
-  
+
   activeBtn.disabled = true;
   otherBtn.disabled = true;
   activeBtn.textContent = 'Starting verification...';
@@ -266,7 +266,11 @@ function showSuccessFromDcApi(result: DcApiResult): void {
 }
 
 // Display verification data (Diploma and optionally PID) in the credential display
-function displayVerificationData(data: Record<string, unknown>, isDcApi = false, sessionId?: string): void {
+function displayVerificationData(
+  data: Record<string, unknown>,
+  isDcApi = false,
+  sessionId?: string
+): void {
   // Diploma fields
   const degreeType = data.degree_type ?? 'N/A';
   const degreeName = data.degree_name ?? 'N/A';
@@ -305,18 +309,30 @@ function displayVerificationData(data: Record<string, unknown>, isDcApi = false,
     html += `
     <div class="credential-section">
       <h4>🪪 Personal Identity</h4>
-      ${givenName ? `<div class="credential-item">
+      ${
+        givenName
+          ? `<div class="credential-item">
         <span class="label">Given Name</span>
         <span class="value">${givenName}</span>
-      </div>` : ''}
-      ${familyName ? `<div class="credential-item">
+      </div>`
+          : ''
+      }
+      ${
+        familyName
+          ? `<div class="credential-item">
         <span class="label">Family Name</span>
         <span class="value">${familyName}</span>
-      </div>` : ''}
-      ${birthDate ? `<div class="credential-item">
+      </div>`
+          : ''
+      }
+      ${
+        birthDate
+          ? `<div class="credential-item">
         <span class="label">Birth Date</span>
         <span class="value">${birthDate}</span>
-      </div>` : ''}
+      </div>`
+          : ''
+      }
     </div>
     `;
   }

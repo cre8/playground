@@ -44,7 +44,7 @@ function init(): void {
 
   // Setup DC API toggle if available
   setupDcApiToggle();
-  
+
   // Check if returning from wallet with session
   const sessionId = getSessionFromUrl();
   if (sessionId) {
@@ -77,7 +77,7 @@ async function resumeSession(sessionId: string): Promise<void> {
   qrCodeDiv.classList.remove('has-qr');
   sameDeviceLink.classList.add('hidden');
   statusText.textContent = 'Completing verification...';
-  
+
   try {
     const session = await waitForSession(sessionId, {
       onUpdate: (s) => {
@@ -88,7 +88,7 @@ async function resumeSession(sessionId: string): Promise<void> {
         }
       },
     });
-    
+
     clearSessionFromUrl();
     showSuccess(session);
   } catch (error) {
@@ -193,7 +193,7 @@ function handleError(error: unknown): void {
   } else if (error && typeof error === 'object' && 'message' in error) {
     message = String((error as { message: unknown }).message);
   }
-  
+
   showSection(verificationSection);
   qrCodeDiv.innerHTML = '<div class="error-icon">⚠️</div>';
   qrCodeDiv.classList.remove('has-qr');
@@ -208,8 +208,9 @@ function showSuccess(session: Session): void {
 
   // Extract credential data from the response structure
   // Structure: credentials[].values[] where values contains the actual claims
-  const credentials = session.credentials as Array<{ id: string; values: Array<Record<string, unknown>> }> | undefined;
-  
+  const credentials = session.credentials as
+    Array<{ id: string; values: Array<Record<string, unknown>> }> | undefined;
+
   if (credentials && credentials.length > 0) {
     displayVerificationResults(credentials, false, session.sessionId);
   } else if (session.presentation) {
@@ -224,8 +225,9 @@ function showSuccessFromDcApi(result: DcApiResult): void {
   showSection(successSection);
 
   // Try credentials array first, then fall back to presentation
-  const credentials = result.credentials as Array<{ id: string; values: Array<Record<string, unknown>> }> | undefined;
-  
+  const credentials = result.credentials as
+    Array<{ id: string; values: Array<Record<string, unknown>> }> | undefined;
+
   if (credentials && credentials.length > 0) {
     displayVerificationResults(credentials, true, result.sessionId);
   } else if (result.presentation) {
@@ -239,9 +241,7 @@ function findCredentialData(
   credentials: Array<{ id: string; values: Array<Record<string, unknown>> }>,
   idPattern: string
 ): Record<string, unknown> | undefined {
-  const credential = credentials.find((c) => 
-    c.id.toLowerCase().includes(idPattern.toLowerCase())
-  );
+  const credential = credentials.find((c) => c.id.toLowerCase().includes(idPattern.toLowerCase()));
   return credential?.values?.[0];
 }
 
@@ -258,8 +258,9 @@ function displayVerificationResults(
 
   // Find PID and DATEV credentials
   const pidData = findCredentialData(credentials, 'pid') ?? {};
-  const datevData = findCredentialData(credentials, 'datev') ?? findCredentialData(credentials, 'company') ?? {};
-  
+  const datevData =
+    findCredentialData(credentials, 'datev') ?? findCredentialData(credentials, 'company') ?? {};
+
   // If only one credential, it might contain everything
   if (credentials.length === 1) {
     const singleData = credentials[0].values[0] ?? {};
@@ -276,14 +277,18 @@ function displayVerificationResults(
   ].filter((f) => f.value);
 
   if (submitterResults) {
-    submitterResults.innerHTML = submitterFields.length > 0
-      ? submitterFields.map(renderResultItem).join('')
-      : '<p class="no-data">No personal identity data provided</p>';
+    submitterResults.innerHTML =
+      submitterFields.length > 0
+        ? submitterFields.map(renderResultItem).join('')
+        : '<p class="no-data">No personal identity data provided</p>';
   }
 
   // Company details (from DATEV)
   const companyFields = [
-    { label: 'Company Name', value: datevData.buyer_org_official_name || datevData.Handelsname_des_Käufers },
+    {
+      label: 'Company Name',
+      value: datevData.buyer_org_official_name || datevData.Handelsname_des_Käufers,
+    },
     { label: 'VAT ID', value: datevData.buyer_tax_vat_id },
     { label: 'Company ID', value: datevData.buyer_org_unique_id || datevData.buyer_org_euid },
     { label: 'Address', value: formatCompanyAddress(datevData) },
@@ -291,24 +296,29 @@ function displayVerificationResults(
   ].filter((f) => f.value);
 
   if (companyResults) {
-    companyResults.innerHTML = companyFields.length > 0
-      ? companyFields.map(renderResultItem).join('')
-      : '<p class="no-data">No company data provided</p>';
+    companyResults.innerHTML =
+      companyFields.length > 0
+        ? companyFields.map(renderResultItem).join('')
+        : '<p class="no-data">No company data provided</p>';
   }
 
   // Authorization details (from DATEV)
   const authFields = [
     { label: 'Employee ID', value: datevData.employee_person_id },
-    { label: 'Authorization Role', value: formatRole(datevData.employee_authorization_role as string) },
+    {
+      label: 'Authorization Role',
+      value: formatRole(datevData.employee_authorization_role as string),
+    },
     { label: 'Spending Limit', value: formatAmount(datevData.employee_authorization_limit_amount) },
     { label: 'Valid Until', value: formatDate(datevData.employee_authorization_validity) },
     { label: 'Acts for Organization', value: datevData.employee_acts_for_org_unique },
   ].filter((f) => f.value);
 
   if (authorizationResults) {
-    authorizationResults.innerHTML = authFields.length > 0
-      ? authFields.map(renderResultItem).join('')
-      : '<p class="no-data">No authorization data provided</p>';
+    authorizationResults.innerHTML =
+      authFields.length > 0
+        ? authFields.map(renderResultItem).join('')
+        : '<p class="no-data">No authorization data provided</p>';
   }
 
   // E-Invoice routing details (from DATEV)
@@ -328,13 +338,17 @@ function displayVerificationResults(
   }
 
   if (sessionId) {
-    invoiceFields.push({ label: 'Session ID', value: `<span style="font-family: monospace; font-size: 0.75rem;">${sessionId}</span>` });
+    invoiceFields.push({
+      label: 'Session ID',
+      value: `<span style="font-family: monospace; font-size: 0.75rem;">${sessionId}</span>`,
+    });
   }
 
   if (invoiceResults) {
-    invoiceResults.innerHTML = invoiceFields.length > 0
-      ? invoiceFields.map(renderResultItem).join('')
-      : '<p class="no-data">No invoice routing configured</p>';
+    invoiceResults.innerHTML =
+      invoiceFields.length > 0
+        ? invoiceFields.map(renderResultItem).join('')
+        : '<p class="no-data">No invoice routing configured</p>';
   }
 }
 
@@ -381,26 +395,26 @@ function formatCompanyAddress(p: Record<string, unknown>): string | null {
 // Format authorization role for display
 function formatRole(role: string | undefined): string | null {
   if (!role) return null;
-  
+
   const roleMap: Record<string, string> = {
-    'ceo': 'CEO / Managing Director',
-    'cfo': 'CFO / Finance Director',
-    'procurement_lead': 'Procurement Lead',
-    'purchasing_manager': 'Purchasing Manager',
-    'buyer': 'Buyer',
-    'authorized_signatory': 'Authorized Signatory',
+    ceo: 'CEO / Managing Director',
+    cfo: 'CFO / Finance Director',
+    procurement_lead: 'Procurement Lead',
+    purchasing_manager: 'Purchasing Manager',
+    buyer: 'Buyer',
+    authorized_signatory: 'Authorized Signatory',
   };
-  
+
   return roleMap[role.toLowerCase()] || role;
 }
 
 // Format amount with currency
 function formatAmount(amount: unknown): string | null {
   if (amount === undefined || amount === null) return null;
-  
+
   const num = typeof amount === 'number' ? amount : parseFloat(String(amount));
   if (isNaN(num)) return String(amount);
-  
+
   return new Intl.NumberFormat('de-DE', {
     style: 'currency',
     currency: 'EUR',
@@ -425,10 +439,10 @@ function formatDate(date: unknown): string | null {
 function handleContinue(): void {
   alert(
     '🎉 Registration complete!\n\nIn a real application, you would now:\n' +
-    '• Browse available procurement opportunities\n' +
-    '• Submit quotes within your authorization limit\n' +
-    '• Receive and process purchase orders\n' +
-    '• Send e-invoices via your configured channel'
+      '• Browse available procurement opportunities\n' +
+      '• Submit quotes within your authorization limit\n' +
+      '• Receive and process purchase orders\n' +
+      '• Send e-invoices via your configured channel'
   );
 }
 

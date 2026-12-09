@@ -79,7 +79,7 @@ function init(): void {
 
   // Setup DC API toggle if available
   setupDcApiToggle();
-  
+
   // Check if returning from wallet with session
   const sessionId = getSessionFromUrl();
   if (sessionId) {
@@ -112,7 +112,7 @@ async function resumeSession(sessionId: string): Promise<void> {
   qrCodeDiv.classList.remove('has-qr');
   sameDeviceLink.classList.add('hidden');
   statusText.textContent = 'Checking eligibility...';
-  
+
   try {
     const session = await waitForSession(sessionId, {
       onUpdate: (s) => {
@@ -123,7 +123,7 @@ async function resumeSession(sessionId: string): Promise<void> {
         }
       },
     });
-    
+
     clearSessionFromUrl();
     handleVerificationResult(session);
   } catch (error) {
@@ -155,7 +155,7 @@ async function handleVerify(): Promise<void> {
 async function handleQrCodeVerification(): Promise<void> {
   // Build redirect URL with {sessionId} placeholder
   const redirectUrl = buildRedirectUrl('{sessionId}');
-  
+
   // Create verification request
   const result = await createVerificationRequest(USE_CASE, redirectUrl);
 
@@ -246,7 +246,10 @@ function normalizeCredentialId(value: unknown): string | undefined {
   return normalized || undefined;
 }
 
-function getCredentialTypeFromClaims(claims: Record<string, unknown>, credentialId?: string): CredentialDiscountType {
+function getCredentialTypeFromClaims(
+  claims: Record<string, unknown>,
+  credentialId?: string
+): CredentialDiscountType {
   const normalizedCredentialId = normalizeCredentialId(credentialId);
   const credentialTypeClaim = normalizeCredentialId(claims.credential_type);
   const cardTypeClaim = normalizeCredentialId(claims.card_type);
@@ -370,7 +373,7 @@ function handleError(error: unknown): void {
   } else if (error && typeof error === 'object' && 'message' in error) {
     message = String((error as { message: unknown }).message);
   }
-  
+
   showSection(verificationSection);
   qrCodeDiv.innerHTML = '<div class="error-icon">⚠️</div>';
   qrCodeDiv.classList.remove('has-qr');
@@ -430,7 +433,9 @@ function displaySuccessContent(
     audienceLabelEl.textContent = pricing.audienceLabel;
   }
 
-  const regularPriceEls = Array.from(document.querySelectorAll<HTMLElement>('.price-row .strikethrough'));
+  const regularPriceEls = Array.from(
+    document.querySelectorAll<HTMLElement>('.price-row .strikethrough')
+  );
   regularPriceEls.forEach((element) => {
     element.textContent = `€${pricing.regularPrice.toFixed(2)}`;
   });
@@ -454,7 +459,7 @@ function displaySuccessContent(
   const verifiedDataEl = document.getElementById('verifiedData');
   if (verifiedDataEl) {
     verifiedDataEl.innerHTML = '';
-    
+
     if (eligibility.qualification === 'berlin-residency') {
       const cityItem = document.createElement('div');
       cityItem.className = 'verified-item';
@@ -548,7 +553,9 @@ function extractClaimsFromCredential(credential: PresentationCredential): Record
   return credential as Record<string, unknown>;
 }
 
-function extractVerificationPayloadFromCredential(credential: PresentationCredential): VerificationPayload {
+function extractVerificationPayloadFromCredential(
+  credential: PresentationCredential
+): VerificationPayload {
   return {
     claims: extractClaimsFromCredential(credential),
     credentialId: normalizeCredentialId(credential.id),
@@ -562,7 +569,7 @@ function extractVerificationPayload(session: Session): VerificationPayload {
     const credential = session.credentials[0] as unknown as PresentationCredential;
     return extractVerificationPayloadFromCredential(credential);
   }
-  
+
   // Fallback to presentation for backwards compatibility
   const presentation = session.presentation || {};
   return extractVerificationPayloadFromPresentation(presentation);
@@ -586,12 +593,14 @@ function extractVerificationPayloadFromPresentation(
       credentialId: normalizeCredentialId(safePresentation.id),
     };
   }
-  
+
   // Nested in credentials array
   if (Array.isArray(safePresentation.credentials) && safePresentation.credentials.length > 0) {
-    return extractVerificationPayloadFromCredential(safePresentation.credentials[0] as PresentationCredential);
+    return extractVerificationPayloadFromCredential(
+      safePresentation.credentials[0] as PresentationCredential
+    );
   }
-  
+
   // Nested in credential object
   if (safePresentation.credential && typeof safePresentation.credential === 'object') {
     return {
@@ -599,7 +608,7 @@ function extractVerificationPayloadFromPresentation(
       credentialId: normalizeCredentialId(safePresentation.id),
     };
   }
-  
+
   return {
     claims: safePresentation,
     credentialId: normalizeCredentialId(safePresentation.id),
@@ -629,7 +638,9 @@ function handlePurchase(): void {
 
 // Handle buy regular ticket
 function handleBuyRegular(): void {
-  alert('🎫 Thank you for your purchase!\n\nYour regular ticket (€16.00) has been confirmed.\n\nEnjoy your visit to the Berlin History Museum!');
+  alert(
+    '🎫 Thank you for your purchase!\n\nYour regular ticket (€16.00) has been confirmed.\n\nEnjoy your visit to the Berlin History Museum!'
+  );
 }
 
 // Handle done button
