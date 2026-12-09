@@ -1,25 +1,30 @@
 {
   "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
-    "generation": 6
+    "generation": 8
   },
   "spec": {
     "registration_cert": {
-      "jwt": "eyJ0eXAiOiJyYy13cnArand0IiwieDVjIjpbIk1JSUNiVENDQWhLZ0F3SUJBZ0lVQkRyN1JGZkhiaXZJTllnNGcwcHlXd2Y0Wlg4d0NnWUlLb1pJemowRUF3SXdRekVMTUFrR0ExVUVCaE1DUkVVeEdUQVhCZ05WQkFvTUVFZGxjbTFoYmlCU1pXZHBjM1J5WVhJeEdUQVhCZ05WQkFNTUVFZGxjbTFoYmlCU1pXZHBjM1J5WVhJd0hoY05Nall3TnpJM01EZzFPRFF5V2hjTk1qZ3dOekkyTURnMU9EUXlXakJETVFzd0NRWURWUVFHRXdKRVJURVpNQmNHQTFVRUNnd1FSMlZ5YldGdUlGSmxaMmx6ZEhKaGNqRVpNQmNHQTFVRUF3d1FSMlZ5YldGdUlGSmxaMmx6ZEhKaGNqQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJLeGE5dTlGMDlIWGFuWjBCUlpnWnV5WHNsNUhlM3MrVXpnd0hhZmxFbkdYVWluQWhGU2ljRDlucGtkMTVveG1RS3BKdWRjNm41Q1BmQzVuNFZNWlJxcWpnZU13Z2VBd0hRWURWUjBPQkJZRUZCdXRIVEo4d0JSWEZEYStZT3hmRnZWRVlmSmZNQjhHQTFVZEl3UVlNQmFBRkJ1dEhUSjh3QlJYRkRhK1lPeGZGdlZFWWZKZk1CSUdBMVVkRXdFQi93UUlNQVlCQWY4Q0FRQXdEZ1lEVlIwUEFRSC9CQVFEQWdFR01DNEdBMVVkRWdRbk1DV0dJMmgwZEhCek9pOHZjMkZ1WkdKdmVDNWxkV1JwTFhkaGJHeGxkQzVrWlhZdllYQnBNRW9HQTFVZEh3UkRNRUV3UDZBOW9EdUdPV2gwZEhCek9pOHZjMkZ1WkdKdmVDNWxkV1JwTFhkaGJHeGxkQzVrWlhZdllYQnBMM04wWVhSMWN5MXRZVzVoWjJWdFpXNTBMMk55YkRBS0JnZ3Foa2pPUFFRREFnTkpBREJHQWlFQXBKWDYyYnpoaEdxa1ZES05QOGFkY0xYL0lQcUs1YkRGbnNvMnpBSEYxNmtDSVFEY1poblBVRm9LdmlzbUtlbHRrY3FhRTRYbC9aMy9DUUl6RDN4ajdvaWJTUT09Il0sImFsZyI6IkVTMjU2In0.eyJuYW1lIjoic3ByaW5kIiwic3ViX2xuIjoic3ByaW5kIiwic3ViIjoiTlRSREUtMUJGMzI0QzY3MjdCNEFBQSIsImNvdW50cnkiOiJERSIsInJlZ2lzdHJ5X3VyaSI6Imh0dHBzOi8vY2F0YWxvZ3VlLmV1ZGktd2FsbGV0LmRldi9hcGkiLCJzcnZfZGVzY3JpcHRpb24iOltbeyJsYW5nIjoiZW4iLCJ2YWx1ZSI6IkNsdWIifV1dLCJlbnRpdGxlbWVudHMiOlsiaHR0cHM6Ly91cmkuZXRzaS5vcmcvMTk0NzUvRW50aXRsZW1lbnQvU2VydmljZV9Qcm92aWRlciJdLCJwcml2YWN5X3BvbGljeSI6Imh0dHBzOi8vZXhhbXBsZS5jb20vcHJpdmFjeSIsImluZm9fdXJpIjoiaHR0cHM6Ly9jYXRhbG9ndWUuZXVkaS13YWxsZXQuZGV2L2FwaSIsInN1cHBvcnRfdXJpIjoiaHR0cHM6Ly9leGFtcGxlLmNvbS9zdXBwb3J0Iiwic3VwZXJ2aXNvcnlfYXV0aG9yaXR5Ijp7ImVtYWlsIjoicG9zdHN0ZWxsZUBiZmRpLmJ1bmQuZGUiLCJwaG9uZSI6Iis0OSAoMCkyMjgtOTk3Nzk5LTAiLCJ1cmkiOiJodHRwczovL3d3dy5iZmRpLmJ1bmQuZGUvRU4vSG9tZS9ob21lX25vZGUuaHRtbCJ9LCJpYXQiOjE3OTA2ODM0MTMsInN0YXR1cyI6eyJzdGF0dXNfbGlzdCI6eyJpZHgiOjk5NzQsInVyaSI6Imh0dHBzOi8vY2F0YWxvZ3VlLmV1ZGktd2FsbGV0LmRldi9hcGkvc3RhdHVzLW1hbmFnZW1lbnQvc3RhdHVzLWxpc3QifX0sInB1cnBvc2UiOlt7ImxhbmciOiJlbiIsInZhbHVlIjoiV2UganVzdCBuZWVkIHlvdXIgYWdlIHRvIGVudGVyIHRoZSBjbHViLiJ9LHsibGFuZyI6ImRlIiwidmFsdWUiOiJXaXIgYnJhdWNoZW4gbnVyIGRlaW4gQWx0ZXIgZsO8ciBkZW4gQ2x1Yi4ifV0sImNyZWRlbnRpYWxzIjpbeyJmb3JtYXQiOiJkYytzZC1qd3QiLCJtZXRhIjp7InZjdF92YWx1ZXMiOlsidXJuOmV1ZGk6cGlkOmRlOjEiXX0sImNsYWltIjpbeyJwYXRoIjpbImFnZV9lcXVhbF9vcl9vdmVyIiwiMTYiXX1dfV0sImp0aSI6ImZjMDZkMjNiLTU2YTgtNGMyOS1hZDc1LWZjMjYzMmMwMDFiNyJ9.l8r_tBLQNLysItBN3SEmsM-i8A7RqpQBVW2Zhjki3lk2-YhpnYbwgicdSBktMH6lNzQwNfVOcedMQJ4tTolhyg"
+      "jwt": "eyJ0eXAiOiJyYy13cnArand0IiwiaWF0IjoxNzk2NzE5NTA5LCJhbGciOiJFUzM4NCIsIng1YyI6WyJNSUlEMVRDQ0ExdWdBd0lCQWdJVVBwa2hwY2VmS0ZQK1doemE3TWVmeFBqMFF1OHdDZ1lJS29aSXpqMEVBd013Z2FneEN6QUpCZ05WQkFZVEFrUkZNUm93R0FZRFZRUUtEQkZEYjIxdGIyNGdRMjlrWlhNZ1IyMWlTREVpTUNBR0ExVUVZUXdaVGxSU1JFVXRSRVZHTVRFd00xSXVTRkpDTWpnNE1qRTVRakVSTUE4R0ExVUVDd3dJUlZWRVNTQklkV0l4UmpCRUJnTlZCQU1NUFVOdmJXMXZiaUJEYjJSbGN5QkZWVVJKSUVoMVlpQlRZVzVrWW05NElGSmxaMmx6ZEhKaGRHbHZiaUJEWlhKMGFXWnBZMkYwWlhNZ1EwRWdNREV3SGhjTk1qWXhNVEF5TVRRd056TXhXaGNOTWpneE1UQXhNVFF3TnpNeFdqQ0JoREVMTUFrR0ExVUVCaE1DUkVVeEdqQVlCZ05WQkFvTUVVTnZiVzF2YmlCRGIyUmxjeUJIYldKSU1SRXdEd1lEVlFRTERBaEZWVVJKSUVoMVlqRkdNRVFHQTFVRUF3dzlRMjl0Ylc5dUlFTnZaR1Z6SUVWVlJFa2dTSFZpSUZOaGJtUmliM2dnVW1WbmFYTjBjbUYwYVc5dUlFTmxjblJwWm1sallYUmxjeUJGUlNBd01qQjJNQkFHQnlxR1NNNDlBZ0VHQlN1QkJBQWlBMklBQk9OMS9FN3V6RTF0QXFqZHlGNEhCTnlRYWI3OFJJMmpLb0p4YlM0WXEyTTNmRFM4VGVqTHkwVktmWUVtdFNGTERnRSt6Qm5mUklEMXYwb3dSM0hpR1dvL1JPbUJVa29pL0xSU0VQRGh4WGsza01ZVTA3M3duVWRMQ1AwWDFGbm5jYU9DQVdZd2dnRmlNQjBHQTFVZERnUVdCQlE2V3dhMlhaUlhBYStQeXhaQ1JZU2tmcFlCSERBZkJnTlZIU01FR0RBV2dCU2Urb0twM1h2THUzVjFWUm5wOUJQUkpMTjE0ekFNQmdOVkhSTUJBZjhFQWpBQU1BNEdBMVVkRHdFQi93UUVBd0lHUURCR0JnTlZIU0FFUHpBOU1Ec0dEQ3NHQVFRQmhJWmtBd0VCQVRBck1Da0dDQ3NHQVFVRkJ3SUJGaDFvZEhSd2N6b3ZMMlYxWkdrdGFIVmlMbWR2ZGk1a1pTOTBjblZ6ZERCZkJnZ3JCZ0VGQlFjQkFRUlRNRkV3VHdZSUt3WUJCUVVITUFLR1EyaDBkSEJ6T2k4dlpYVmthUzFvZFdJdVoyOTJMbVJsTDNSeWRYTjBMM05oYm1SaWIzZ3RjbVZuYVhOMGNtRjBhVzl1TFdObGNuUnBabWxqWVhSbGN5NXdaVzB3V1FZRFZSMGZCRkl3VURCT29FeWdTb1pJYUhSMGNITTZMeTlqY213dGMyRnVaR0p2ZUM1bGRXUnBMV2gxWWk1bmIzWXVaR1V2WkRNMFptRXdaRGt0T0dZME5pMDBZakJoTFRsaE5qY3RNREEzTm1JeFpUazRPVFZtTUFvR0NDcUdTTTQ5QkFNREEyZ0FNR1VDTVFETk9TZGZzQVhzd3AwQithYkE2dnQrcFdnQjlyVjl4Z3FvWC9MT2VSa2I2aFNFY2pQM3B4RGU3OTNnd3Ara05aRUNNSHB5QVhvR2ZNV0Y1ZEpHY1JhcUkvVmFSbC9xb2pIUmt1eWkyVUFseXU1TDV4UWl3RlJVbGFKVXpUbFpMNnFNMGc9PSJdLCJraWQiOiJMbUl3TklPUC13VWVkX0lKRlN1V1Z1N3cyRmhqRFdtYVNVZUJJenVOUzFBIn0.eyJlbnRpdGxlbWVudHMiOlsiaHR0cHM6Ly91cmkuZXRzaS5vcmcvMTk0NzUvRW50aXRsZW1lbnQvU2VydmljZV9Qcm92aWRlciIsImh0dHBzOi8vdXJpLmV0c2kub3JnLzE5NDc1L0VudGl0bGVtZW50L05vbl9RX0VBQV9Qcm92aWRlciJdLCJzdWIiOiJWQVRERS1VTlZFUklGSUVELTAxYTFlNWYzLTc2MDEtNzE3Mi05Yjg3LWRmMDFiMzc5YjZmNiIsImNvdW50cnkiOiJERSIsImludGVuZGVkX3VzZV9pZCI6IjAxYTI1NGQzLWM3MzItNzJkYi05YzEyLWIzNGZkN2FkZGYwMSIsInBvbGljeV9pZCI6WyIwLjQuMC4xOTQ3NS4zLjEiXSwiY3JlZGVudGlhbHMiOlt7ImZvcm1hdCI6ImRjK3NkLWp3dCIsIm1ldGEiOnsidmN0X3ZhbHVlcyI6WyJ1cm46ZXVkaTpwaWQ6ZGU6MSJdfSwiY2xhaW0iOlt7InBhdGgiOlsiYWdlX2VxdWFsX29yX292ZXIiLCIxOCJdfV19XSwicHVycG9zZSI6W3sibGFuZyI6ImRlIiwidmFsdWUiOiJVbSBpbiBkZW4gQ2x1YiB6dSBrb21tZW4ifSx7ImxhbmciOiJlbiIsInZhbHVlIjoiVG8gZW50ZXIgdGhlIGNsdWIifV0sInJlZ2lzdHJ5X3VyaSI6Imh0dHBzOi8vZXVkaS1odWIuZ292LmRlIiwiY2VydGlmaWNhdGVfcG9saWN5IjoiaHR0cHM6Ly9ldWRpLWh1Yi5nb3YuZGUvdHJ1c3QiLCJzcnZfZGVzY3JpcHRpb24iOltbeyJsYW5nIjoiZW4iLCJ2YWx1ZSI6IlBsYXlncm91bmQgb2YgdGhlIEdlcm1hbiBFVURJIFRlYW0ifSx7ImxhbmciOiJkZSIsInZhbHVlIjoiUGxheWdyb3VuZCBkZXMgZGV1dHNjaGVuIEVVREkgVGVhbXMifV1dLCJwdWJsaWNfYm9keSI6ZmFsc2UsInN1cHBvcnRfdXJpIjoiaHR0cHM6Ly9leGFtcGxlLmNvbSIsInN1cGVydmlzb3J5X2F1dGhvcml0eSI6eyJlbWFpbCI6InBvc3RzdGVsbGVAYmZkaS5idW5kLmRlIiwicGhvbmUiOiIrNDkyMjg5OTc3OTkwIiwidXJpIjoiaHR0cHM6Ly93d3cuYmZkaS5idW5kLmRlIn0sInByaXZhY3lfcG9saWN5IjoiaHR0cHM6Ly9leGFtcGxlLmNvbSIsIm5hbWUiOiJVbnZlcmlmaWVkIC0gUGxheWdyb3VuZCIsImluZm9fdXJpIjoiaHR0cHM6Ly9leGFtcGxlLmNvbSIsImV4cCI6MTgyODI1NTUwOSwic3ViX2xuIjoiVW52ZXJpZmllZCAtIFBsYXlncm91bmQiLCJpYXQiOjE3OTY3MTk1MDksImp0aSI6IjUwOTNkN2FmLWJjNTQtNDNmMy1iZjkzLWE0N2UyZjBkODM2ZiIsInN0YXR1cyI6eyJzdGF0dXNfbGlzdCI6eyJpZHgiOjk5NiwidXJpIjoiaHR0cHM6Ly90c2wtc2FuZGJveC5ldWRpLWh1Yi5nb3YuZGUvZDdiYjFlNTUtZDc1Zi00OTM0LWFhODktZDBlNzhmZmRlOTlkIn19fQ.9DxkunS4o9mvqWqr4zDn0_B50nIxUvRS-SmLgVZ8seJ3gBcpejopjMdFIqDtUVayCRG1vKQtAGzLVkfyw_0yqzlRNdj3zhg33m7XCpMjO1bH2aPMnm99JkaVJ5JSGqt-"
     },
     "id": "age-over-18-overasking",
     "description": "Over-asking Demo - Only age over 18 is needed, but name and address are requested as well",
     "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/club-overasking/?session={sessionId}",
     "dcql_query": {
+      "credential_sets": [
+        {
+          "options": [
+            [
+              "pid-sd-jwt"
+            ],
+            [
+              "pid-mso-mdoc"
+            ]
+          ]
+        }
+      ],
       "credentials": [
         {
-          "id": "pid-sd-jwt",
-          "format": "dc+sd-jwt",
-          "meta": {
-            "vct_values": [
-              "urn:eudi:pid:de:1"
-            ]
-          },
           "claims": [
             {
               "path": [
@@ -56,6 +61,13 @@
               ]
             }
           ],
+          "format": "dc+sd-jwt",
+          "id": "pid-sd-jwt",
+          "meta": {
+            "vct_values": [
+              "urn:eudi:pid:de:1"
+            ]
+          },
           "trusted_authorities": [
             {
               "type": "etsi_tl",
@@ -64,63 +76,63 @@
                   "trustListId": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3"
                 },
                 {
-                  "url": "https://bmi.usercontent.opencode.de/eudi-wallet/test-trust-lists/pid-provider.jwt",
-                  "verifierX509Der": "MIICDDCCAbGgAwIBAgIUNY57W5ZMQd54F96UP0jRWWnnHCkwCgYIKoZIzj0EAwIwWzELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJlcmxpbjEPMA0GA1UEBwwGQmVybGluMRQwEgYDVQQKDAtUcnVzdCBMaXN0czEUMBIGA1UEAwwLTG9URSBTaWduZXIwHhcNMjYwMzIzMTA1NzE0WhcNMzYwMzIwMTA1NzE0WjBbMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmVybGluMQ8wDQYDVQQHDAZCZXJsaW4xFDASBgNVBAoMC1RydXN0IExpc3RzMRQwEgYDVQQDDAtMb1RFIFNpZ25lcjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJI2t4NHAHvyUmWjFWWq1wRC7wWhoYsdKb//uMpdiAVeBTFlOaaC0DAppVcY94oWO2gRx4Pb5Ae6izprfTFhkSmjUzBRMB0GA1UdDgQWBBRB+dSpSYViEtAu6hNxoHPSbfcZyDAfBgNVHSMEGDAWgBRB+dSpSYViEtAu6hNxoHPSbfcZyDAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0kAMEYCIQDNdv3YAVQqJvxkNHyar2TAfAgJkc83Nwni+jFyvjAjFwIhAOxJw3mCf1Mqq1lO41et3iViCUjdCbpdABXIi3JqzTN8"
+                  "url": "https://trustlists-sandbox.eudihub.de/pid-provider.jwt",
+                  "verifierX509Der": "MIIEyjCCArSgAwIBAgIIJeTjiEtogGgwCwYJKoZIhvcNAQENMIGBMQswCQYDVQQGEwJERTETMBEGA1UECgwKU0lHTjggR21iSDEXMBUGA1UECwwOVHJ1c3QgU2VydmljZXMxITAfBgNVBGEMGE5UUkRFLURFRDI2MDFWLkhSQjI3MTU3MzEhMB8GA1UEAwwYU0lHTjggVUFUIFFFUyBTRUFMIENBIDAyMB4XDTI2MDkwOTE0MjIxN1oXDTMxMDkwODE0MjIxN1owVTELMAkGA1UEBhMCREUxGjAYBgNVBAoMEUNvbW1vbiBDb2RlcyBHbWJIMQ4wDAYDVQRhDAVOVFJERTEaMBgGA1UEAwwRQ29tbW9uIENvZGVzIEdtYkgwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ01Nh+9vG+rcTJLfbYeLOJYNbhw05mDtocOcaRvuyXY+/lO3qnhZVS0EHPTLlI3rjjqlREhUgM/rFvAwepq8Njo4IBPjCCATowDgYDVR0PAQH/BAQDAgZAMAkGA1UdEwQCMAAwHQYDVR0OBBYEFDHelckkKde4CABozuinCZbj3CegMDMGA1UdIAQsMCowHQYLKwYBBAGDxlUBBAAwDjAMBggrBgEFBQcCARYAMAkGBwQAi+xAAQMwWwYIKwYBBQUHAQEETzBNMCYGCCsGAQUFBzABhhpodHRwOi8vb2NzcC1xLnVhdC5zaWduOC5ldTAjBggrBgEFBQcwAoYXaHR0cHM6Ly9zaWduOC5ldS90cnVzdC8wSwYIKwYBBQUHAQMEPzA9MAgGBgQAjkYBATAIBgYEAI5GAQQwEgYGBACORgEFMAgwBhYADAJERTATBgYEAI5GAQYwCQYHBACORgEGAjAfBgNVHSMEGDAWgBTUCi74G1ljfUZsShpFhz20Mqy1/zALBgkqhkiG9w0BAQ0DggIBAJqDeY2OmObmG0DbGZ7EYRYrRlvXAtm3+UeDgA8i09pU4Scd0AxUFepUH8oRPOsHl3awDN+lnXxyouCM07KR/YJZ/QHtjJ/BWlQF0KS9CEmJiACqRi3AOAYT2H7XhsTvavs50kn4V+/GsRYEhOzV+nq3djz2f9a7B5KKTXyamhb6VUyLnolNjjxldkPxwj3UJzsXuRlBnsmBDtNV5fwWICJuf5dADmk1P1/qZypVrPLQILVCnongn0yBDfQWtO0J794MTNQvrXC0QcORG0lAUeHUKIT4qnD2li+BGcEomUmmrfnu/ozWPwy9nty9ETZ4gmEal2UUaw1LvC44gdn++I/8bsG+ma3xPY6LQ2O9UIhEoM5/As9x7JvATgMDldM7Wdf1NE+2dO6M8HJDFL/VK+azx8+YWf1SV8vP2Xi0SDoxLnNvJBX7ZQDvdavTcgIbTCBK5C/pnCDoHy/8u2S+dTJmLQibl8LhNPmrNmy7NB8xJTC68Wz1slPCHQ3DBg/3GjwfR/yKhxWt6HaWpv5Rp5F4n2E45SEfXCx9DpZW7bqW5OUFKosk3OahEGuNsTy+5Zb7nsUmeQPHiGN/zAeqKxWAXRr0ubbuaKfmkK1bGh8fQYbzCRjurjK5PlIpp5dJMw6IqoI6gTbwDPRKKWpmkMxjRpvYIr5GuqgOYn3pHY96"
                 }
               ]
             }
           ]
         },
         {
-          "id": "pid-mso-mdoc",
-          "format": "mso_mdoc",
-          "meta": {
-            "doctype_value": "eu.europa.ec.eudi.pid.1"
-          },
           "claims": [
             {
+              "intent_to_retain": false,
               "path": [
                 "eu.europa.ec.eudi.pid.1",
                 "age_over_18"
-              ],
-              "intent_to_retain": false
+              ]
             },
             {
+              "intent_to_retain": true,
               "path": [
                 "eu.europa.ec.eudi.pid.1",
                 "given_name"
-              ],
-              "intent_to_retain": true
+              ]
             },
             {
+              "intent_to_retain": true,
               "path": [
                 "eu.europa.ec.eudi.pid.1",
                 "family_name"
-              ],
-              "intent_to_retain": true
+              ]
             },
             {
+              "intent_to_retain": true,
               "path": [
                 "eu.europa.ec.eudi.pid.1",
                 "resident_street"
-              ],
-              "intent_to_retain": true
+              ]
             },
             {
+              "intent_to_retain": true,
               "path": [
                 "eu.europa.ec.eudi.pid.1",
                 "resident_postal_code"
-              ],
-              "intent_to_retain": true
+              ]
             },
             {
+              "intent_to_retain": true,
               "path": [
                 "eu.europa.ec.eudi.pid.1",
                 "resident_city"
-              ],
-              "intent_to_retain": true
+              ]
             }
           ],
+          "format": "mso_mdoc",
+          "id": "pid-mso-mdoc",
+          "meta": {
+            "doctype_value": "eu.europa.ec.eudi.pid.1"
+          },
           "trusted_authorities": [
             {
               "type": "etsi_tl",
@@ -129,27 +141,16 @@
                   "trustListId": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3"
                 },
                 {
-                  "url": "https://bmi.usercontent.opencode.de/eudi-wallet/test-trust-lists/pid-provider.jwt",
-                  "verifierX509Der": "MIICDDCCAbGgAwIBAgIUNY57W5ZMQd54F96UP0jRWWnnHCkwCgYIKoZIzj0EAwIwWzELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJlcmxpbjEPMA0GA1UEBwwGQmVybGluMRQwEgYDVQQKDAtUcnVzdCBMaXN0czEUMBIGA1UEAwwLTG9URSBTaWduZXIwHhcNMjYwMzIzMTA1NzE0WhcNMzYwMzIwMTA1NzE0WjBbMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmVybGluMQ8wDQYDVQQHDAZCZXJsaW4xFDASBgNVBAoMC1RydXN0IExpc3RzMRQwEgYDVQQDDAtMb1RFIFNpZ25lcjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJI2t4NHAHvyUmWjFWWq1wRC7wWhoYsdKb//uMpdiAVeBTFlOaaC0DAppVcY94oWO2gRx4Pb5Ae6izprfTFhkSmjUzBRMB0GA1UdDgQWBBRB+dSpSYViEtAu6hNxoHPSbfcZyDAfBgNVHSMEGDAWgBRB+dSpSYViEtAu6hNxoHPSbfcZyDAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0kAMEYCIQDNdv3YAVQqJvxkNHyar2TAfAgJkc83Nwni+jFyvjAjFwIhAOxJw3mCf1Mqq1lO41et3iViCUjdCbpdABXIi3JqzTN8"
+                  "url": "https://trustlists-sandbox.eudihub.de/pid-provider.jwt",
+                  "verifierX509Der": "MIIEyjCCArSgAwIBAgIIJeTjiEtogGgwCwYJKoZIhvcNAQENMIGBMQswCQYDVQQGEwJERTETMBEGA1UECgwKU0lHTjggR21iSDEXMBUGA1UECwwOVHJ1c3QgU2VydmljZXMxITAfBgNVBGEMGE5UUkRFLURFRDI2MDFWLkhSQjI3MTU3MzEhMB8GA1UEAwwYU0lHTjggVUFUIFFFUyBTRUFMIENBIDAyMB4XDTI2MDkwOTE0MjIxN1oXDTMxMDkwODE0MjIxN1owVTELMAkGA1UEBhMCREUxGjAYBgNVBAoMEUNvbW1vbiBDb2RlcyBHbWJIMQ4wDAYDVQRhDAVOVFJERTEaMBgGA1UEAwwRQ29tbW9uIENvZGVzIEdtYkgwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ01Nh+9vG+rcTJLfbYeLOJYNbhw05mDtocOcaRvuyXY+/lO3qnhZVS0EHPTLlI3rjjqlREhUgM/rFvAwepq8Njo4IBPjCCATowDgYDVR0PAQH/BAQDAgZAMAkGA1UdEwQCMAAwHQYDVR0OBBYEFDHelckkKde4CABozuinCZbj3CegMDMGA1UdIAQsMCowHQYLKwYBBAGDxlUBBAAwDjAMBggrBgEFBQcCARYAMAkGBwQAi+xAAQMwWwYIKwYBBQUHAQEETzBNMCYGCCsGAQUFBzABhhpodHRwOi8vb2NzcC1xLnVhdC5zaWduOC5ldTAjBggrBgEFBQcwAoYXaHR0cHM6Ly9zaWduOC5ldS90cnVzdC8wSwYIKwYBBQUHAQMEPzA9MAgGBgQAjkYBATAIBgYEAI5GAQQwEgYGBACORgEFMAgwBhYADAJERTATBgYEAI5GAQYwCQYHBACORgEGAjAfBgNVHSMEGDAWgBTUCi74G1ljfUZsShpFhz20Mqy1/zALBgkqhkiG9w0BAQ0DggIBAJqDeY2OmObmG0DbGZ7EYRYrRlvXAtm3+UeDgA8i09pU4Scd0AxUFepUH8oRPOsHl3awDN+lnXxyouCM07KR/YJZ/QHtjJ/BWlQF0KS9CEmJiACqRi3AOAYT2H7XhsTvavs50kn4V+/GsRYEhOzV+nq3djz2f9a7B5KKTXyamhb6VUyLnolNjjxldkPxwj3UJzsXuRlBnsmBDtNV5fwWICJuf5dADmk1P1/qZypVrPLQILVCnongn0yBDfQWtO0J794MTNQvrXC0QcORG0lAUeHUKIT4qnD2li+BGcEomUmmrfnu/ozWPwy9nty9ETZ4gmEal2UUaw1LvC44gdn++I/8bsG+ma3xPY6LQ2O9UIhEoM5/As9x7JvATgMDldM7Wdf1NE+2dO6M8HJDFL/VK+azx8+YWf1SV8vP2Xi0SDoxLnNvJBX7ZQDvdavTcgIbTCBK5C/pnCDoHy/8u2S+dTJmLQibl8LhNPmrNmy7NB8xJTC68Wz1slPCHQ3DBg/3GjwfR/yKhxWt6HaWpv5Rp5F4n2E45SEfXCx9DpZW7bqW5OUFKosk3OahEGuNsTy+5Zb7nsUmeQPHiGN/zAeqKxWAXRr0ubbuaKfmkK1bGh8fQYbzCRjurjK5PlIpp5dJMw6IqoI6gTbwDPRKKWpmkMxjRpvYIr5GuqgOYn3pHY96"
                 }
               ]
             }
           ]
         }
-      ],
-      "credential_sets": [
-        {
-          "options": [
-            [
-              "pid-sd-jwt"
-            ],
-            [
-              "pid-mso-mdoc"
-            ]
-          ]
-        }
       ]
     },
+    "allowOverasking": true,
     "lifeTime": 300
   }
 }

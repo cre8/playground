@@ -107,6 +107,8 @@ The upstream client secret of the chained authorization server is the one
 exception: it is an operator secret, `PLAYGROUND_CHAINED_AUTH_CLIENT_SECRET`,
 that the instance's `secret-policy.json` grants to the tenant only as that
 client secret toward `https://auth.sandbox.eudi-wallet.org` (a `bound` grant).
+[`eudiplo-config/secret-policy.example.json`](eudiplo-config/secret-policy.example.json)
+holds that grant. Without it, EUDIPLO 11.0 does not import the tenant folder.
 
 `registrar.json` is the exception: EUDIPLO does not resolve placeholders in it yet
 ([EUDIPLO/eudiplo#1087](https://github.com/EUDIPLO/eudiplo/issues/1087)),
@@ -118,7 +120,11 @@ so it is gitignored. Create it from
 1. Check out this repository on the EUDIPLO host.
 2. Provide the variables from `eudiplo-config/.env.example` to the EUDIPLO backend.
 3. Create `eudiplo-config/playground/registrar.json`.
-4. Add the tenant folder to EUDIPLO's `CONFIG_FOLDER`. Every folder in
+4. Copy `eudiplo-config/secret-policy.example.json` to `secret-policy.json` in
+   EUDIPLO's `CONFIG_FOLDER`, or add its `playground` entry to the policy
+   that is already there. The file belongs to the operator: keep it out of
+   reach of whoever can change the tenant folder.
+5. Add the tenant folder to EUDIPLO's `CONFIG_FOLDER`. Every folder in
    `CONFIG_FOLDER` is one tenant, so the playground can sit next to other
    tenants. Symlink it (EUDIPLO 9.0 or later follows symlinked tenant folders):
 

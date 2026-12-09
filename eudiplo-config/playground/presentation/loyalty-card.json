@@ -1,21 +1,22 @@
 {
   "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
-    "generation": 6
+    "generation": 8
   },
   "spec": {
     "registration_cert": {
+      "jwt": "eyJ0eXAiOiJyYy13cnArand0IiwiaWF0IjoxNzk0OTQ5ODgxLCJhbGciOiJFUzM4NCIsIng1YyI6WyJNSUlEMVRDQ0ExdWdBd0lCQWdJVVBwa2hwY2VmS0ZQK1doemE3TWVmeFBqMFF1OHdDZ1lJS29aSXpqMEVBd013Z2FneEN6QUpCZ05WQkFZVEFrUkZNUm93R0FZRFZRUUtEQkZEYjIxdGIyNGdRMjlrWlhNZ1IyMWlTREVpTUNBR0ExVUVZUXdaVGxSU1JFVXRSRVZHTVRFd00xSXVTRkpDTWpnNE1qRTVRakVSTUE4R0ExVUVDd3dJUlZWRVNTQklkV0l4UmpCRUJnTlZCQU1NUFVOdmJXMXZiaUJEYjJSbGN5QkZWVVJKSUVoMVlpQlRZVzVrWW05NElGSmxaMmx6ZEhKaGRHbHZiaUJEWlhKMGFXWnBZMkYwWlhNZ1EwRWdNREV3SGhjTk1qWXhNVEF5TVRRd056TXhXaGNOTWpneE1UQXhNVFF3TnpNeFdqQ0JoREVMTUFrR0ExVUVCaE1DUkVVeEdqQVlCZ05WQkFvTUVVTnZiVzF2YmlCRGIyUmxjeUJIYldKSU1SRXdEd1lEVlFRTERBaEZWVVJKSUVoMVlqRkdNRVFHQTFVRUF3dzlRMjl0Ylc5dUlFTnZaR1Z6SUVWVlJFa2dTSFZpSUZOaGJtUmliM2dnVW1WbmFYTjBjbUYwYVc5dUlFTmxjblJwWm1sallYUmxjeUJGUlNBd01qQjJNQkFHQnlxR1NNNDlBZ0VHQlN1QkJBQWlBMklBQk9OMS9FN3V6RTF0QXFqZHlGNEhCTnlRYWI3OFJJMmpLb0p4YlM0WXEyTTNmRFM4VGVqTHkwVktmWUVtdFNGTERnRSt6Qm5mUklEMXYwb3dSM0hpR1dvL1JPbUJVa29pL0xSU0VQRGh4WGsza01ZVTA3M3duVWRMQ1AwWDFGbm5jYU9DQVdZd2dnRmlNQjBHQTFVZERnUVdCQlE2V3dhMlhaUlhBYStQeXhaQ1JZU2tmcFlCSERBZkJnTlZIU01FR0RBV2dCU2Urb0twM1h2THUzVjFWUm5wOUJQUkpMTjE0ekFNQmdOVkhSTUJBZjhFQWpBQU1BNEdBMVVkRHdFQi93UUVBd0lHUURCR0JnTlZIU0FFUHpBOU1Ec0dEQ3NHQVFRQmhJWmtBd0VCQVRBck1Da0dDQ3NHQVFVRkJ3SUJGaDFvZEhSd2N6b3ZMMlYxWkdrdGFIVmlMbWR2ZGk1a1pTOTBjblZ6ZERCZkJnZ3JCZ0VGQlFjQkFRUlRNRkV3VHdZSUt3WUJCUVVITUFLR1EyaDBkSEJ6T2k4dlpYVmthUzFvZFdJdVoyOTJMbVJsTDNSeWRYTjBMM05oYm1SaWIzZ3RjbVZuYVhOMGNtRjBhVzl1TFdObGNuUnBabWxqWVhSbGN5NXdaVzB3V1FZRFZSMGZCRkl3VURCT29FeWdTb1pJYUhSMGNITTZMeTlqY213dGMyRnVaR0p2ZUM1bGRXUnBMV2gxWWk1bmIzWXVaR1V2WkRNMFptRXdaRGt0T0dZME5pMDBZakJoTFRsaE5qY3RNREEzTm1JeFpUazRPVFZtTUFvR0NDcUdTTTQ5QkFNREEyZ0FNR1VDTVFETk9TZGZzQVhzd3AwQithYkE2dnQrcFdnQjlyVjl4Z3FvWC9MT2VSa2I2aFNFY2pQM3B4RGU3OTNnd3Ara05aRUNNSHB5QVhvR2ZNV0Y1ZEpHY1JhcUkvVmFSbC9xb2pIUmt1eWkyVUFseXU1TDV4UWl3RlJVbGFKVXpUbFpMNnFNMGc9PSJdLCJraWQiOiJMbUl3TklPUC13VWVkX0lKRlN1V1Z1N3cyRmhqRFdtYVNVZUJJenVOUzFBIn0.eyJlbnRpdGxlbWVudHMiOlsiaHR0cHM6Ly91cmkuZXRzaS5vcmcvMTk0NzUvRW50aXRsZW1lbnQvU2VydmljZV9Qcm92aWRlciIsImh0dHBzOi8vdXJpLmV0c2kub3JnLzE5NDc1L0VudGl0bGVtZW50L05vbl9RX0VBQV9Qcm92aWRlciJdLCJzdWIiOiJWQVRERS1VTlZFUklGSUVELTAxYTFlNWYzLTc2MDEtNzE3Mi05Yjg3LWRmMDFiMzc5YjZmNiIsImNvdW50cnkiOiJERSIsImludGVuZGVkX3VzZV9pZCI6IjAxYTFlYjU5LTljYmMtNzFiZi1iMzg3LWM3MjhiZWM3ZWUzYSIsInBvbGljeV9pZCI6WyIwLjQuMC4xOTQ3NS4zLjEiXSwiY3JlZGVudGlhbHMiOlt7ImZvcm1hdCI6ImRjK3NkLWp3dCIsIm1ldGEiOnsidmN0X3ZhbHVlcyI6WyJ1cm46ZXVkaTplYWE6bG95YWx0eS1jYXJkOjEiXX0sImNsYWltIjpbeyJwYXRoIjpbIm1lbWJlcl9pZCJdfV19XSwicHVycG9zZSI6W3sibGFuZyI6ImRlIiwidmFsdWUiOiJVbSBJaHJlIE1pdGdsaWVkc2NoYWZ0IGltIFRyZXVlcHJvZ3JhbW0genUgcHLDvGZlbiJ9LHsibGFuZyI6ImVuIiwidmFsdWUiOiJUbyB2ZXJpZnkgeW91ciBsb3lhbHR5IHByb2dyYW0gbWVtYmVyc2hpcCJ9XSwicmVnaXN0cnlfdXJpIjoiaHR0cHM6Ly9ldWRpLWh1Yi5nb3YuZGUiLCJjZXJ0aWZpY2F0ZV9wb2xpY3kiOiJodHRwczovL2V1ZGktaHViLmdvdi5kZS90cnVzdCIsInNydl9kZXNjcmlwdGlvbiI6W1t7ImxhbmciOiJkZSIsInZhbHVlIjoiUGxheWdyb3VuZCBkZXMgZGV1dHNjaGVuIEVVREkgVGVhbXMifSx7ImxhbmciOiJlbiIsInZhbHVlIjoiUGxheWdyb3VuZCBvZiB0aGUgR2VybWFuIEVVREkgVGVhbSJ9XV0sInB1YmxpY19ib2R5IjpmYWxzZSwic3VwcG9ydF91cmkiOiJodHRwczovL2V4YW1wbGUuY29tIiwic3VwZXJ2aXNvcnlfYXV0aG9yaXR5Ijp7ImVtYWlsIjoicG9zdHN0ZWxsZUBiZmRpLmJ1bmQuZGUiLCJwaG9uZSI6Iis0OTIyODk5Nzc5OTAiLCJ1cmkiOiJodHRwczovL3d3dy5iZmRpLmJ1bmQuZGUifSwicHJpdmFjeV9wb2xpY3kiOiJodHRwczovL2V4YW1wbGUuY29tL3ByaXZhY3kiLCJuYW1lIjoiVW52ZXJpZmllZCAtIFBsYXlncm91bmQiLCJleHAiOjE4MjY0ODU4ODEsInN1Yl9sbiI6IlVudmVyaWZpZWQgLSBQbGF5Z3JvdW5kIiwiaWF0IjoxNzk0OTQ5ODgxLCJqdGkiOiJkNGZlODRmMi00NTE0LTQyNWEtOGUyZS1kNWU2M2I1MTlhZTUiLCJzdGF0dXMiOnsic3RhdHVzX2xpc3QiOnsiaWR4IjozMDMsInVyaSI6Imh0dHBzOi8vdHNsLXNhbmRib3guZXVkaS1odWIuZ292LmRlL2Q3YmIxZTU1LWQ3NWYtNDkzNC1hYTg5LWQwZTc4ZmZkZTk5ZCJ9fX0.Uysd5-sH3X5LZS9JvBeNqlRGerZpMBybUmxd8DAp3VjabnyMyEOQDwML9v0mTuAdYaNeTSuM_s1YqJ5T3hMV2-4ECXFg6J1BFFDqFROnXdPe2YxFdf0_aNZWqI4Ck8hE",
+      "privacy_policy": "https://example.com/privacy",
       "purpose": [
         {
-          "lang": "de",
-          "content": "Um Ihre Mitgliedschaft im Treueprogramm zu prüfen"
+          "content": "Um Ihre Mitgliedschaft im Treueprogramm zu prüfen",
+          "lang": "de"
         },
         {
-          "lang": "en",
-          "content": "To verify your loyalty program membership"
+          "content": "To verify your loyalty program membership",
+          "lang": "en"
         }
-      ],
-      "privacy_policy": "https://example.com/privacy"
+      ]
     },
     "id": "loyalty-card",
     "description": "Presentation for verifying a loyalty membership card credential",
@@ -23,30 +24,20 @@
     "dcql_query": {
       "credentials": [
         {
-          "id": "loyalty-card",
+          "claims": [
+            {
+              "path": [
+                "member_id"
+              ]
+            }
+          ],
           "format": "dc+sd-jwt",
+          "id": "pid-sd-jwt",
           "meta": {
             "vct_values": [
               "urn:eudi:eaa:loyalty-card:1"
             ]
           },
-          "claims": [
-            {
-              "path": [
-                "membership_tier"
-              ]
-            },
-            {
-              "path": [
-                "organization_name"
-              ]
-            },
-            {
-              "path": [
-                "valid_until"
-              ]
-            }
-          ],
           "trusted_authorities": [
             {
               "type": "etsi_tl",

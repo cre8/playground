@@ -1,115 +1,27 @@
 {
   "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
   "metadata": {
-    "generation": 6
+    "generation": 7
   },
   "spec": {
     "registration_cert": {
+      "jwt": "eyJ0eXAiOiJyYy13cnArand0IiwiaWF0IjoxNzk0OTQ4NDMzLCJhbGciOiJFUzM4NCIsIng1YyI6WyJNSUlEMVRDQ0ExdWdBd0lCQWdJVVBwa2hwY2VmS0ZQK1doemE3TWVmeFBqMFF1OHdDZ1lJS29aSXpqMEVBd013Z2FneEN6QUpCZ05WQkFZVEFrUkZNUm93R0FZRFZRUUtEQkZEYjIxdGIyNGdRMjlrWlhNZ1IyMWlTREVpTUNBR0ExVUVZUXdaVGxSU1JFVXRSRVZHTVRFd00xSXVTRkpDTWpnNE1qRTVRakVSTUE4R0ExVUVDd3dJUlZWRVNTQklkV0l4UmpCRUJnTlZCQU1NUFVOdmJXMXZiaUJEYjJSbGN5QkZWVVJKSUVoMVlpQlRZVzVrWW05NElGSmxaMmx6ZEhKaGRHbHZiaUJEWlhKMGFXWnBZMkYwWlhNZ1EwRWdNREV3SGhjTk1qWXhNVEF5TVRRd056TXhXaGNOTWpneE1UQXhNVFF3TnpNeFdqQ0JoREVMTUFrR0ExVUVCaE1DUkVVeEdqQVlCZ05WQkFvTUVVTnZiVzF2YmlCRGIyUmxjeUJIYldKSU1SRXdEd1lEVlFRTERBaEZWVVJKSUVoMVlqRkdNRVFHQTFVRUF3dzlRMjl0Ylc5dUlFTnZaR1Z6SUVWVlJFa2dTSFZpSUZOaGJtUmliM2dnVW1WbmFYTjBjbUYwYVc5dUlFTmxjblJwWm1sallYUmxjeUJGUlNBd01qQjJNQkFHQnlxR1NNNDlBZ0VHQlN1QkJBQWlBMklBQk9OMS9FN3V6RTF0QXFqZHlGNEhCTnlRYWI3OFJJMmpLb0p4YlM0WXEyTTNmRFM4VGVqTHkwVktmWUVtdFNGTERnRSt6Qm5mUklEMXYwb3dSM0hpR1dvL1JPbUJVa29pL0xSU0VQRGh4WGsza01ZVTA3M3duVWRMQ1AwWDFGbm5jYU9DQVdZd2dnRmlNQjBHQTFVZERnUVdCQlE2V3dhMlhaUlhBYStQeXhaQ1JZU2tmcFlCSERBZkJnTlZIU01FR0RBV2dCU2Urb0twM1h2THUzVjFWUm5wOUJQUkpMTjE0ekFNQmdOVkhSTUJBZjhFQWpBQU1BNEdBMVVkRHdFQi93UUVBd0lHUURCR0JnTlZIU0FFUHpBOU1Ec0dEQ3NHQVFRQmhJWmtBd0VCQVRBck1Da0dDQ3NHQVFVRkJ3SUJGaDFvZEhSd2N6b3ZMMlYxWkdrdGFIVmlMbWR2ZGk1a1pTOTBjblZ6ZERCZkJnZ3JCZ0VGQlFjQkFRUlRNRkV3VHdZSUt3WUJCUVVITUFLR1EyaDBkSEJ6T2k4dlpYVmthUzFvZFdJdVoyOTJMbVJsTDNSeWRYTjBMM05oYm1SaWIzZ3RjbVZuYVhOMGNtRjBhVzl1TFdObGNuUnBabWxqWVhSbGN5NXdaVzB3V1FZRFZSMGZCRkl3VURCT29FeWdTb1pJYUhSMGNITTZMeTlqY213dGMyRnVaR0p2ZUM1bGRXUnBMV2gxWWk1bmIzWXVaR1V2WkRNMFptRXdaRGt0T0dZME5pMDBZakJoTFRsaE5qY3RNREEzTm1JeFpUazRPVFZtTUFvR0NDcUdTTTQ5QkFNREEyZ0FNR1VDTVFETk9TZGZzQVhzd3AwQithYkE2dnQrcFdnQjlyVjl4Z3FvWC9MT2VSa2I2aFNFY2pQM3B4RGU3OTNnd3Ara05aRUNNSHB5QVhvR2ZNV0Y1ZEpHY1JhcUkvVmFSbC9xb2pIUmt1eWkyVUFseXU1TDV4UWl3RlJVbGFKVXpUbFpMNnFNMGc9PSJdLCJraWQiOiJMbUl3TklPUC13VWVkX0lKRlN1V1Z1N3cyRmhqRFdtYVNVZUJJenVOUzFBIn0.eyJlbnRpdGxlbWVudHMiOlsiaHR0cHM6Ly91cmkuZXRzaS5vcmcvMTk0NzUvRW50aXRsZW1lbnQvU2VydmljZV9Qcm92aWRlciIsImh0dHBzOi8vdXJpLmV0c2kub3JnLzE5NDc1L0VudGl0bGVtZW50L05vbl9RX0VBQV9Qcm92aWRlciJdLCJzdWIiOiJWQVRERS1VTlZFUklGSUVELTAxYTFlNWYzLTc2MDEtNzE3Mi05Yjg3LWRmMDFiMzc5YjZmNiIsImNvdW50cnkiOiJERSIsImludGVuZGVkX3VzZV9pZCI6IjAxYTFlYjQzLTc5YWQtNzU5MS05OTRlLTlmMTYyZTA2NTNiMSIsInBvbGljeV9pZCI6WyIwLjQuMC4xOTQ3NS4zLjEiXSwiY3JlZGVudGlhbHMiOlt7ImZvcm1hdCI6ImRjK3NkLWp3dCIsIm1ldGEiOnsidmN0X3ZhbHVlcyI6WyJ1cm46ZXVkaTpwaWQ6ZGU6MSJdfSwiY2xhaW0iOlt7InBhdGgiOlsiYWRkcmVzcyIsImxvY2FsaXR5Il19XX0seyJmb3JtYXQiOiJtc29fbWRvYyIsIm1ldGEiOnsiZG9jdHlwZV92YWx1ZSI6ImV1LmV1cm9wYS5lYy5ldWRpLnBpZC4xIn0sImNsYWltIjpbeyJwYXRoIjpbImV1LmV1cm9wYS5lYy5ldWRpLnBpZC4xIiwicmVzaWRlbnRfY2l0eSJdfV19LHsiZm9ybWF0IjoiZGMrc2Qtand0IiwibWV0YSI6eyJ2Y3RfdmFsdWVzIjpbInVybjpkZTplYWE6ZWhyZW5hbXRza2FydGU6MSJdfSwiY2xhaW0iOlt7InBhdGgiOlsiY2FyZF9pZCJdfV19XSwicHVycG9zZSI6W3sibGFuZyI6ImRlIiwidmFsdWUiOiJVbSBJaHJlbiBBbnNwcnVjaCBhdWYgZGVuIEFud29obmVycmFiYXR0IHp1IHByw7xmZW4ifSx7ImxhbmciOiJlbiIsInZhbHVlIjoiVG8gY2hlY2sgeW91ciBlbGlnaWJpbGl0eSBmb3IgdGhlIHJlc2lkZW50IGRpc2NvdW50In1dLCJyZWdpc3RyeV91cmkiOiJodHRwczovL2V1ZGktaHViLmdvdi5kZSIsImNlcnRpZmljYXRlX3BvbGljeSI6Imh0dHBzOi8vZXVkaS1odWIuZ292LmRlL3RydXN0Iiwic3J2X2Rlc2NyaXB0aW9uIjpbW3sibGFuZyI6ImRlIiwidmFsdWUiOiJQbGF5Z3JvdW5kIGRlcyBkZXV0c2NoZW4gRVVESSBUZWFtcyJ9LHsibGFuZyI6ImVuIiwidmFsdWUiOiJQbGF5Z3JvdW5kIG9mIHRoZSBHZXJtYW4gRVVESSBUZWFtIn1dXSwicHVibGljX2JvZHkiOmZhbHNlLCJzdXBwb3J0X3VyaSI6Imh0dHBzOi8vZXhhbXBsZS5jb20iLCJzdXBlcnZpc29yeV9hdXRob3JpdHkiOnsiZW1haWwiOiJwb3N0c3RlbGxlQGJmZGkuYnVuZC5kZSIsInBob25lIjoiKzQ5MjI4OTk3Nzk5MCIsInVyaSI6Imh0dHBzOi8vd3d3LmJmZGkuYnVuZC5kZSJ9LCJwcml2YWN5X3BvbGljeSI6Imh0dHBzOi8vZXhhbXBsZS5jb20vcHJpdmFjeSIsIm5hbWUiOiJVbnZlcmlmaWVkIC0gUGxheWdyb3VuZCIsImV4cCI6MTgyNjQ4NDQzMywic3ViX2xuIjoiVW52ZXJpZmllZCAtIFBsYXlncm91bmQiLCJpYXQiOjE3OTQ5NDg0MzMsImp0aSI6ImI3YmUwMjAyLTE2YjMtNDUyOC04YzhjLTc0OGVlYzc4ZGFlMSIsInN0YXR1cyI6eyJzdGF0dXNfbGlzdCI6eyJpZHgiOjMwMiwidXJpIjoiaHR0cHM6Ly90c2wtc2FuZGJveC5ldWRpLWh1Yi5nb3YuZGUvZDdiYjFlNTUtZDc1Zi00OTM0LWFhODktZDBlNzhmZmRlOTlkIn19fQ.IBPxsnmltLM9sk0c1FpsnnTtlSvSHi0dnv4EoKaSk23egknUjVrNka1WiQk5PWQD600ZaW7v0_w7auQFlrqkvqK0VwNwK4sH98nguO7BItkntIQubUa9GGldsqsjOgIC",
+      "privacy_policy": "https://example.com/privacy",
       "purpose": [
         {
-          "lang": "de",
-          "content": "Um Ihren Anspruch auf den Anwohnerrabatt zu prüfen"
+          "content": "Um Ihren Anspruch auf den Anwohnerrabatt zu prüfen",
+          "lang": "de"
         },
         {
-          "lang": "en",
-          "content": "To check your eligibility for the resident discount"
+          "content": "To check your eligibility for the resident discount",
+          "lang": "en"
         }
-      ],
-      "privacy_policy": "https://example.com/privacy"
+      ]
     },
     "id": "resident-city",
     "description": "Resident City Verification - Only requests city/locality for residency discount eligibility",
     "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/museum-discount/?session={sessionId}",
     "dcql_query": {
-      "credentials": [
-        {
-          "id": "pid-sd-jwt",
-          "format": "dc+sd-jwt",
-          "meta": {
-            "vct_values": [
-              "urn:eudi:pid:de:1"
-            ]
-          },
-          "claims": [
-            {
-              "path": [
-                "address",
-                "locality"
-              ]
-            }
-          ],
-          "trusted_authorities": [
-            {
-              "type": "etsi_tl",
-              "values": [
-                {
-                  "trustListId": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3"
-                },
-                {
-                  "url": "https://bmi.usercontent.opencode.de/eudi-wallet/test-trust-lists/pid-provider.jwt",
-                  "verifierX509Der": "MIICDDCCAbGgAwIBAgIUNY57W5ZMQd54F96UP0jRWWnnHCkwCgYIKoZIzj0EAwIwWzELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJlcmxpbjEPMA0GA1UEBwwGQmVybGluMRQwEgYDVQQKDAtUcnVzdCBMaXN0czEUMBIGA1UEAwwLTG9URSBTaWduZXIwHhcNMjYwMzIzMTA1NzE0WhcNMzYwMzIwMTA1NzE0WjBbMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmVybGluMQ8wDQYDVQQHDAZCZXJsaW4xFDASBgNVBAoMC1RydXN0IExpc3RzMRQwEgYDVQQDDAtMb1RFIFNpZ25lcjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJI2t4NHAHvyUmWjFWWq1wRC7wWhoYsdKb//uMpdiAVeBTFlOaaC0DAppVcY94oWO2gRx4Pb5Ae6izprfTFhkSmjUzBRMB0GA1UdDgQWBBRB+dSpSYViEtAu6hNxoHPSbfcZyDAfBgNVHSMEGDAWgBRB+dSpSYViEtAu6hNxoHPSbfcZyDAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0kAMEYCIQDNdv3YAVQqJvxkNHyar2TAfAgJkc83Nwni+jFyvjAjFwIhAOxJw3mCf1Mqq1lO41et3iViCUjdCbpdABXIi3JqzTN8"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "pid-mso-mdoc",
-          "format": "mso_mdoc",
-          "meta": {
-            "doctype_value": "eu.europa.ec.eudi.pid.1"
-          },
-          "claims": [
-            {
-              "path": [
-                "eu.europa.ec.eudi.pid.1",
-                "resident_city"
-              ],
-              "intent_to_retain": false
-            }
-          ],
-          "trusted_authorities": [
-            {
-              "type": "etsi_tl",
-              "values": [
-                {
-                  "trustListId": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3"
-                },
-                {
-                  "url": "https://bmi.usercontent.opencode.de/eudi-wallet/test-trust-lists/pid-provider.jwt",
-                  "verifierX509Der": "MIICDDCCAbGgAwIBAgIUNY57W5ZMQd54F96UP0jRWWnnHCkwCgYIKoZIzj0EAwIwWzELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJlcmxpbjEPMA0GA1UEBwwGQmVybGluMRQwEgYDVQQKDAtUcnVzdCBMaXN0czEUMBIGA1UEAwwLTG9URSBTaWduZXIwHhcNMjYwMzIzMTA1NzE0WhcNMzYwMzIwMTA1NzE0WjBbMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmVybGluMQ8wDQYDVQQHDAZCZXJsaW4xFDASBgNVBAoMC1RydXN0IExpc3RzMRQwEgYDVQQDDAtMb1RFIFNpZ25lcjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJI2t4NHAHvyUmWjFWWq1wRC7wWhoYsdKb//uMpdiAVeBTFlOaaC0DAppVcY94oWO2gRx4Pb5Ae6izprfTFhkSmjUzBRMB0GA1UdDgQWBBRB+dSpSYViEtAu6hNxoHPSbfcZyDAfBgNVHSMEGDAWgBRB+dSpSYViEtAu6hNxoHPSbfcZyDAPBgNVHRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0kAMEYCIQDNdv3YAVQqJvxkNHyar2TAfAgJkc83Nwni+jFyvjAjFwIhAOxJw3mCf1Mqq1lO41et3iViCUjdCbpdABXIi3JqzTN8"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "honorary",
-          "format": "dc+sd-jwt",
-          "meta": {
-            "vct_values": [
-              "urn:de:eaa:ehrenamtskarte:1"
-            ]
-          },
-          "claims": [
-            {
-              "path": [
-                "card_id"
-              ]
-            }
-          ],
-          "trusted_authorities": [
-            {
-              "type": "etsi_tl",
-              "values": [
-                {
-                  "trustListId": "playground-eaa"
-                }
-              ]
-            }
-          ]
-        }
-      ],
       "credential_sets": [
         {
           "options": [
@@ -122,6 +34,95 @@
             [
               "pid-mso-mdoc"
             ]
+          ]
+        }
+      ],
+      "credentials": [
+        {
+          "claims": [
+            {
+              "path": [
+                "address",
+                "locality"
+              ]
+            }
+          ],
+          "format": "dc+sd-jwt",
+          "id": "pid-sd-jwt",
+          "meta": {
+            "vct_values": [
+              "urn:eudi:pid:de:1"
+            ]
+          },
+          "trusted_authorities": [
+            {
+              "type": "etsi_tl",
+              "values": [
+                {
+                  "trustListId": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3"
+                },
+                {
+                  "url": "https://trustlists-sandbox.eudihub.de/pid-provider.jwt",
+                  "verifierX509Der": "MIIEyjCCArSgAwIBAgIIJeTjiEtogGgwCwYJKoZIhvcNAQENMIGBMQswCQYDVQQGEwJERTETMBEGA1UECgwKU0lHTjggR21iSDEXMBUGA1UECwwOVHJ1c3QgU2VydmljZXMxITAfBgNVBGEMGE5UUkRFLURFRDI2MDFWLkhSQjI3MTU3MzEhMB8GA1UEAwwYU0lHTjggVUFUIFFFUyBTRUFMIENBIDAyMB4XDTI2MDkwOTE0MjIxN1oXDTMxMDkwODE0MjIxN1owVTELMAkGA1UEBhMCREUxGjAYBgNVBAoMEUNvbW1vbiBDb2RlcyBHbWJIMQ4wDAYDVQRhDAVOVFJERTEaMBgGA1UEAwwRQ29tbW9uIENvZGVzIEdtYkgwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ01Nh+9vG+rcTJLfbYeLOJYNbhw05mDtocOcaRvuyXY+/lO3qnhZVS0EHPTLlI3rjjqlREhUgM/rFvAwepq8Njo4IBPjCCATowDgYDVR0PAQH/BAQDAgZAMAkGA1UdEwQCMAAwHQYDVR0OBBYEFDHelckkKde4CABozuinCZbj3CegMDMGA1UdIAQsMCowHQYLKwYBBAGDxlUBBAAwDjAMBggrBgEFBQcCARYAMAkGBwQAi+xAAQMwWwYIKwYBBQUHAQEETzBNMCYGCCsGAQUFBzABhhpodHRwOi8vb2NzcC1xLnVhdC5zaWduOC5ldTAjBggrBgEFBQcwAoYXaHR0cHM6Ly9zaWduOC5ldS90cnVzdC8wSwYIKwYBBQUHAQMEPzA9MAgGBgQAjkYBATAIBgYEAI5GAQQwEgYGBACORgEFMAgwBhYADAJERTATBgYEAI5GAQYwCQYHBACORgEGAjAfBgNVHSMEGDAWgBTUCi74G1ljfUZsShpFhz20Mqy1/zALBgkqhkiG9w0BAQ0DggIBAJqDeY2OmObmG0DbGZ7EYRYrRlvXAtm3+UeDgA8i09pU4Scd0AxUFepUH8oRPOsHl3awDN+lnXxyouCM07KR/YJZ/QHtjJ/BWlQF0KS9CEmJiACqRi3AOAYT2H7XhsTvavs50kn4V+/GsRYEhOzV+nq3djz2f9a7B5KKTXyamhb6VUyLnolNjjxldkPxwj3UJzsXuRlBnsmBDtNV5fwWICJuf5dADmk1P1/qZypVrPLQILVCnongn0yBDfQWtO0J794MTNQvrXC0QcORG0lAUeHUKIT4qnD2li+BGcEomUmmrfnu/ozWPwy9nty9ETZ4gmEal2UUaw1LvC44gdn++I/8bsG+ma3xPY6LQ2O9UIhEoM5/As9x7JvATgMDldM7Wdf1NE+2dO6M8HJDFL/VK+azx8+YWf1SV8vP2Xi0SDoxLnNvJBX7ZQDvdavTcgIbTCBK5C/pnCDoHy/8u2S+dTJmLQibl8LhNPmrNmy7NB8xJTC68Wz1slPCHQ3DBg/3GjwfR/yKhxWt6HaWpv5Rp5F4n2E45SEfXCx9DpZW7bqW5OUFKosk3OahEGuNsTy+5Zb7nsUmeQPHiGN/zAeqKxWAXRr0ubbuaKfmkK1bGh8fQYbzCRjurjK5PlIpp5dJMw6IqoI6gTbwDPRKKWpmkMxjRpvYIr5GuqgOYn3pHY96"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "claims": [
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "resident_city"
+              ]
+            }
+          ],
+          "format": "mso_mdoc",
+          "id": "pid-mso-mdoc",
+          "meta": {
+            "doctype_value": "eu.europa.ec.eudi.pid.1"
+          },
+          "trusted_authorities": [
+            {
+              "type": "etsi_tl",
+              "values": [
+                {
+                  "trustListId": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3"
+                },
+                {
+                  "url": "https://trustlists-sandbox.eudihub.de/pid-provider.jwt",
+                  "verifierX509Der": "MIIEyjCCArSgAwIBAgIIJeTjiEtogGgwCwYJKoZIhvcNAQENMIGBMQswCQYDVQQGEwJERTETMBEGA1UECgwKU0lHTjggR21iSDEXMBUGA1UECwwOVHJ1c3QgU2VydmljZXMxITAfBgNVBGEMGE5UUkRFLURFRDI2MDFWLkhSQjI3MTU3MzEhMB8GA1UEAwwYU0lHTjggVUFUIFFFUyBTRUFMIENBIDAyMB4XDTI2MDkwOTE0MjIxN1oXDTMxMDkwODE0MjIxN1owVTELMAkGA1UEBhMCREUxGjAYBgNVBAoMEUNvbW1vbiBDb2RlcyBHbWJIMQ4wDAYDVQRhDAVOVFJERTEaMBgGA1UEAwwRQ29tbW9uIENvZGVzIEdtYkgwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ01Nh+9vG+rcTJLfbYeLOJYNbhw05mDtocOcaRvuyXY+/lO3qnhZVS0EHPTLlI3rjjqlREhUgM/rFvAwepq8Njo4IBPjCCATowDgYDVR0PAQH/BAQDAgZAMAkGA1UdEwQCMAAwHQYDVR0OBBYEFDHelckkKde4CABozuinCZbj3CegMDMGA1UdIAQsMCowHQYLKwYBBAGDxlUBBAAwDjAMBggrBgEFBQcCARYAMAkGBwQAi+xAAQMwWwYIKwYBBQUHAQEETzBNMCYGCCsGAQUFBzABhhpodHRwOi8vb2NzcC1xLnVhdC5zaWduOC5ldTAjBggrBgEFBQcwAoYXaHR0cHM6Ly9zaWduOC5ldS90cnVzdC8wSwYIKwYBBQUHAQMEPzA9MAgGBgQAjkYBATAIBgYEAI5GAQQwEgYGBACORgEFMAgwBhYADAJERTATBgYEAI5GAQYwCQYHBACORgEGAjAfBgNVHSMEGDAWgBTUCi74G1ljfUZsShpFhz20Mqy1/zALBgkqhkiG9w0BAQ0DggIBAJqDeY2OmObmG0DbGZ7EYRYrRlvXAtm3+UeDgA8i09pU4Scd0AxUFepUH8oRPOsHl3awDN+lnXxyouCM07KR/YJZ/QHtjJ/BWlQF0KS9CEmJiACqRi3AOAYT2H7XhsTvavs50kn4V+/GsRYEhOzV+nq3djz2f9a7B5KKTXyamhb6VUyLnolNjjxldkPxwj3UJzsXuRlBnsmBDtNV5fwWICJuf5dADmk1P1/qZypVrPLQILVCnongn0yBDfQWtO0J794MTNQvrXC0QcORG0lAUeHUKIT4qnD2li+BGcEomUmmrfnu/ozWPwy9nty9ETZ4gmEal2UUaw1LvC44gdn++I/8bsG+ma3xPY6LQ2O9UIhEoM5/As9x7JvATgMDldM7Wdf1NE+2dO6M8HJDFL/VK+azx8+YWf1SV8vP2Xi0SDoxLnNvJBX7ZQDvdavTcgIbTCBK5C/pnCDoHy/8u2S+dTJmLQibl8LhNPmrNmy7NB8xJTC68Wz1slPCHQ3DBg/3GjwfR/yKhxWt6HaWpv5Rp5F4n2E45SEfXCx9DpZW7bqW5OUFKosk3OahEGuNsTy+5Zb7nsUmeQPHiGN/zAeqKxWAXRr0ubbuaKfmkK1bGh8fQYbzCRjurjK5PlIpp5dJMw6IqoI6gTbwDPRKKWpmkMxjRpvYIr5GuqgOYn3pHY96"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "claims": [
+            {
+              "path": [
+                "card_id"
+              ]
+            }
+          ],
+          "format": "dc+sd-jwt",
+          "id": "honorary",
+          "meta": {
+            "vct_values": [
+              "urn:de:eaa:ehrenamtskarte:1"
+            ]
+          },
+          "trusted_authorities": [
+            {
+              "type": "etsi_tl",
+              "values": [
+                {
+                  "trustListId": "playground-eaa"
+                }
+              ]
+            }
           ]
         }
       ]

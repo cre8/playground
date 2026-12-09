@@ -5,17 +5,18 @@
   },
   "spec": {
     "registration_cert": {
+      "jwt": "eyJ0eXAiOiJyYy13cnArand0IiwiaWF0IjoxNzk0OTQ3OTQ4LCJhbGciOiJFUzM4NCIsIng1YyI6WyJNSUlEMVRDQ0ExdWdBd0lCQWdJVVBwa2hwY2VmS0ZQK1doemE3TWVmeFBqMFF1OHdDZ1lJS29aSXpqMEVBd013Z2FneEN6QUpCZ05WQkFZVEFrUkZNUm93R0FZRFZRUUtEQkZEYjIxdGIyNGdRMjlrWlhNZ1IyMWlTREVpTUNBR0ExVUVZUXdaVGxSU1JFVXRSRVZHTVRFd00xSXVTRkpDTWpnNE1qRTVRakVSTUE4R0ExVUVDd3dJUlZWRVNTQklkV0l4UmpCRUJnTlZCQU1NUFVOdmJXMXZiaUJEYjJSbGN5QkZWVVJKSUVoMVlpQlRZVzVrWW05NElGSmxaMmx6ZEhKaGRHbHZiaUJEWlhKMGFXWnBZMkYwWlhNZ1EwRWdNREV3SGhjTk1qWXhNVEF5TVRRd056TXhXaGNOTWpneE1UQXhNVFF3TnpNeFdqQ0JoREVMTUFrR0ExVUVCaE1DUkVVeEdqQVlCZ05WQkFvTUVVTnZiVzF2YmlCRGIyUmxjeUJIYldKSU1SRXdEd1lEVlFRTERBaEZWVVJKSUVoMVlqRkdNRVFHQTFVRUF3dzlRMjl0Ylc5dUlFTnZaR1Z6SUVWVlJFa2dTSFZpSUZOaGJtUmliM2dnVW1WbmFYTjBjbUYwYVc5dUlFTmxjblJwWm1sallYUmxjeUJGUlNBd01qQjJNQkFHQnlxR1NNNDlBZ0VHQlN1QkJBQWlBMklBQk9OMS9FN3V6RTF0QXFqZHlGNEhCTnlRYWI3OFJJMmpLb0p4YlM0WXEyTTNmRFM4VGVqTHkwVktmWUVtdFNGTERnRSt6Qm5mUklEMXYwb3dSM0hpR1dvL1JPbUJVa29pL0xSU0VQRGh4WGsza01ZVTA3M3duVWRMQ1AwWDFGbm5jYU9DQVdZd2dnRmlNQjBHQTFVZERnUVdCQlE2V3dhMlhaUlhBYStQeXhaQ1JZU2tmcFlCSERBZkJnTlZIU01FR0RBV2dCU2Urb0twM1h2THUzVjFWUm5wOUJQUkpMTjE0ekFNQmdOVkhSTUJBZjhFQWpBQU1BNEdBMVVkRHdFQi93UUVBd0lHUURCR0JnTlZIU0FFUHpBOU1Ec0dEQ3NHQVFRQmhJWmtBd0VCQVRBck1Da0dDQ3NHQVFVRkJ3SUJGaDFvZEhSd2N6b3ZMMlYxWkdrdGFIVmlMbWR2ZGk1a1pTOTBjblZ6ZERCZkJnZ3JCZ0VGQlFjQkFRUlRNRkV3VHdZSUt3WUJCUVVITUFLR1EyaDBkSEJ6T2k4dlpYVmthUzFvZFdJdVoyOTJMbVJsTDNSeWRYTjBMM05oYm1SaWIzZ3RjbVZuYVhOMGNtRjBhVzl1TFdObGNuUnBabWxqWVhSbGN5NXdaVzB3V1FZRFZSMGZCRkl3VURCT29FeWdTb1pJYUhSMGNITTZMeTlqY213dGMyRnVaR0p2ZUM1bGRXUnBMV2gxWWk1bmIzWXVaR1V2WkRNMFptRXdaRGt0T0dZME5pMDBZakJoTFRsaE5qY3RNREEzTm1JeFpUazRPVFZtTUFvR0NDcUdTTTQ5QkFNREEyZ0FNR1VDTVFETk9TZGZzQVhzd3AwQithYkE2dnQrcFdnQjlyVjl4Z3FvWC9MT2VSa2I2aFNFY2pQM3B4RGU3OTNnd3Ara05aRUNNSHB5QVhvR2ZNV0Y1ZEpHY1JhcUkvVmFSbC9xb2pIUmt1eWkyVUFseXU1TDV4UWl3RlJVbGFKVXpUbFpMNnFNMGc9PSJdLCJraWQiOiJMbUl3TklPUC13VWVkX0lKRlN1V1Z1N3cyRmhqRFdtYVNVZUJJenVOUzFBIn0.eyJlbnRpdGxlbWVudHMiOlsiaHR0cHM6Ly91cmkuZXRzaS5vcmcvMTk0NzUvRW50aXRsZW1lbnQvU2VydmljZV9Qcm92aWRlciIsImh0dHBzOi8vdXJpLmV0c2kub3JnLzE5NDc1L0VudGl0bGVtZW50L05vbl9RX0VBQV9Qcm92aWRlciJdLCJzdWIiOiJWQVRERS1VTlZFUklGSUVELTAxYTFlNWYzLTc2MDEtNzE3Mi05Yjg3LWRmMDFiMzc5YjZmNiIsImNvdW50cnkiOiJERSIsImludGVuZGVkX3VzZV9pZCI6IjAxYTFlYjNjLTFlNDItNzY5Yy04ZTkzLWZjZjI3OWRiMGFmZSIsInBvbGljeV9pZCI6WyIwLjQuMC4xOTQ3NS4zLjEiXSwiY3JlZGVudGlhbHMiOlt7ImZvcm1hdCI6Im1zb19tZG9jIiwibWV0YSI6eyJkb2N0eXBlX3ZhbHVlIjoiZXUuZXVyb3BhLmVjLmV1ZGkubWRsLjEifSwiY2xhaW0iOlt7InBhdGgiOlsib3JnLmlzby4xODAxMy41LjEiLCJmYW1pbHlfbmFtZSJdfSx7InBhdGgiOlsib3JnLmlzby4xODAxMy41LjEiLCJnaXZlbl9uYW1lIl19LHsicGF0aCI6WyJvcmcuaXNvLjE4MDEzLjUuMSIsImJpcnRoX2RhdGUiXX0seyJwYXRoIjpbIm9yZy5pc28uMTgwMTMuNS4xIiwiZG9jdW1lbnRfbnVtYmVyIl19LHsicGF0aCI6WyJvcmcuaXNvLjE4MDEzLjUuMSIsImRyaXZpbmdfcHJpdmlsZWdlcyJdfSx7InBhdGgiOlsib3JnLmlzby4xODAxMy41LjEiLCJleHBpcnlfZGF0ZSJdfSx7InBhdGgiOlsib3JnLmlzby4xODAxMy41LjEiLCJpc3N1aW5nX2F1dGhvcml0eSJdfSx7InBhdGgiOlsib3JnLmlzby4xODAxMy41LjEiLCJ1bl9kaXN0aW5ndWlzaGluZ19zaWduIl19XX1dLCJwdXJwb3NlIjpbeyJsYW5nIjoiZGUiLCJ2YWx1ZSI6IlVtIGVpbiBBdXRvIHp1IG1pZXRlbiJ9LHsibGFuZyI6ImVuIiwidmFsdWUiOiJUbyByZW50IGEgY2FyIn1dLCJyZWdpc3RyeV91cmkiOiJodHRwczovL2V1ZGktaHViLmdvdi5kZSIsImNlcnRpZmljYXRlX3BvbGljeSI6Imh0dHBzOi8vZXVkaS1odWIuZ292LmRlL3RydXN0Iiwic3J2X2Rlc2NyaXB0aW9uIjpbW3sibGFuZyI6ImRlIiwidmFsdWUiOiJQbGF5Z3JvdW5kIGRlcyBkZXV0c2NoZW4gRVVESSBUZWFtcyJ9LHsibGFuZyI6ImVuIiwidmFsdWUiOiJQbGF5Z3JvdW5kIG9mIHRoZSBHZXJtYW4gRVVESSBUZWFtIn1dXSwicHVibGljX2JvZHkiOmZhbHNlLCJzdXBwb3J0X3VyaSI6Imh0dHBzOi8vZXhhbXBsZS5jb20iLCJzdXBlcnZpc29yeV9hdXRob3JpdHkiOnsiZW1haWwiOiJwb3N0c3RlbGxlQGJmZGkuYnVuZC5kZSIsInBob25lIjoiKzQ5MjI4OTk3Nzk5MCIsInVyaSI6Imh0dHBzOi8vd3d3LmJmZGkuYnVuZC5kZSJ9LCJwcml2YWN5X3BvbGljeSI6Imh0dHBzOi8vZXhhbXBsZS5jb20vcHJpdmFjeSIsIm5hbWUiOiJVbnZlcmlmaWVkIC0gUGxheWdyb3VuZCIsImV4cCI6MTgyNjQ4Mzk0OCwic3ViX2xuIjoiVW52ZXJpZmllZCAtIFBsYXlncm91bmQiLCJpYXQiOjE3OTQ5NDc5NDgsImp0aSI6ImY2NGI3MDA3LWQ3ODktNGE0OC04YWRjLWU2ZmE1MzllZjE3MiIsInN0YXR1cyI6eyJzdGF0dXNfbGlzdCI6eyJpZHgiOjI4NiwidXJpIjoiaHR0cHM6Ly90c2wtc2FuZGJveC5ldWRpLWh1Yi5nb3YuZGUvZDdiYjFlNTUtZDc1Zi00OTM0LWFhODktZDBlNzhmZmRlOTlkIn19fQ.Dpv5wv597BRpgxR1wEOr4NQZ0RxHx-OFw5hThkEKrMU397XVqcb4hbAMw09lG9w81dkUcL2xTrTjF9kNtaXcIXZ1jxq600bEEsorYxU2-DXSmQc8RFs3FT6qfbwymUiR",
+      "privacy_policy": "https://example.com/privacy",
       "purpose": [
         {
-          "lang": "de",
-          "content": "Um ein Auto zu mieten"
+          "content": "Um ein Auto zu mieten",
+          "lang": "de"
         },
         {
-          "lang": "en",
-          "content": "To rent a car"
+          "content": "To rent a car",
+          "lang": "en"
         }
-      ],
-      "privacy_policy": "https://example.com/privacy"
+      ]
     },
     "id": "driving-license",
     "description": "To rent a car",
@@ -23,11 +24,6 @@
     "dcql_query": {
       "credentials": [
         {
-          "id": "mdl",
-          "format": "mso_mdoc",
-          "meta": {
-            "doctype_value": "eu.europa.ec.eudi.mdl.1"
-          },
           "claims": [
             {
               "path": [
@@ -78,6 +74,11 @@
               ]
             }
           ],
+          "format": "mso_mdoc",
+          "id": "mdl",
+          "meta": {
+            "doctype_value": "eu.europa.ec.eudi.mdl.1"
+          },
           "trusted_authorities": [
             {
               "type": "etsi_tl",
