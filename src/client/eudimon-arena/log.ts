@@ -1,6 +1,6 @@
 /**
  * "Under the hood" panel of the EUDIMON arena: one entry per turn with the
- * presentation request, the disclosed claims and what Gary still doesn't know.
+ * presentation request, the disclosed claims and what Kai still doesn't know.
  */
 
 import type { LogEntry } from './battle';
@@ -51,7 +51,7 @@ function chips(names: string[], className: string): HTMLElement {
   return list;
 }
 
-/** Claims Gary has not seen in any response so far */
+/** Claims Kai has not seen in any response so far */
 export function neverShared(log: LogEntry[]): string[] {
   const seen = new Set(log.flatMap((entry) => entry.received.map(([claim]) => claim)));
   return CREDENTIAL_CLAIMS.filter((claim) => !seen.has(claim));
@@ -65,7 +65,7 @@ export function renderLog(list: HTMLOListElement, summary: HTMLElement, log: Log
     element('span', undefined, 'Never shared: '),
     hidden.length > 0
       ? chips(hidden, 'chip hidden-claim')
-      : element('strong', undefined, 'nothing, Gary knows everything.')
+      : element('strong', undefined, 'nothing, Kai knows everything.')
   );
 
   const seen = new Set<string>();

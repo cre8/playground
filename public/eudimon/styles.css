@@ -1,7 +1,7 @@
 /*
- * EUDIMON - Gen 1 look: white boxes, black pixel borders, pixel font. The
+ * EUDIMON - 8-bit look: white boxes, black pixel borders, pixel font. The
  * sprites bring their own palettes, the UI uses the playground blue as accent.
- * Shared by Professor Oak's lab (/eudimon/) and the arena (/eudimon/arena/).
+ * Shared by Professor Amber's lab (/eudimon/) and the arena (/eudimon/arena/).
  */
 
 @font-face {
@@ -562,7 +562,7 @@ a {
 }
 
 /* =============================================================================
- * Professor Oak's lab
+ * Professor Amber's lab
  * ========================================================================== */
 
 .lab-stage {

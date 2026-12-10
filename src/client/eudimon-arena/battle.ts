@@ -96,7 +96,7 @@ export async function startBattle(sessionId: string): Promise<BattleState> {
   return { ...battle, version: STORAGE_VERSION, battleId, log: [], handled: [sessionId] };
 }
 
-/** Uses a move: one Gary already knows, or a new one with the session that disclosed it */
+/** Uses a move: one Kai already knows, or a new one with the session that disclosed it */
 export function takeTurn(battleId: string, slot: number, sessionId?: string): Promise<TurnResult> {
   return referee<TurnResult>(`/battles/${encodeURIComponent(battleId)}/turns`, {
     slot,
@@ -104,7 +104,7 @@ export function takeTurn(battleId: string, slot: number, sessionId?: string): Pr
   });
 }
 
-/** Gary's Pikachu, only for a battle the server saw won */
+/** Kai's Zaptero, only for a battle the server saw won */
 export function claimReward(battleId: string): Promise<RewardOffer> {
   return referee<RewardOffer>(`/battles/${encodeURIComponent(battleId)}/reward`, {});
 }

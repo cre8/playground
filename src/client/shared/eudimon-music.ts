@@ -1,6 +1,5 @@
 /**
- * EUDIMON music: original 8-bit tunes in the style of the Gen 1 games (not
- * the games' tracks) and the music on/off button. Music starts with the
+ * EUDIMON music: original 8-bit tunes and the music on/off button. Music starts with the
  * first click or key press, since browsers block audio before that.
  */
 
@@ -10,7 +9,7 @@ const STORAGE_KEY = 'eudimon-music';
 
 const repeat = (pattern: string, times: number): string => Array(times).fill(pattern).join(' ');
 
-/** Professor Oak's lab: easygoing, C major */
+/** Professor Amber's lab: easygoing, C major */
 export const LAB_THEME: Song = {
   bpm: 116,
   loop: true,
@@ -49,7 +48,7 @@ export const LAB_THEME: Song = {
   },
 };
 
-/** Battle against Gary: fast, E minor, with a chromatic run as intro */
+/** Battle against Kai: fast, E minor, with a chromatic run as intro */
 export const BATTLE_THEME: Song = {
   bpm: 168,
   loop: true,

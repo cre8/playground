@@ -7,7 +7,7 @@
     <title>EUDIMON Arena | EUDI Wallet Playground</title>
     <meta
       name="description"
-      content="Turn-based EUDIMON battle against Gary: every move you use for the first time is disclosed with a separate presentation request."
+      content="Turn-based EUDIMON battle against Kai: every move you use for the first time is disclosed with a separate presentation request."
     />
     <link rel="stylesheet" href="/eudimon/styles.css" />
     <script
@@ -37,7 +37,7 @@
 
     <main class="gb-main">
       <section class="gb-screen" aria-labelledby="arenaTitle">
-        <h1 id="arenaTitle" class="visually-hidden">EUDIMON arena: battle against Gary</h1>
+        <h1 id="arenaTitle" class="visually-hidden">EUDIMON arena: battle against Kai</h1>
 
         <div id="battle" class="battle">
           <div id="foeHud" class="hud foe-hud hidden" aria-label="Opponent">
@@ -71,7 +71,7 @@
         <div class="gb-menu-anchor">
           <div id="sendOutMenu" class="gb-box gb-menu hidden" role="group" aria-label="Choose your EUDIMON">
             <button id="sendStarterBtn" type="button" class="gb-btn primary">Your starter</button>
-            <button id="sendPikachuBtn" type="button" class="gb-btn">PIKACHU</button>
+            <button id="sendZapteroBtn" type="button" class="gb-btn">ZAPTERO</button>
           </div>
         </div>
 
@@ -97,14 +97,14 @@
           </div>
         </div>
 
-        <!-- Gary's reward: Pikachu as a new credential -->
+        <!-- Kai's reward: Zaptero as a new credential -->
         <div id="rewardPanel" class="gb-box verify hidden" aria-labelledby="rewardTitle">
           <div id="rewardQrFrame" class="qr-frame"><div id="rewardQr" class="qr-code"></div></div>
           <div class="verify-actions">
-            <h2 id="rewardTitle">Gary's PIKACHU</h2>
+            <h2 id="rewardTitle">Kai's ZAPTERO</h2>
             <p>
-              The arena checked every move with your wallet, so it knows you won. It issues Gary's
-              PIKACHU as a new EUDIMON credential.
+              The arena checked every move with your wallet, so it knows you won. It issues Kai's
+              ZAPTERO as a new EUDIMON credential.
             </p>
             <div id="rewardLink" class="hidden"></div>
             <p id="rewardStatus" class="status-line" role="status">Preparing the offer...</p>
@@ -113,7 +113,7 @@
 
         <!-- What the wallet disclosed -->
         <div id="resultPanel" class="gb-box hidden" aria-labelledby="resultTitle">
-          <h2 id="resultTitle">What Gary learned</h2>
+          <h2 id="resultTitle">What Kai learned</h2>
           <dl id="resultFacts" class="result-grid"></dl>
           <ol id="moveSlots" class="move-slots" aria-label="Move slots"></ol>
           <p id="resultNote" class="result-note"></p>
@@ -122,7 +122,7 @@
         <div class="gb-menu-anchor">
           <div id="endMenu" class="gb-box gb-menu hidden">
             <button id="againBtn" type="button" class="gb-btn primary">Battle again</button>
-            <a href="/eudimon/" class="gb-btn">To Prof. Oak's lab</a>
+            <a href="/eudimon/" class="gb-btn">To Prof. Amber's lab</a>
           </div>
         </div>
       </section>
@@ -141,26 +141,26 @@
         <ul>
           <li>
             <code>eudimon-battle</code> sends out your starter: species, nickname and level.
-            <code>eudimon-battle-pikachu</code> does the same for PIKACHU.
+            <code>eudimon-battle-zaptero</code> does the same for ZAPTERO.
           </li>
           <li>
             <code>eudimon-move-1</code> to <code>eudimon-move-4</code> ask for exactly one move, plus
-            species and nickname to check it is still the same EUDIMON. PIKACHU has its own
-            <code>eudimon-pikachu-move-1</code> to <code>-4</code>, so the wallet does not answer with
+            species and nickname to check it is still the same EUDIMON. ZAPTERO has its own
+            <code>eudimon-zaptero-move-1</code> to <code>-4</code>, so the wallet does not answer with
             your starter instead.
           </li>
-          <li>A move Gary already knows needs no new request.</li>
+          <li>A move Kai already knows needs no new request.</li>
           <li>
             The server referees the battle: it reads every disclosed move from EUDIPLO and rolls the
-            damage itself. Only a battle it saw won gets the reward, Gary's PIKACHU
-            (<code>eudimon-pikachu</code>), which you can send out in the next battle.
+            damage itself. Only a battle it saw won gets the reward, Kai's ZAPTERO
+            (<code>eudimon-zaptero</code>), which you can send out in the next battle.
           </li>
         </ul>
         <p>
           DCQL could let the wallet choose (<code>credential_sets</code>, <code>claim_sets</code>), but
           today's wallets answer with the first matching option. So you choose on the page, and each
           request has exactly one answer. Your trainer name and ID are never requested. No EUDIMON
-          yet? Get one at <a href="/eudimon/">Professor Oak's lab</a>.
+          yet? Get one at <a href="/eudimon/">Professor Amber's lab</a>.
         </p>
       </section>
     </main>
@@ -172,8 +172,8 @@
         · <a href="/">Back to Playground</a>
       </p>
       <p class="disclaimer">
-        EUDIMON is a fan tribute for demo purposes and is not affiliated with Nintendo, Game Freak or
-        The Pokémon Company.
+        EUDIMON is a demo game of the EUDI Wallet Playground. Its creatures, characters and tunes
+        were made for this playground.
       </p>
     </footer>
 

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
+  "metadata": {
+    "generation": 1
+  },
+  "spec": {
+    "registration_cert": {
+      "privacy_policy": "https://example.com/privacy",
+      "purpose": [
+        {
+          "content": "Damit dein ZAPTERO im Kampf gegen Kai Attacke 4 einsetzen kann",
+          "lang": "de"
+        },
+        {
+          "content": "To let your ZAPTERO use move 4 in the battle against Kai",
+          "lang": "en"
+        }
+      ]
+    },
+    "id": "eudimon-zaptero-move-4",
+    "description": "EUDIMON battle - Zaptero uses move 4: species and nickname to match the EUDIMON in battle, plus move_4",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/eudimon/arena/?session={sessionId}",
+    "dcql_query": {
+      "credentials": [
+        {
+          "claims": [
+            {
+              "id": "species",
+              "path": [
+                "species"
+              ]
+            },
+            {
+              "id": "nickname",
+              "path": [
+                "nickname"
+              ]
+            },
+            {
+              "id": "move_4",
+              "path": [
+                "move_4"
+              ]
+            }
+          ],
+          "format": "dc+sd-jwt",
+          "id": "eudimon-zaptero",
+          "meta": {
+            "vct_values": [
+              "urn:eudi:eaa:eudimon:zaptero:1"
+            ]
+          },
+          "trusted_authorities": [
+            {
+              "type": "etsi_tl",
+              "values": [
+                {
+                  "trustListId": "playground-eaa"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lifeTime": 300
+  }
+}

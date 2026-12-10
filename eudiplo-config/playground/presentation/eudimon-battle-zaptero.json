@@ -1,0 +1,68 @@
+{
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
+  "metadata": {
+    "generation": 1
+  },
+  "spec": {
+    "registration_cert": {
+      "privacy_policy": "https://example.com/privacy",
+      "purpose": [
+        {
+          "content": "Um dein ZAPTERO in den Kampf gegen Kai zu schicken",
+          "lang": "de"
+        },
+        {
+          "content": "To send your ZAPTERO into the battle against Kai",
+          "lang": "en"
+        }
+      ]
+    },
+    "id": "eudimon-battle-zaptero",
+    "description": "EUDIMON battle - send out Zaptero, Kai's reward: species, nickname and level, no moves. A separate request, because wallets answer with the first matching option and a winner also holds a starter",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/eudimon/arena/?session={sessionId}",
+    "dcql_query": {
+      "credentials": [
+        {
+          "claims": [
+            {
+              "id": "species",
+              "path": [
+                "species"
+              ]
+            },
+            {
+              "id": "nickname",
+              "path": [
+                "nickname"
+              ]
+            },
+            {
+              "id": "level",
+              "path": [
+                "level"
+              ]
+            }
+          ],
+          "format": "dc+sd-jwt",
+          "id": "eudimon-zaptero",
+          "meta": {
+            "vct_values": [
+              "urn:eudi:eaa:eudimon:zaptero:1"
+            ]
+          },
+          "trusted_authorities": [
+            {
+              "type": "etsi_tl",
+              "values": [
+                {
+                  "trustListId": "playground-eaa"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lifeTime": 300
+  }
+}

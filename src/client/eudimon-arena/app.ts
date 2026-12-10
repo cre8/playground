@@ -1,13 +1,13 @@
 /**
  * EUDIMON - Arena
- * Turn-based battle against Gary. Today's wallets answer a DCQL query with the
+ * Turn-based battle against Kai. Today's wallets answer a DCQL query with the
  * first matching option, so the choices happen on the page instead:
  * - sending out the EUDIMON is one presentation (species, nickname, level),
  * - the first use of a move is another one that asks for exactly that move
  *   (one presentation config per move slot),
- * - moves Gary already knows need no new request.
+ * - moves Kai already knows need no new request.
  * Every request shows up in the "Under the hood" log. The server referees the
- * battle with the claims it reads from EUDIPLO and issues Gary's Pikachu to
+ * battle with the claims it reads from EUDIPLO and issues Kai's Zaptero to
  * the winner.
  */
 
@@ -25,7 +25,7 @@ import {
 } from '../shared/utils';
 import {
   Dialog,
-  PIKACHU,
+  ZAPTERO,
   SEND_OUT_CONFIGS,
   type SendOutChoice,
   enableMenuKeys,
@@ -183,7 +183,7 @@ function spriteOf(side: Side): Element | null {
 // --- Scene ----------------------------------------------------------------------------
 
 function resetScene(): void {
-  foeSlot.replaceChildren(renderSprite('gary', { label: 'Gary' }));
+  foeSlot.replaceChildren(renderSprite('rival', { label: 'Kai' }));
   playerSlot.replaceChildren();
   foeHud.classList.add('hidden');
   playerHud.classList.add('hidden');
@@ -205,10 +205,10 @@ function setHp(side: Side, hp: number, maxHp: number): void {
 }
 
 function playerSprite(player: PlayerEudimon): SVGSVGElement {
-  // Unknown species (hand-crafted claims) fight as an EUDI ball
+  // Unknown species (hand-crafted claims) fight as an EUDIMON egg
   return player.eudimonId
     ? renderSprite(player.eudimonId, { flip: true, label: `Your ${player.species}` })
-    : renderSprite('ball', { label: player.species || 'EUDIMON' });
+    : renderSprite('egg', { label: player.species || 'EUDIMON' });
 }
 
 function showHuds(current: BattleState): void {
@@ -226,7 +226,7 @@ function showHuds(current: BattleState): void {
 function restoreScene(current: BattleState): void {
   resetScene();
   const rival = getStarter(current.rivalId);
-  foeSlot.replaceChildren(renderSprite(rival.id, { label: `Gary's ${rival.name}` }));
+  foeSlot.replaceChildren(renderSprite(rival.id, { label: `Kai's ${rival.name}` }));
   playerSlot.replaceChildren(playerSprite(current.player));
   showHuds(current);
   for (const side of ['you', 'foe'] as Side[]) {
@@ -239,15 +239,15 @@ function restoreScene(current: BattleState): void {
 }
 
 function showWaitingBall(): void {
-  const ball = renderSprite('ball');
+  const ball = renderSprite('egg');
   ball.classList.add('wobble');
   playerSlot.replaceChildren(ball);
 }
 
-async function slideInGary(): Promise<void> {
-  const gary = foeSlot.firstElementChild;
-  if (gary) {
-    await animate(gary, [{ transform: 'translateX(160%)' }, { transform: 'translateX(0)' }], {
+async function slideInKai(): Promise<void> {
+  const kai = foeSlot.firstElementChild;
+  if (kai) {
+    await animate(kai, [{ transform: 'translateX(160%)' }, { transform: 'translateX(0)' }], {
       duration: 600,
       easing: 'steps(6)',
     });
@@ -257,17 +257,17 @@ async function slideInGary(): Promise<void> {
 async function sendOut(current: BattleState): Promise<void> {
   const rival = getStarter(current.rivalId);
 
-  const gary = foeSlot.firstElementChild;
-  const garyLeaves = gary
-    ? animate(gary, [{ transform: 'translateX(0)' }, { transform: 'translateX(160%)' }], {
+  const kai = foeSlot.firstElementChild;
+  const kaiLeaves = kai
+    ? animate(kai, [{ transform: 'translateX(0)' }, { transform: 'translateX(160%)' }], {
         duration: 500,
         easing: 'steps(5)',
         fill: 'forwards',
       })
     : Promise.resolve();
-  await Promise.all([say(`GARY sent out ${upper(rival.name)}!`), garyLeaves]);
+  await Promise.all([say(`KAI sent out ${upper(rival.name)}!`), kaiLeaves]);
 
-  const foeSprite = renderSprite(rival.id, { label: `Gary's ${rival.name}` });
+  const foeSprite = renderSprite(rival.id, { label: `Kai's ${rival.name}` });
   foeSlot.replaceChildren(foeSprite);
   const ball = playerSlot.firstElementChild;
   if (ball) {
@@ -281,8 +281,8 @@ async function sendOut(current: BattleState): Promise<void> {
     popIn(sprite),
     say(`Go! ${current.player.nickname}!`, 1400),
   ]);
-  if (current.player.eudimonId === PIKACHU.id) {
-    await say(`GARY: My old PIKACHU?! My ${upper(rival.name)} trained just for this!`);
+  if (current.player.eudimonId === ZAPTERO.id) {
+    await say(`KAI: My old ZAPTERO?! My ${upper(rival.name)} trained just for this!`);
   }
 }
 
@@ -301,8 +301,8 @@ function renderFightMenu(current: BattleState): void {
       if (known) {
         const move = findMove(known.name);
         name.textContent = upper(move.name);
-        detail.textContent = `${upper(move.type)} · known to Gary`;
-        button.setAttribute('aria-label', `${move.name}, ${move.type}, Gary already knows it`);
+        detail.textContent = `${upper(move.type)} · known to Kai`;
+        button.setAttribute('aria-label', `${move.name}, ${move.type}, Kai already knows it`);
       } else {
         name.textContent = '???';
         detail.textContent = `move_${slot} · ask wallet`;
@@ -342,7 +342,7 @@ async function chooseMove(slot: number): Promise<void> {
     requested: [],
     received: [],
     meta: [],
-    note: `Gary already knows ${upper(known.name)}, so nothing new had to be disclosed.`,
+    note: `Kai already knows ${upper(known.name)}, so nothing new had to be disclosed.`,
   });
   await playTurn(slot);
 }
@@ -361,11 +361,11 @@ async function playTurn(slot: number, sessionId?: string, entry?: LogEntry): Pro
   } catch (error) {
     turnRunning = false;
     if (entry && isRejected(error, 'wrong-eudimon', 'no-move')) {
-      entry.note = `${error.message}, so Gary ignored it.`;
+      entry.note = `${error.message}, so Kai ignored it.`;
       addLog(entry);
       await say(
         error.reason === 'wrong-eudimon'
-          ? "GARY: Hey! That's not the EUDIMON you sent out!"
+          ? "KAI: Hey! That's not the EUDIMON you sent out!"
           : `${current.player.nickname} doesn't know which move to use...`
       );
       showFightMenu();
@@ -404,7 +404,7 @@ async function playResult(current: BattleState, result: TurnResult): Promise<voi
 
 async function run(): Promise<void> {
   fightMenu.classList.add('hidden');
-  await say("No! There's no running from a trainer battle!");
+  await say("You can't run from a rival battle!");
   showFightMenu();
 }
 
@@ -412,10 +412,10 @@ async function run(): Promise<void> {
 
 function describeRequest(request: RequestKind): string {
   if (request.kind === 'send-out') {
-    const which = request.choice === 'pikachu' ? 'PIKACHU' : 'starter';
-    return `Gary asks for your ${which}: species, nickname and level. Its moves stay private for now.`;
+    const which = request.choice === 'zaptero' ? 'ZAPTERO' : 'starter';
+    return `Kai asks for your ${which}: species, nickname and level. Its moves stay private for now.`;
   }
-  return `To use move ${request.slot}, your wallet shares species, nickname and move_${request.slot}. Gary learns this one move, the others stay private.`;
+  return `To use move ${request.slot}, your wallet shares species, nickname and move_${request.slot}. Kai learns this one move, the others stay private.`;
 }
 
 async function requestFromWallet(request: RequestKind): Promise<void> {
@@ -587,7 +587,7 @@ async function applyResponse(
 
   const claims = findEudimonClaims(credentials as PresentedCredential[] | undefined);
   if (!claims || !sessionId) {
-    await say("GARY: Huh? That's not an EUDIMON!", 0);
+    await say("KAI: Huh? That's not an EUDIMON!", 0);
     if (request.kind === 'move' && state) {
       showFightMenu();
     } else {
@@ -606,7 +606,7 @@ async function applyResponse(
     }
     state = started;
     const choice: SendOutChoice =
-      EUDIMON_VCT.exec(asText(claims.vct))?.[1] === PIKACHU.id ? 'pikachu' : 'starter';
+      EUDIMON_VCT.exec(asText(claims.vct))?.[1] === ZAPTERO.id ? 'zaptero' : 'starter';
     state.log.push(logEntry(state, { kind: 'send-out', choice }, claims, method, sessionId));
     saveBattle(state);
     renderBattleLog();
@@ -663,24 +663,24 @@ async function finishBattle(current: BattleState): Promise<void> {
   fightMenu.classList.add('hidden');
   if (current.outcome === 'won') {
     music.jingle(FANFARE, LAB_THEME);
-    await say('GARY: WHAT?! My EUDIMON lost?');
+    await say('KAI: WHAT?! My EUDIMON lost?');
     if (earnsReward(current)) {
-      await say(`GARY: Fine, ${current.player.nickname} is not bad.`);
-      await say(`GARY: Here, take my ${upper(PIKACHU.name)}. It never listened to me anyway!`);
+      await say(`KAI: Fine, ${current.player.nickname} is not bad.`);
+      await say(`KAI: Here, take my ${upper(ZAPTERO.name)}. It always liked you better anyway!`);
     } else {
-      await say(`GARY: Beaten by my own ${upper(PIKACHU.name)}... Smell ya later!`);
+      await say(`KAI: Beaten by my own ${upper(ZAPTERO.name)}... I'll be back!`);
     }
   } else {
     music.setBackground(LAB_THEME);
     await say(`${current.player.nickname} has no strength left!`);
-    await say('GARY: Hah! Told you mine is stronger! Smell ya later!');
+    await say('KAI: Hah! Told you mine is stronger! Better luck next time!');
   }
   showSummary(current);
 }
 
 function showSummary(current: BattleState): void {
   resultTitle.textContent =
-    current.outcome === 'won' ? 'You won! What Gary learned' : 'What Gary learned';
+    current.outcome === 'won' ? 'You won! What Kai learned' : 'What Kai learned';
   const facts: [string, string][] = [
     ['Species', upper(current.player.species || '?')],
     ['Nickname', current.player.nickname],
@@ -717,7 +717,7 @@ function showSummary(current: BattleState): void {
   const hidden = neverShared(current.log);
   resultNote.textContent =
     `${requests} wallet request${requests === 1 ? '' : 's'}, ${current.knownMoves.length} of 4 moves revealed. ` +
-    `Gary never saw: ${hidden.join(', ') || 'nothing'}.`;
+    `Kai never saw: ${hidden.join(', ') || 'nothing'}.`;
 
   resultPanel.classList.remove('hidden');
   endMenu.classList.remove('hidden');
@@ -731,9 +731,9 @@ function showSummary(current: BattleState): void {
 
 // --- Reward ---------------------------------------------------------------------------
 
-/** Gary hands over his Pikachu, unless you beat him with it */
+/** Kai hands over his Zaptero, unless you beat him with it */
 function earnsReward(current: BattleState): boolean {
-  return current.outcome === 'won' && current.player.eudimonId !== PIKACHU.id;
+  return current.outcome === 'won' && current.player.eudimonId !== ZAPTERO.id;
 }
 
 function setRewardStatus(message: string, isError = false): void {
@@ -746,7 +746,7 @@ async function offerReward(current: BattleState): Promise<void> {
   rewardPolling?.abort();
   rewardPolling = new AbortController();
   const { signal } = rewardPolling;
-  const name = upper(PIKACHU.name);
+  const name = upper(ZAPTERO.name);
 
   rewardQr.replaceChildren();
   rewardQrFrame.classList.remove('hidden');
@@ -796,12 +796,12 @@ async function newBattle(intro: boolean): Promise<void> {
   renderBattleLog();
   resetScene();
   music.setBackground(BATTLE_THEME);
-  void slideInGary();
+  void slideInKai();
   if (intro) {
-    await say('GARY wants to battle!', 1600);
-    await say('GARY: Hey! My EUDIMON is way stronger than yours!', 2200);
+    await say('KAI wants to battle!', 1600);
+    await say('KAI: Hey! My EUDIMON is way stronger than yours!', 2200);
   } else {
-    await say('GARY: Again? Bring it on!', 1600);
+    await say('KAI: Again? Bring it on!', 1600);
   }
   showWaitingBall();
   showSendOutMenu();
@@ -811,7 +811,7 @@ function showSendOutMenu(): void {
   verifyPanel.classList.add('hidden');
   sendOutMenu.classList.remove('hidden');
   sendStarterBtn.focus({ preventScroll: true });
-  void dialog.show('Which EUDIMON will you send out? PIKACHU is the reward for beating Gary.');
+  void dialog.show('Which EUDIMON will you send out? ZAPTERO is the reward for beating Kai.');
 }
 
 function chooseSendOut(choice: SendOutChoice): void {
@@ -864,8 +864,8 @@ function init(): void {
   dcApiBtn.addEventListener('click', () => void requestWithDcApi());
   cancelRequestBtn.addEventListener('click', cancelRequest);
   sendStarterBtn.addEventListener('click', () => chooseSendOut('starter'));
-  getElement<HTMLButtonElement>('sendPikachuBtn').addEventListener('click', () =>
-    chooseSendOut('pikachu')
+  getElement<HTMLButtonElement>('sendZapteroBtn').addEventListener('click', () =>
+    chooseSendOut('zaptero')
   );
   enableMenuKeys(sendOutMenu);
   runBtn.addEventListener('click', () => void run());

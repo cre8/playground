@@ -1,15 +1,15 @@
 """Generate the EUDIMON pixel sprites (src/client/shared/eudimon-sprites.ts) and
-the credential card images and logos of the three starters and of Pikachu, the
+the credential card images and logos of the three starters and of Zaptero, the
 arena reward (eudiplo-config/playground/images/eudimon-<id>[-logo].png).
 
 Usage: python3 scripts/generate-eudimon-sprites.py [--preview DIR]
 Requires rsvg-convert (brew install librsvg). --preview also writes an 8x
 scaled PNG per sprite to DIR.
 
-Like Gen 1 on the Game Boy Color, every sprite has its own four colour palette
+In the style of 8-bit handhelds, every sprite has its own four colour palette
 (see PALETTES): '.' transparent, '0' white, '1' light, '2' dark, '3' black.
 Each body part is drawn as a black outline (mask grown by one pixel) plus its
-fill, back to front, so overlapping parts get inner outlines like Gen 1 sprites.
+fill, back to front, so overlapping parts get inner outlines.
 Tweak a sprite by editing its function below and re-running the script.
 """
 import math, pathlib, subprocess, sys, tempfile
@@ -19,13 +19,13 @@ OUT = ROOT / "src" / "client" / "shared" / "eudimon-sprites.ts"
 IMAGES = ROOT / "eudiplo-config" / "playground" / "images"
 # white, light, dark, black
 PALETTES = {
-    "bulbasaur": ["#FFFFFF", "#98D890", "#308850", "#000000"],
-    "charmander": ["#FFFFFF", "#F8B060", "#D85020", "#000000"],
-    "squirtle": ["#FFFFFF", "#90D0F8", "#3080D0", "#000000"],
-    "pikachu": ["#FFFFFF", "#F8D838", "#E06838", "#000000"],
-    "oak": ["#FFFFFF", "#C8C8C8", "#707070", "#000000"],
-    "gary": ["#FFFFFF", "#A8B8F0", "#805030", "#000000"],
-    "ball": ["#FFFFFF", "#D0D0D0", "#E83030", "#000000"],
+    "cindrex": ["#FFFFFF", "#F8A048", "#C83818", "#000000"],
+    "ferndon": ["#FFFFFF", "#A8D878", "#4A8838", "#000000"],
+    "ripplo": ["#FFFFFF", "#88C8F0", "#2870B8", "#000000"],
+    "zaptero": ["#FFFFFF", "#F8E048", "#7058C8", "#000000"],
+    "professor": ["#FFFFFF", "#E8C890", "#9A6030", "#000000"],
+    "rival": ["#FFFFFF", "#90D8C0", "#2E5A88", "#000000"],
+    "egg": ["#FFFFFF", "#E8DCB8", "#5AA050", "#000000"],
 }
 
 
@@ -131,300 +131,280 @@ def outline_only(s, mask, c="3"):
 
 
 # --- sprites (front views face left) ----------------------------------------
-def charmander():
+# A small dinosaur family, like Diplo, EUDIPLO's mascot.
+def ferndon():
+    """Grass/Poison: a young sauropod with fern fronds along its back."""
     s = Sprite(40, 40)
-    # tail (behind body), curling up to the right
-    tail = s.thick_curve_mask([(24, 31), (30, 31), (33, 27), (34, 22)], 2.6, 1.6)
+    # tail behind, tapering up to the right
+    tail = s.thick_curve_mask([(30, 29), (35, 27), (38.5, 21)], 2.8, 1.0)
     s.part(tail)
-    # flame on the tail tip
-    flame = s.poly_mask([(34, 9), (37.5, 15), (38, 19), (35.5, 22.5), (32, 22.5), (30, 19), (31, 14)])
-    s.part(flame, fill='1', shade='2')
-    core = s.poly_mask([(34, 14), (36, 18), (35, 21), (33, 21), (32, 18)])
-    s.fill(core, '0')
-    # far foot
-    s.part(s.ellipse_mask(25.5, 35.5, 4, 2.6))
-    # body
-    body = s.ellipse_mask(19, 26.5, 8, 8.5)
-    s.part(body)
-    belly = s.ellipse_mask(17, 28, 4.6, 5.8)
-    s.fill(belly, '0')
-    # near foot
-    s.part(s.ellipse_mask(13.5, 35.5, 4.2, 2.6))
-    s.pixels([(10, 36), (12, 36)], '3')  # claws
-    # far arm
-    s.part(s.ellipse_mask(26, 23, 3.4, 2, rot=-0.6))
-    # head (round skull + snout)
-    head = s.ellipse_mask(16.5, 12.5, 9, 8) | s.ellipse_mask(9.5, 14.5, 5.5, 4.2)
-    s.part(head)
-    # near arm
-    s.part(s.ellipse_mask(10.5, 24, 3.6, 2.1, rot=0.5))
-    s.pixels([(7, 25), (7, 23)], '3')
-    # eye
-    s.fill({(x, y) for x in range(12, 15) for y in range(9, 14)}, '3')
-    s.pixels([(13, 10), (13, 11)], '0')
-    s.pixels([(12, 9), (14, 9)], '1')  # rounder top
-    # nostril + mouth
-    s.set(6, 13, '3')
-    s.line(5, 17, 9, 18)
-    s.line(9, 18, 13, 17)
-    s.set(12, 18, '2')
-    return s
-
-
-def bulbasaur():
-    s = Sprite(40, 40)
-    # bulb on the back (garlic shape with a pointed top)
-    bulb = s.ellipse_mask(26, 15.5, 9.5, 8.5) | s.poly_mask([(22.5, 9), (31, 9), (27.5, 4)])
-    s.part(bulb, fill='1')
-    # bulb leaf segments
-    s.line(27, 5, 24, 11, '2')
-    s.line(24, 11, 23, 22, '2')
-    s.line(28, 5, 31, 11, '2')
-    s.line(31, 11, 32, 21, '2')
-    s.pixels([(25, 8), (24, 10), (20, 14), (19, 16)], '0')
-    s.pixels([(29, 9), (30, 11)], '0')
+    # fern fronds along the back, behind the body
+    for bx, by, ang in ((18, 22, -1.35), (23, 20.5, -1.05), (28, 21, -0.75), (32.5, 23.5, -0.45)):
+        cx, cy = bx + 3.2 * math.cos(ang), by + 3.2 * math.sin(ang)
+        leaf = s.ellipse_mask(cx, cy, 4.4, 1.8, rot=ang)
+        s.part(leaf, fill="1", shade="2")
+        s.line(round(bx + math.cos(ang)), round(by + math.sin(ang)),
+               round(bx + 6 * math.cos(ang)), round(by + 6 * math.sin(ang)), "2")
     # far legs
-    s.part(s.ellipse_mask(31, 33, 3.2, 4))
-    s.part(s.ellipse_mask(21, 34.5, 3.2, 3.5))
+    s.part(s.ellipse_mask(31, 34, 2.7, 3.8))
+    s.part(s.ellipse_mask(20.5, 34.5, 2.7, 3.6))
     # body
-    body = s.ellipse_mask(22, 27, 12, 7)
+    body = s.ellipse_mask(25, 28, 10, 6.8)
     s.part(body)
+    s.fill({(x, y) for (x, y) in s.ellipse_mask(23.5, 31.5, 7, 3) if (x, y) in body}, "0")
+    # poison spots
+    s.pixels([(27, 24), (28, 24), (31, 26), (32, 26), (22, 25), (34, 29)], "2")
     # near legs
-    s.part(s.ellipse_mask(26, 34.5, 3.4, 3.6))
-    s.part(s.ellipse_mask(13, 33.5, 3.6, 4))
-    s.pixels([(10, 37), (12, 37), (24, 38), (26, 38)], '3')
-    # ears
-    s.part(s.poly_mask([(4, 12), (9.5, 16), (5, 18)]))
-    s.part(s.poly_mask([(17, 11), (18, 18), (13, 16)]))
-    # head
-    head = s.ellipse_mask(11.5, 22, 9, 7)
+    s.part(s.ellipse_mask(27, 35, 2.9, 3.4))
+    s.part(s.ellipse_mask(16.5, 34.5, 2.9, 3.4))
+    s.pixels([(14, 38), (16, 38), (25, 38), (27, 38)], "3")
+    # long neck
+    neck = s.thick_curve_mask([(19, 26), (14.5, 20), (12, 13)], 3.2, 2.3)
+    s.part(neck)
+    # head with a rounded snout
+    head = s.ellipse_mask(10.5, 10, 4.8, 3.8) | s.ellipse_mask(5.5, 11.5, 3.2, 2.5)
     s.part(head)
-    # spots
-    s.pixels([(14, 17), (15, 17), (14, 18), (8, 17), (28, 26), (29, 26), (29, 27), (20, 30), (21, 30)], '2')
-    # eyes
-    for ex in (6, 13):
-        s.fill({(x, y) for x in range(ex, ex + 3) for y in range(20, 24)}, '3')
-        s.pixels([(ex + 1, 21)], '0')
-        s.pixels([(ex + 1, 22)], '2')
-    # mouth
-    s.line(5, 26, 9, 27)
-    s.line(9, 27, 15, 26)
-    s.pixels([(10, 28), (11, 28)], '0')
+    # leaf sprout on the head
+    sprout = s.ellipse_mask(13.5, 4.5, 2.8, 1.2, rot=-0.8)
+    s.part(sprout, fill="1", shade=None)
+    s.line(11, 7, 13, 5, "2")
+    # eye, nostril, smile
+    s.fill({(x, y) for x in range(8, 10) for y in range(8, 11)}, "3")
+    s.set(8, 8, "0")
+    s.set(3, 10, "3")
+    s.line(3, 13, 7, 13)
+    s.line(7, 13, 9, 12)
     return s
 
 
-def squirtle():
+def cindrex():
+    """Fire: a small theropod with a flame crest and tiny arms."""
     s = Sprite(40, 40)
-    # curly tail behind
-    tail = s.ellipse_mask(32, 28, 5, 4.6)
+    # tail sweeping down to the right, behind
+    tail = s.thick_curve_mask([(23, 27), (31, 31), (38.5, 35)], 3.4, 1.0)
     s.part(tail)
-    s.line(31, 27, 33, 27, '2')
-    s.line(33, 27, 33, 29, '2')
-    s.set(31, 28, '2')
-    # shell (rim visible behind the body)
-    shell = s.ellipse_mask(22, 25.5, 9.5, 10)
-    s.part(shell, fill='2', shade='3')
-    s.pixels([(27, 18), (28, 19), (29, 20)], '1')
-    # far foot
-    s.part(s.ellipse_mask(25, 35.5, 3.4, 2.6))
-    # body + belly plate
-    body = s.ellipse_mask(18.5, 26.5, 7.5, 8.5)
-    s.part(body, fill='0', shade='1')
-    for y in (23, 27, 31):
-        s.line(14, y, 23, y, '2')
-    s.line(18, 19, 18, 34, '2')
-    # near foot
-    s.part(s.ellipse_mask(14, 35.5, 3.8, 2.6))
-    s.pixels([(11, 36), (13, 36)], '3')
-    # arms
-    s.part(s.ellipse_mask(26.5, 23, 3.2, 2.1, rot=-0.5))
-    s.part(s.ellipse_mask(10, 24.5, 3.6, 2.2, rot=0.5))
-    # head
-    head = s.ellipse_mask(16, 11.5, 9.5, 8.2)
-    s.part(head)
-    # big eye
-    s.fill({(x, y) for x in range(10, 14) for y in range(8, 13)}, '3')
-    s.pixels([(10, 8), (13, 8)], '1')
-    s.pixels([(11, 9), (11, 10)], '0')
-    s.pixels([(12, 11)], '2')
-    # far eye
-    s.fill({(x, y) for x in range(19, 21) for y in range(8, 12)}, '3')
-    s.set(19, 9, '0')
-    # mouth
-    s.line(8, 15, 11, 16)
-    s.line(11, 16, 16, 15)
-    s.set(12, 16, '3')
-    return s
-
-
-def pikachu():
-    s = Sprite(40, 40)
-    # lightning bolt tail behind the body, brown at the base
-    tail = s.poly_mask([(25, 30), (29, 24), (27, 22), (32, 15), (30, 13), (36, 4), (39, 6),
-                        (35, 13), (37.5, 15), (32, 23), (34, 25), (28, 32)])
-    s.part(tail, shade=None)
-    s.fill({(x, y) for (x, y) in tail if y >= 27}, "2")
-    # far foot
-    s.part(s.ellipse_mask(25, 36, 3.6, 2.2), shade=None)
-    # body
-    body = s.ellipse_mask(20, 28.5, 7.5, 7.5)
+    # far leg + foot
+    s.part(s.ellipse_mask(25, 31, 3.4, 4.6))
+    s.part(s.ellipse_mask(26, 37, 3.8, 1.6))
+    # body, leaning forward
+    body = s.ellipse_mask(20.5, 24.5, 6.8, 9, rot=0.4)
     s.part(body)
-    # back stripes
-    s.line(25, 25, 27, 25, "2")
-    s.line(25, 28, 27, 28, "2")
-    # near foot
-    s.part(s.ellipse_mask(15, 36, 3.8, 2.2), shade=None)
-    # arms
-    s.part(s.ellipse_mask(26, 27, 2.8, 1.8, rot=-0.4), shade=None)
-    s.part(s.ellipse_mask(12.5, 28, 3, 1.8, rot=0.5), shade=None)
-    # ears, black tips
-    far_ear = s.poly_mask([(19, 9), (25, 0.5), (27, 1.5), (23, 11)])
-    s.part(far_ear, shade=None)
-    s.fill({(x, y) for (x, y) in far_ear if y <= 3}, "3")
-    near_ear = s.poly_mask([(10, 9.5), (2, 1), (0.5, 3.5), (6, 13)])
-    s.part(near_ear, shade=None)
-    s.fill({(x, y) for (x, y) in near_ear if x + y <= 7}, "3")
-    # head
-    head = s.ellipse_mask(14.5, 15.5, 8.5, 7)
+    s.fill({(x, y) for (x, y) in s.ellipse_mask(18, 26, 3.4, 6, rot=0.4) if (x, y) in body}, "0")
+    # back ridge
+    s.pixels([(25, 18), (26, 20), (27, 22)], "2")
+    # near thigh + foot
+    s.part(s.ellipse_mask(19, 30.5, 4.2, 4.6))
+    s.part(s.ellipse_mask(16, 36.5, 4.4, 1.8))
+    s.pixels([(11, 37), (13, 37)], "3")
+    # flame crest, behind the head
+    flame = s.poly_mask([(14, 7), (15.5, 1), (18.5, 4.5), (21, -0.5), (23, 4.5), (27.5, 1.5), (26, 8.5), (16, 9)])
+    s.part(flame, fill="1", shade="2")
+    s.fill(s.poly_mask([(17.5, 7.5), (21, 2.5), (23.5, 7.5)]), "0")
+    # head: big skull, long snout, lower jaw
+    head = s.ellipse_mask(18, 12, 7, 5) | s.ellipse_mask(10, 12.5, 6.5, 3.6)
     s.part(head)
-    # eyes
-    for ex in (9, 16):
-        s.fill({(x, y) for x in range(ex, ex + 2) for y in range(12, 15)}, "3")
-        s.set(ex, 12, "0")
-    # nose and mouth
-    s.set(12, 16, "3")
-    s.pixels([(10, 18), (11, 19), (12, 18), (13, 19), (14, 18)], "3")
-    # red cheeks
-    s.fill(s.ellipse_mask(7.5, 18, 1.8, 1.6), "2")
-    s.fill(s.ellipse_mask(19.5, 18, 2, 1.8), "2")
+    jaw = s.ellipse_mask(11.5, 16.5, 5.5, 1.8) | s.ellipse_mask(17, 16, 4, 2.2)
+    s.part(jaw)
+    # mouth with teeth
+    s.line(4, 15, 18, 15, "3")
+    s.pixels([(6, 16), (9, 16), (12, 16), (15, 16)], "0")
+    # tiny arm
+    s.part(s.ellipse_mask(13, 22, 2.5, 1.4, rot=0.6), shade=None)
+    s.set(10, 23, "3")
+    # eye with a brow, nostril
+    s.fill({(x, y) for x in range(15, 18) for y in range(10, 13)}, "3")
+    s.set(16, 10, "0")
+    s.line(14, 8, 18, 9)
+    s.set(5, 11, "3")
     return s
 
 
-def oak():
+def ripplo():
+    """Water: a baby plesiosaur paddling with four flippers."""
+    s = Sprite(40, 40)
+    # far flippers, behind
+    s.part(s.ellipse_mask(31, 25.5, 4.6, 1.8, rot=-0.7))
+    s.part(s.ellipse_mask(20, 25.5, 4.6, 1.8, rot=-0.9))
+    # short tail
+    s.part(s.thick_curve_mask([(32, 31), (36, 31), (39, 28.5)], 2.3, 0.8))
+    # body with a pale belly
+    body = s.ellipse_mask(24, 30.5, 10.5, 5.6)
+    s.part(body)
+    s.fill({(x, y) for (x, y) in s.ellipse_mask(23, 33, 8.5, 2.8) if (x, y) in body}, "0")
+    s.pixels([(25, 27), (26, 27), (29, 28), (30, 28), (21, 27)], "2")
+    # long neck
+    neck = s.thick_curve_mask([(17, 29), (13.5, 22), (12.5, 15)], 3.1, 2.3)
+    s.part(neck)
+    s.fill({(x, y) for (x, y) in s.thick_curve_mask([(15, 29), (12, 22), (11, 16)], 1.0) if (x, y) in neck}, "0")
+    # head, snout to the left
+    head = s.ellipse_mask(11.5, 11.5, 4.8, 3.8) | s.ellipse_mask(6.5, 13, 3, 2.2)
+    s.part(head)
+    s.fill({(x, y) for x in range(9, 11) for y in range(9, 12)}, "3")
+    s.set(9, 9, "0")
+    s.set(4, 12, "3")
+    s.line(4, 14, 8, 15)
+    s.line(8, 15, 10, 14)
+    # near flippers
+    s.part(s.ellipse_mask(16.5, 35, 5, 1.9, rot=0.45))
+    s.part(s.ellipse_mask(31.5, 35, 4.6, 1.8, rot=-0.35))
+    # ripples
+    for y, x0, x1 in ((38, 4, 11), (39, 19, 27), (38, 33, 38)):
+        s.line(x0, y, x1, y, "2")
+    return s
+
+
+def zaptero():
+    """Electric: a pterosaur with a lightning-bolt crest, the arena reward."""
+    s = Sprite(40, 40)
+    # far wing, raised to the upper right
+    far = s.poly_mask([(23, 22), (30, 9), (39, 11.5), (34, 17), (36, 21), (28, 28)])
+    s.part(far, fill="1", shade="2")
+    s.line(24, 21, 30, 10, "2")
+    s.line(30, 10, 38, 12, "2")
+    # legs
+    s.part(s.ellipse_mask(20.5, 34, 1.6, 2.8), shade=None)
+    s.part(s.ellipse_mask(25, 33.5, 1.6, 2.8), shade=None)
+    s.pixels([(18, 37), (19, 37), (23, 37), (24, 37)], "3")
+    # body
+    body = s.ellipse_mask(22.5, 27, 5, 6.5, rot=0.3)
+    s.part(body)
+    s.fill({(x, y) for (x, y) in s.ellipse_mask(21.5, 29, 2.4, 3.8, rot=0.3) if (x, y) in body}, "0")
+    # near wing, spread down to the left
+    near = s.poly_mask([(20, 24), (3, 21), (0.5, 27), (6, 29), (5, 33), (12, 35), (21, 31)])
+    s.part(near, fill="1", shade="2")
+    s.line(20, 24, 3, 22, "2")
+    s.pixels([(2, 21), (1, 22)], "3")
+    # zigzag crest, behind the head
+    crest = s.poly_mask([(21, 8), (27, 3.5), (25.5, 6.5), (33, 0.5), (30, 8), (32, 7.5), (25, 12.5), (22, 11.5)])
+    s.part(crest, fill="2", shade="3")
+    # head and a long white beak
+    s.part(s.ellipse_mask(20, 11, 4.4, 3.8))
+    beak = s.poly_mask([(17, 9), (2.5, 12.5), (17, 14.5)])
+    s.part(beak, fill="0", shade="1")
+    s.line(5, 12, 16, 12, "2")
+    s.fill({(x, y) for x in range(18, 20) for y in range(9, 11)}, "3")
+    s.set(18, 9, "0")
+    # neck
+    s.part(s.thick_curve_mask([(21, 14), (22, 20)], 2.2), shade=None)
+    return s
+
+
+def professor():
+    """Professor Amber, palaeontologist: lab coat, hair in a bun, round glasses."""
     s = Sprite(32, 56)
-    # legs / trousers
-    s.part(s.poly_mask([(10, 40), (15.5, 40), (15.5, 52), (10, 52)]), fill='2', shade='3')
-    s.part(s.poly_mask([(16.5, 40), (22, 40), (22, 52), (16.5, 52)]), fill='2', shade='3')
-    # shoes
-    s.part(s.ellipse_mask(12, 53.5, 3.5, 1.6), fill='3', shade=None)
-    s.part(s.ellipse_mask(20, 53.5, 3.5, 1.6), fill='3', shade=None)
+    # legs + boots
+    s.part(s.poly_mask([(10, 40), (15.5, 40), (15.5, 51), (10, 51)]), fill="2", shade="3")
+    s.part(s.poly_mask([(16.5, 40), (22, 40), (22, 51), (16.5, 51)]), fill="2", shade="3")
+    s.part(s.ellipse_mask(12, 53, 3.6, 2), fill="3", shade=None)
+    s.part(s.ellipse_mask(20, 53, 3.6, 2), fill="3", shade=None)
     # lab coat
-    coat = s.poly_mask([(8, 20), (24, 20), (27, 45), (5, 45)])
-    s.part(coat, fill='0', shade='1')
-    # shirt + tie
-    shirt = s.poly_mask([(13, 20), (19, 20), (17, 31), (15, 31)])
-    s.part(shirt, fill='1', shade=None, outline=None)
-    s.line(16, 21, 16, 29, '2')
-    s.line(15, 31, 16, 44, '3')
-    s.line(17, 31, 16, 44, '3')
-    # arms
-    s.part(s.poly_mask([(6, 22), (9, 23), (7, 38), (4, 37)]), fill='0', shade='1')
-    s.part(s.poly_mask([(26, 22), (23, 23), (25, 38), (28, 37)]), fill='0', shade='1')
-    # hands
-    s.part(s.ellipse_mask(5.5, 39.5, 2, 2), fill='0', shade='1')
-    s.part(s.ellipse_mask(26.5, 39.5, 2, 2), fill='0', shade='1')
-    # pocket + pen
-    s.line(20, 28, 23, 28)
-    s.line(21, 26, 21, 28, '2')
+    s.part(s.poly_mask([(8, 20), (24, 20), (27, 45), (5, 45)]), fill="0", shade="1")
+    # shirt, no tie
+    s.part(s.poly_mask([(13, 20), (19, 20), (17.5, 30), (14.5, 30)]), fill="1", shade=None, outline=None)
+    s.line(16, 30, 16, 44, "3")
+    # arms holding a fossil
+    s.part(s.poly_mask([(6, 22), (9, 23), (12, 33), (9, 35)]), fill="0", shade="1")
+    s.part(s.poly_mask([(26, 22), (23, 23), (20, 33), (23, 35)]), fill="0", shade="1")
+    fossil = s.ellipse_mask(16, 34, 5, 3)
+    s.part(fossil, fill="1", shade="2")
+    s.pixels([(13, 34), (14, 33), (15, 34), (16, 33), (17, 34), (18, 33), (19, 34)], "2")
     # head
-    head = s.ellipse_mask(16, 12, 6, 7)
-    s.part(head, fill='0', shade='1')
-    # hair: grey, swept back, spiky on top, tufts over the ears
-    hair = {(x, y) for (x, y) in s.ellipse_mask(16, 8, 8, 6) if y <= 8}
-    hair |= s.ellipse_mask(9.5, 10, 1.8, 3) | s.ellipse_mask(22.5, 10, 1.8, 3)
-    hair |= {(11, 1), (14, 1), (15, 1), (18, 1), (21, 2)}
-    s.part(hair, fill='1', shade='2')
-    s.pixels([(12, 4), (13, 3), (17, 3), (18, 4)], '0')
-    # face
-    s.line(13, 10, 15, 10, '2')
-    s.line(17, 10, 19, 10, '2')
-    s.pixels([(14, 11), (14, 12), (18, 11), (18, 12)], '3')
-    s.set(16, 14, '1')
-    s.line(15, 16, 17, 16, '3')
-    # collar
-    s.pixels([(13, 20), (14, 21), (19, 20), (18, 21)], '3')
+    s.part(s.ellipse_mask(16, 12.5, 6, 7), fill="0", shade="1")
+    # hair: bun on top, fringe, bob to the chin
+    s.part(s.ellipse_mask(16, 2.5, 2.8, 2.3), fill="2", shade="3")
+    hair = {(x, y) for (x, y) in s.ellipse_mask(16, 9, 7, 5.5) if y <= 7}
+    hair |= s.ellipse_mask(10, 11.5, 1.6, 4.5) | s.ellipse_mask(22, 11.5, 1.6, 4.5)
+    s.part(hair, fill="2", shade="3")
+    s.pixels([(13, 5), (12, 6)], "1")
+    # glasses: thin frames, eyes inside
+    for gx in (11, 17):
+        for x in range(gx, gx + 4):
+            s.set(x, 9, "2")
+            s.set(x, 12, "2")
+        for y in (10, 11):
+            s.set(gx, y, "2")
+            s.set(gx + 3, y, "2")
+        s.pixels([(gx + 1, 10), (gx + 1, 11)], "3")
+    s.pixels([(15, 10), (16, 10)], "2")
+    # smile
+    s.line(14, 15, 18, 15, "3")
+    s.pixels([(13, 14), (19, 14)], "3")
     return s
 
 
-def gary():
+def rival():
+    """Rival Kai: cap with the brim to the side, hoodie, hands in the pockets."""
     s = Sprite(32, 56)
-    # legs / trousers
-    s.part(s.poly_mask([(10, 37), (15.5, 37), (15, 52), (10, 52)]), fill='2', shade='3')
-    s.part(s.poly_mask([(16.5, 37), (22, 37), (22, 52), (17, 52)]), fill='2', shade='3')
-    # shoes
-    s.part(s.ellipse_mask(12, 53.5, 3.6, 1.6), fill='3', shade=None)
-    s.part(s.ellipse_mask(20, 53.5, 3.6, 1.6), fill='3', shade=None)
-    # arms bent into the pockets (behind the torso)
-    s.part(s.poly_mask([(9, 21), (5, 30), (8, 37), (11, 36), (9, 30), (11, 24)]), fill='1', shade='2')
-    s.part(s.poly_mask([(23, 21), (27, 30), (24, 37), (21, 36), (23, 30), (21, 24)]), fill='1', shade='2')
-    # torso: shirt
-    s.part(s.poly_mask([(9, 19), (23, 19), (22, 38), (10, 38)]), fill='1', shade='2')
-    # belt
-    s.line(10, 36, 22, 36, '3')
-    s.set(16, 36, '0')
-    # pendant necklace
-    s.line(13, 20, 16, 25, '3')
-    s.line(19, 20, 16, 25, '3')
-    s.pixels([(16, 26), (15, 26), (17, 26), (16, 27)], '0')
-    s.set(16, 26, '2')
+    # legs + sneakers
+    s.part(s.poly_mask([(10, 37), (15.5, 37), (15, 51), (10, 51)]), fill="2", shade="3")
+    s.part(s.poly_mask([(16.5, 37), (22, 37), (22, 51), (17, 51)]), fill="2", shade="3")
+    s.part(s.ellipse_mask(11.5, 53, 3.8, 1.8), fill="0", shade="1")
+    s.part(s.ellipse_mask(20.5, 53, 3.8, 1.8), fill="0", shade="1")
+    # arms bent into the pocket, behind the torso
+    s.part(s.poly_mask([(9, 21), (5, 30), (9, 34), (11, 31), (9, 29), (11, 24)]), fill="1", shade="2")
+    s.part(s.poly_mask([(23, 21), (27, 30), (23, 34), (21, 31), (23, 29), (21, 24)]), fill="1", shade="2")
+    # hoodie with a front pocket and strings
+    s.part(s.poly_mask([(9, 19), (23, 19), (23, 38), (9, 38)]), fill="1", shade="2")
+    s.part(s.poly_mask([(11, 30), (21, 30), (22, 35), (10, 35)]), fill="1", shade=None)
+    s.line(14, 21, 14, 26, "3")
+    s.line(18, 21, 18, 26, "3")
+    s.pixels([(14, 27), (18, 27)], "0")
+    # hood collar
+    s.line(10, 19, 22, 19, "2")
     # head
-    head = s.ellipse_mask(16, 12.5, 5.6, 6.5)
-    s.part(head, fill='0', shade=None)
-    s.pixels([(20, 14), (20, 15), (19, 16), (19, 17)], '1')
-    # spiky hair
-    hair = {(x, y) for (x, y) in s.ellipse_mask(16, 8.5, 8, 6) if y <= 9}
-    hair |= s.poly_mask([(6, 9), (1, 4), (9, 5)]) | s.poly_mask([(26, 9), (31, 5), (23, 5)])
-    hair |= s.poly_mask([(9, 4), (8, -1), (14, 2)]) | s.poly_mask([(14, 2), (17, -2), (19, 3)]) | s.poly_mask([(19, 3), (25, 0), (23, 5)])
-    hair |= s.ellipse_mask(10.5, 11, 1.4, 2.6) | s.ellipse_mask(21.5, 11, 1.4, 2.6)
-    s.part(hair, fill='2', shade='3')
-    s.pixels([(12, 4), (13, 3), (18, 3), (19, 4), (8, 6)], '1')
-    # face: smug look
-    s.line(13, 11, 15, 12, '3')
-    s.line(19, 11, 17, 12, '3')
-    s.pixels([(14, 13), (18, 13)], '3')
-    s.line(15, 16, 18, 15, '3')
+    s.part(s.ellipse_mask(16, 12.5, 5.6, 6.5), fill="0", shade=None)
+    s.pixels([(20, 14), (20, 15), (19, 16), (19, 17)], "1")
+    # hair under the cap
+    s.part(s.ellipse_mask(21.5, 10, 1.6, 2.8) | s.ellipse_mask(10.5, 10, 1.4, 2.2), fill="3", shade=None)
+    # cap: dome + brim to the left
+    cap = {(x, y) for (x, y) in s.ellipse_mask(16.5, 8, 7, 5.5) if y <= 8}
+    s.part(cap, fill="2", shade="3")
+    s.part(s.poly_mask([(3, 8), (13, 7), (13, 10), (4, 10.5)]), fill="2", shade="3")
+    s.pixels([(15, 4), (16, 3), (17, 4)], "1")
+    # face: confident grin
+    s.line(13, 11, 15, 11, "3")
+    s.line(17, 11, 19, 11, "3")
+    s.pixels([(14, 12), (18, 12)], "3")
+    s.line(14, 15, 18, 15, "3")
+    s.set(18, 14, "3")
     return s
 
 
-def ball():
+def egg():
+    """A spotted dinosaur egg: the starters' picker and the send-out."""
     s = Sprite(16, 16)
-    m = s.ellipse_mask(8, 8, 7.5, 7.5)
+    m = s.ellipse_mask(8, 8.5, 6, 7.3)
     outline_only(s, m)
-    for (x, y) in m:
-        s.set(x, y, '2' if y < 7 else '0')
-    # shading
-    for (x, y) in m:
-        if (x + 1, y + 1) not in m and y >= 7:
-            s.set(x, y, '1')
-    s.line(0, 7, 15, 7, '3')
-    s.line(0, 8, 15, 8, '3')
-    s.fill(s.ellipse_mask(8, 8, 3, 3), '3')
-    s.fill(s.ellipse_mask(8, 8, 1.8, 1.8), '0')
-    s.pixels([(4, 3), (5, 3), (4, 4)], '1')
+    for x, y in m:
+        s.set(x, y, "0" if (x + 1, y + 1) in m and (x + 2, y + 2) in m else "1")
+    for spot in (s.ellipse_mask(6, 6, 1.6, 1.3), s.ellipse_mask(10.5, 10.5, 1.7, 1.4), s.ellipse_mask(5.5, 11.5, 1, 1)):
+        s.fill(spot & m, "2")
+    s.pixels([(10, 4), (11, 5)], "2")
+    s.pixels([(5, 3), (4, 4)], "0")
     return s
 
 
 SPRITES = {
-    "charmander": charmander,
-    "bulbasaur": bulbasaur,
-    "squirtle": squirtle,
-    "pikachu": pikachu,
-    "oak": oak,
-    "gary": gary,
-    "ball": ball,
+    "cindrex": cindrex,
+    "ferndon": ferndon,
+    "ripplo": ripplo,
+    "zaptero": zaptero,
+    "professor": professor,
+    "rival": rival,
+    "egg": egg,
 }
 
 
 # --- credential cards ----------------------------------------------------------
 
 # Same data as EUDIMON in src/shared/eudimon-rules.ts
-LAB = dict(label="STARTER", footer=("PROF. OAK", "PALLET TOWN LAB"))
+LAB = dict(label="STARTER", footer=("PROF. AMBER", "FOSSIL HILL LAB"))
 CARD_STARTERS = [
-    dict(id="bulbasaur", name="BULBASAUR", dex=1, type="GRASS/POISON", **LAB),
-    dict(id="charmander", name="CHARMANDER", dex=4, type="FIRE", **LAB),
-    dict(id="squirtle", name="SQUIRTLE", dex=7, type="WATER", **LAB),
-    dict(id="pikachu", name="PIKACHU", dex=25, type="ELECTRIC", label="REWARD",
-         footer=("RIVAL GARY", "WON IN THE ARENA")),
+    dict(id="ferndon", name="FERNDON", dex=1, type="GRASS/POISON", **LAB),
+    dict(id="cindrex", name="CINDREX", dex=2, type="FIRE", **LAB),
+    dict(id="ripplo", name="RIPPLO", dex=3, type="WATER", **LAB),
+    dict(id="zaptero", name="ZAPTERO", dex=4, type="ELECTRIC", label="REWARD",
+         footer=("RIVAL KAI", "WON IN THE ARENA")),
 ]
 
 # 5x7 pixel font for the card texts
@@ -518,7 +498,7 @@ def sprite_rects(name, rows, x, y, scale):
 
 
 def gb_box(x, y, w, h, b, line):
-    """Gen 1 text box: black border, white gap, thin inner line."""
+    """8-bit text box: black border, white gap, thin inner line."""
     return (
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#000000"/>'
         f'<rect x="{x + b}" y="{y + b}" width="{w - 2 * b}" height="{h - 2 * b}" fill="#FFFFFF"/>'
@@ -534,14 +514,14 @@ def card_svg(starter, sprites):
     """Card in the colours of the starter: dark header, light floor tiles."""
     white, light, dark, black = PALETTES[starter["id"]]
     header = 120
-    # floor tiles like Professor Oak's lab
+    # floor tiles like the lab's
     tiles = "".join(
         f'<rect x="{x}" y="{header}" width="4" height="{CARD_H - header}" fill="{light}"/>' for x in range(0, CARD_W, 46)
     ) + "".join(
         f'<rect x="0" y="{y}" width="{CARD_W}" height="4" fill="{light}"/>' for y in range(header + 40, CARD_H, 46)
     )
     name_scale = 8 if len(starter["name"]) <= 8 else 7
-    ball_x = CARD_W - 60 - 16 * 4
+    egg_x = CARD_W - 60 - 16 * 4
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" shape-rendering="crispEdges">
   <rect width="{CARD_W}" height="{CARD_H}" fill="{white}"/>
   {tiles}
@@ -549,8 +529,8 @@ def card_svg(starter, sprites):
   <rect y="{header}" width="{CARD_W}" height="8" fill="{black}"/>
   {text_rects("EUDIMON", 60 + 7, 32 + 7, 8, black)}
   {text_rects("EUDIMON", 60, 32, 8, white)}
-  {sprite_rects("ball", sprites["ball"], ball_x, 28, 4)}
-  {text_rects(starter["label"], ball_x - 24 - text_width(starter["label"], 3), 50, 3, white)}
+  {sprite_rects("egg", sprites["egg"], egg_x, 28, 4)}
+  {text_rects(starter["label"], egg_x - 24 - text_width(starter["label"], 3), 50, 3, white)}
   {sprite_rects(starter["id"], sprites[starter["id"]], CARD_W - 40 * 11 - 40, header + 30, 11)}
   {text_rects("NO." + str(starter["dex"]).zfill(3), 60, header + 70, 5, dark)}
   {text_rects(starter["name"], 60, header + 130, name_scale, black)}
