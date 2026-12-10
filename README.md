@@ -103,12 +103,15 @@ Their names start with `EUDIPLO_PLAYGROUND__`, the prefix of the tenant
 `playground`: EUDIPLO 11.0 lets a tenant name exactly the variables of its
 prefix, without a secret policy, and no other tenant can name them
 ([a tenant's variables](https://docs.eudiplo.dev/operate/secret-references#a-tenants-variables)).
-The upstream client secret of the chained authorization server is the one
-exception: it is an operator secret, `PLAYGROUND_CHAINED_AUTH_CLIENT_SECRET`,
-that the instance's `secret-policy.json` grants to the tenant only as that
-client secret toward `https://auth.sandbox.eudi-wallet.org` (a `bound` grant).
-[`eudiplo-config/secret-policy.example.json`](eudiplo-config/secret-policy.example.json)
-holds that grant. Without it, EUDIPLO 11.0 does not import the tenant folder.
+The upstream client secret of the chained authorization server is sent to an
+address the config names, so EUDIPLO does not let the field name a variable
+directly. The secret
+[`secrets/chained-auth-upstream.json`](eudiplo-config/playground/secrets/chained-auth-upstream.json)
+reads `EUDIPLO_PLAYGROUND__CHAINED_AUTH_CLIENT_SECRET` each time it is used and
+allows it only for that field and only toward
+`https://auth.sandbox.eudi-wallet.org`; `issuance/issuance.json` names it as
+`{ "secretRef": "chained-auth-upstream" }`
+([outbound fields](https://docs.eudiplo.dev/operate/secret-references#outbound-fields)).
 
 `registrar.json` is the exception: EUDIPLO does not resolve placeholders in it yet
 ([EUDIPLO/eudiplo#1087](https://github.com/EUDIPLO/eudiplo/issues/1087)),
@@ -120,11 +123,7 @@ so it is gitignored. Create it from
 1. Check out this repository on the EUDIPLO host.
 2. Provide the variables from `eudiplo-config/.env.example` to the EUDIPLO backend.
 3. Create `eudiplo-config/playground/registrar.json`.
-4. Copy `eudiplo-config/secret-policy.example.json` to `secret-policy.json` in
-   EUDIPLO's `CONFIG_FOLDER`, or add its `playground` entry to the policy
-   that is already there. The file belongs to the operator: keep it out of
-   reach of whoever can change the tenant folder.
-5. Add the tenant folder to EUDIPLO's `CONFIG_FOLDER`. Every folder in
+4. Add the tenant folder to EUDIPLO's `CONFIG_FOLDER`. Every folder in
    `CONFIG_FOLDER` is one tenant, so the playground can sit next to other
    tenants. Symlink it (EUDIPLO 9.0 or later follows symlinked tenant folders):
 
