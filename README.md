@@ -47,13 +47,13 @@ docker run -p 8080:8080 \
 
 ```bash
 # Pull from GitHub Container Registry
-docker pull ghcr.io/YOUR_ORG/playground:latest
+docker pull ghcr.io/eudiplo/playground:latest
 
 docker run -p 8080:8080 \
   -e EUDIPLO_URL=http://your-eudiplo-backend:3000 \
   -e CLIENT_ID=your-client-id \
   -e CLIENT_SECRET=your-client-secret \
-  ghcr.io/YOUR_ORG/playground:latest
+  ghcr.io/eudiplo/playground:latest
 ```
 
 ## Configuration
@@ -103,12 +103,15 @@ Their names start with `EUDIPLO_PLAYGROUND__`, the prefix of the tenant
 `playground`: EUDIPLO 11.0 lets a tenant name exactly the variables of its
 prefix, without a secret policy, and no other tenant can name them
 ([a tenant's variables](https://docs.eudiplo.dev/operate/secret-references#a-tenants-variables)).
-The upstream client secret of the chained authorization server is the one
-exception: it is an operator secret, `PLAYGROUND_CHAINED_AUTH_CLIENT_SECRET`,
-that the instance's `secret-policy.json` grants to the tenant only as that
-client secret toward `https://auth.sandbox.eudi-wallet.org` (a `bound` grant).
-[`eudiplo-config/secret-policy.example.json`](eudiplo-config/secret-policy.example.json)
-holds that grant. Without it, EUDIPLO 11.0 does not import the tenant folder.
+The upstream client secret of the chained authorization server is sent to an
+address the config names, so EUDIPLO does not let the field name a variable
+directly. The secret
+[`secrets/chained-auth-upstream.json`](eudiplo-config/playground/secrets/chained-auth-upstream.json)
+reads `EUDIPLO_PLAYGROUND__CHAINED_AUTH_CLIENT_SECRET` each time it is used and
+allows it only for that field and only toward
+`https://auth.sandbox.eudi-wallet.org`; `issuance/issuance.json` names it as
+`{ "secretRef": "chained-auth-upstream" }`
+([outbound fields](https://docs.eudiplo.dev/operate/secret-references#outbound-fields)).
 
 `registrar.json` is the exception: EUDIPLO does not resolve placeholders in it yet
 ([EUDIPLO/eudiplo#1087](https://github.com/EUDIPLO/eudiplo/issues/1087)),
@@ -120,11 +123,7 @@ so it is gitignored. Create it from
 1. Check out this repository on the EUDIPLO host.
 2. Provide the variables from `eudiplo-config/.env.example` to the EUDIPLO backend.
 3. Create `eudiplo-config/playground/registrar.json`.
-4. Copy `eudiplo-config/secret-policy.example.json` to `secret-policy.json` in
-   EUDIPLO's `CONFIG_FOLDER`, or add its `playground` entry to the policy
-   that is already there. The file belongs to the operator: keep it out of
-   reach of whoever can change the tenant folder.
-5. Add the tenant folder to EUDIPLO's `CONFIG_FOLDER`. Every folder in
+4. Add the tenant folder to EUDIPLO's `CONFIG_FOLDER`. Every folder in
    `CONFIG_FOLDER` is one tenant, so the playground can sit next to other
    tenants. Symlink it (EUDIPLO 9.0 or later follows symlinked tenant folders):
 
@@ -198,12 +197,12 @@ The playground exposes the following API endpoints:
 
 ### EUDIMON
 
-A Gen 1 style game built on two use cases. It is an easter egg: the start page has no card for it, only the small pixel ball in the footer links to `/eudimon/`.
+An 8-bit monster battle game built on two use cases, with original dinosaur-like creatures in the spirit of Diplo, EUDIPLO's mascot. It is an easter egg: the start page has no card for it, only the small pixel egg in the footer links to `/eudimon/`.
 
-- **Professor Oak's Lab** (`/eudimon/`) - Pick Bulbasaur, Charmander or Squirtle and receive it as a credential (Pre-authorized Code Flow, optional PIN). Each starter has its own credential config (`eudimon-<starter>`) and card; the four moves are separate claims `move_1` to `move_4`
-- **EUDIMON Arena** (`/eudimon/arena/`) - Turn-based battle against Gary. Wallets answer a DCQL query with the first matching option, so the choices happen on the page: `eudimon-battle` sends out the EUDIMON (species, nickname, level; one credential query per species in a `credential_sets` entry), and the first use of a move requests exactly that move with `eudimon-move-1` to `eudimon-move-4`. Known moves need no new request. The server referees the battle (`src/eudimon-arena.ts`): it reads every disclosed move from the EUDIPLO session, rolls the damage itself and issues Gary's Pikachu (`eudimon-pikachu`) only for a battle it saw won. Pikachu is playable: since wallets answer with the first match and a winner also holds a starter, it has its own requests (`eudimon-battle-pikachu`, `eudimon-pikachu-move-1` to `-4`) and the page asks which EUDIMON to send out. An "Under the hood" panel logs every request and what was disclosed; the battle state survives the same-device redirect (localStorage)
+- **Professor Amber's Lab** (`/eudimon/`) - Pick Ferndon, Cindrex or Ripplo and receive it as a credential (Pre-authorized Code Flow, optional PIN). Each starter has its own credential config (`eudimon-<starter>`) and card; the four moves are separate claims `move_1` to `move_4`
+- **EUDIMON Arena** (`/eudimon/arena/`) - Turn-based battle against Kai. Wallets answer a DCQL query with the first matching option, so the choices happen on the page: `eudimon-battle` sends out the EUDIMON (species, nickname, level; one credential query per species in a `credential_sets` entry), and the first use of a move requests exactly that move with `eudimon-move-1` to `eudimon-move-4`. Known moves need no new request. The server referees the battle (`src/eudimon-arena.ts`): it reads every disclosed move from the EUDIPLO session, rolls the damage itself and issues Kai's Zaptero (`eudimon-zaptero`) only for a battle it saw won. Zaptero is playable: since wallets answer with the first match and a winner also holds a starter, it has its own requests (`eudimon-battle-zaptero`, `eudimon-zaptero-move-1` to `-4`) and the page asks which EUDIMON to send out. An "Under the hood" panel logs every request and what was disclosed; the battle state survives the same-device redirect (localStorage)
 
-Both pages play original 8-bit tunes in the Gen 1 style, synthesized with the Web Audio API
+Both pages play original 8-bit tunes, synthesized with the Web Audio API
 (`src/client/shared/chiptune.ts`, songs in `src/client/shared/eudimon-music.ts`). Music starts
 with the first click or key press and can be switched off in the header.
 
@@ -219,7 +218,7 @@ playground/
 │       ├── bank-onboarding/
 │       ├── university-diploma/  # EAA - Auth Code Flow
 │       ├── loyalty-card/        # EAA - Pre-auth Code Flow
-│       ├── eudimon-lab/         # EUDIMON issuance (Professor Oak)
+│       ├── eudimon-lab/         # EUDIMON issuance (Professor Amber)
 │       ├── eudimon-arena/       # EUDIMON verification (one request per move)
 │       └── ...
 ├── public/              # Static files (HTML, CSS)

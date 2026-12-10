@@ -1,5 +1,5 @@
 /**
- * EUDIMON: Game Boy style UI helpers shared by Professor Oak's lab (issuance)
+ * EUDIMON: Game Boy style UI helpers shared by Professor Amber's lab (issuance)
  * and the arena (verification), plus the game data of src/shared/eudimon-rules.ts.
  */
 
@@ -89,7 +89,7 @@ export const reducedMotion =
 const TYPE_DELAY_MS = 18;
 
 /**
- * Gen 1 style text box: text is typed letter by letter, a blinking arrow
+ * 8-bit style text box: text is typed letter by letter, a blinking arrow
  * shows that a click, Enter, Space or A continues. A click while typing shows
  * the whole text at once.
  */

@@ -1,6 +1,6 @@
 /**
  * Move animations of the EUDIMON arena. They work in both directions: your
- * EUDIMON attacks from the bottom left, Gary's from the top right.
+ * EUDIMON attacks from the bottom left, Kai's from the top right.
  */
 
 import { type Move, reducedMotion, sleep } from '../shared/eudimon';
@@ -22,7 +22,7 @@ export function animate(
   return element.animate(keyframes, options).finished.catch(() => undefined);
 }
 
-/** Sprites grow in when they are sent out, like in Gen 1 */
+/** Sprites grow in when they are sent out */
 export async function popIn(element: Element): Promise<void> {
   await animate(
     element,
@@ -85,7 +85,7 @@ export class MoveEffects {
     });
 
     switch (move.fx) {
-      case 'scratch': {
+      case 'claw': {
         for (const offset of [-14, 0, 14]) {
           const slash = this.spawn('fx-slash', { x: to.x + offset, y: to.y + offset / 2 }, -50);
           await sleep(110);
@@ -94,14 +94,14 @@ export class MoveEffects {
         await blink(defender);
         break;
       }
-      case 'tackle': {
+      case 'bump': {
         await this.lunge(attacker, direction);
         const star = this.spawn('fx-star', to);
         await blink(defender);
         star.remove();
         break;
       }
-      case 'ember': {
+      case 'flame': {
         await Promise.all(
           [0, 140, 280].map((delay) => this.fly('fx-flame', from, to, { delay, arc: 20 }))
         );
@@ -158,7 +158,7 @@ export class MoveEffects {
         await blink(defender);
         break;
       }
-      case 'growl': {
+      case 'grumble': {
         // Sound waves from the attacker towards the target
         const rotate = direction.x < 0 ? 180 : 0;
         await Promise.all(
@@ -168,11 +168,11 @@ export class MoveEffects {
         );
         break;
       }
-      case 'leer': {
+      case 'stare': {
         await this.flash(2);
         break;
       }
-      case 'tailwhip': {
+      case 'flutter': {
         await this.wiggle(attacker);
         break;
       }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://eudiplo.dev/schemas/v3/TrustListConfigFile.schema.json",
   "metadata": {
-    "generation": 2
+    "generation": 3
   },
   "spec": {
     "id": "playground-eaa",
@@ -16,7 +16,7 @@
           "name": "EUDI Wallet Playground EAA Provider",
           "lang": "en",
           "contactUri": "no-reply@eudiplo.dev",
-          "website": "https://github.com/cre8/playground/issues"
+          "website": "https://github.com/EUDIPLO/playground/issues"
         }
       }
     ],
@@ -26,9 +26,9 @@
         "streetAddress": "Not published (demo playground)",
         "country": "EU",
         "contactUri": "no-reply@eudiplo.dev",
-        "website": "https://github.com/cre8/playground"
+        "website": "https://github.com/EUDIPLO/playground"
       },
-      "informationUri": "https://github.com/cre8/playground",
+      "informationUri": "https://github.com/EUDIPLO/playground",
       "legalNotice": "Demo list of the EUDI Wallet Playground. Not for production use; it carries no legal effect."
     }
   }

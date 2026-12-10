@@ -1,5 +1,5 @@
 /**
- * EUDIMON - Professor Oak's lab
+ * EUDIMON - Professor Amber's lab
  * Pick one of the three starters and receive it as a credential via the
  * pre-authorized code flow. Every starter has its own credential config
  * (eudimon-<starter>), so the wallet shows a card with the right EUDIMON.
@@ -20,8 +20,8 @@ import {
 } from '../shared/eudimon';
 import { FANFARE, LAB_THEME, music, setupMusic } from '../shared/eudimon-music';
 
-const oakSprite = getElement<HTMLDivElement>('oakSprite');
-const garySprite = getElement<HTMLDivElement>('garySprite');
+const professorSprite = getElement<HTMLDivElement>('professorSprite');
+const rivalSprite = getElement<HTMLDivElement>('rivalSprite');
 const tablePanel = getElement<HTMLDivElement>('tablePanel');
 const ballRow = getElement<HTMLDivElement>('ballRow');
 const dexPanel = getElement<HTMLDivElement>('dexPanel');
@@ -85,7 +85,7 @@ function renderBalls(): void {
     button.setAttribute('aria-label', `${starter.name}, ${starter.types.join('/')} type`);
     const label = document.createElement('span');
     label.textContent = upper(starter.types[0]);
-    button.append(renderSprite('ball'), label);
+    button.append(renderSprite('egg'), label);
     button.addEventListener('click', () => void choose(starter));
     ballButtons.set(starter.id, button);
     ballRow.append(button);
@@ -122,7 +122,7 @@ async function say(...lines: string[]): Promise<void> {
 
 async function intro(): Promise<void> {
   await say(
-    'OAK: Ah, there you are! Welcome to my EUDIMON lab.',
+    'AMBER: Ah, there you are! Welcome to my EUDIMON lab.',
     'There are three EUDI BALLS on the table. Each one holds an EUDIMON!',
     'You can have one. Go on, choose!'
   );
@@ -163,12 +163,12 @@ async function askName(): Promise<void> {
   trainerInput.focus();
   trainerInput.select();
   await dialog.show(
-    `OAK: What is your name? You can also give ${upper(selected.name)} a nickname.`
+    `AMBER: What is your name? You can also give ${upper(selected.name)} a nickname.`
   );
 }
 
 function generateTrainerId(): string {
-  // Gen 1 trainer IDs are 16 bit numbers
+  // Trainer IDs are 16 bit numbers
   return Math.floor(Math.random() * 65536)
     .toString()
     .padStart(5, '0');
@@ -183,7 +183,7 @@ async function issue(): Promise<void> {
   const trainer = upper(trainerInput.value.trim());
   if (!trainer) {
     trainerInput.focus();
-    await dialog.show('OAK: Please tell me your name first!');
+    await dialog.show('AMBER: Please tell me your name first!');
     return;
   }
   const nickname = upper(nicknameInput.value.trim()) || upper(starter.name);
@@ -208,7 +208,7 @@ async function issue(): Promise<void> {
   setBalls({ selected: starter, disabled: true });
 
   try {
-    void dialog.show('OAK: Just a moment...');
+    void dialog.show('AMBER: Just a moment...');
     const result = await createIssuanceOffer(`eudimon-${starter.id}`, {
       claims,
       useTxCode: usePinInput.checked,
@@ -229,7 +229,7 @@ async function issue(): Promise<void> {
         ? 'Scan the code and enter the PIN in your wallet'
         : 'Scan the code with your EUDI Wallet'
     );
-    void dialog.show(`OAK: Here is your ${nickname}! Take it with you in your EUDI Wallet.`);
+    void dialog.show(`AMBER: Here is your ${nickname}! Take it with you in your EUDI Wallet.`);
 
     await waitForSession(result.sessionId, {
       flow: 'issuance',
@@ -251,7 +251,7 @@ async function issue(): Promise<void> {
     showPanel(offerPanel);
     doneMenu.classList.remove('hidden');
     againBtn.focus();
-    await dialog.show('OAK: Hmm, something went wrong. Shall we try again?');
+    await dialog.show('AMBER: Hmm, something went wrong. Shall we try again?');
   } finally {
     busy = false;
     issueBtn.disabled = false;
@@ -267,15 +267,15 @@ async function received(starter: Starter, trainer: string, nickname: string): Pr
   music.jingle(FANFARE);
   await say(`${trainer} received ${nickname}!`);
 
-  garySprite.classList.remove('hidden');
-  garySprite.classList.add('enter-right');
-  await say('GARY: Gramps! I want an EUDIMON too!');
+  rivalSprite.classList.remove('hidden');
+  rivalSprite.classList.add('enter-right');
+  await say('KAI: Wait, Professor! I want an EUDIMON too!');
   setBalls({ taken: [starter, rival], disabled: true });
-  await say(`GARY: I'll take ${upper(rival.name)}! It beats your ${upper(starter.name)} anyway.`);
+  await say(`KAI: I'll take ${upper(rival.name)}! It beats your ${upper(starter.name)} anyway.`);
 
   doneMenu.classList.remove('hidden');
   doneMenu.querySelector<HTMLElement>('a')?.focus();
-  await dialog.show(`GARY: ${trainer}! Let's battle in the arena. Smell ya later!`);
+  await dialog.show(`KAI: ${trainer}! Let's battle in the arena. Don't keep me waiting!`);
 }
 
 function setStatus(message: string, isError = false): void {
@@ -285,8 +285,8 @@ function setStatus(message: string, isError = false): void {
 
 async function startOver(): Promise<void> {
   doneMenu.classList.add('hidden');
-  garySprite.classList.add('hidden');
-  garySprite.classList.remove('enter-right');
+  rivalSprite.classList.add('hidden');
+  rivalSprite.classList.remove('enter-right');
   qrCode.replaceChildren();
   walletLink.classList.add('hidden');
   pinBox.classList.add('hidden');
@@ -307,8 +307,8 @@ async function copyPin(): Promise<void> {
 }
 
 function init(): void {
-  oakSprite.append(renderSprite('oak', { label: 'Professor Oak' }));
-  garySprite.append(renderSprite('gary', { label: 'Gary' }));
+  professorSprite.append(renderSprite('professor', { label: 'Professor Amber' }));
+  rivalSprite.append(renderSprite('rival', { label: 'Kai' }));
   renderBalls();
   setupMusic(getElement<HTMLButtonElement>('musicToggle'), LAB_THEME);
 

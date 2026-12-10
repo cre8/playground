@@ -106,26 +106,26 @@ const USE_CASES: Record<string, { presentationConfigId: string; name: string }> 
   'eudimon-move-2': { presentationConfigId: 'eudimon-move-2', name: 'EUDIMON Arena - Move 2' },
   'eudimon-move-3': { presentationConfigId: 'eudimon-move-3', name: 'EUDIMON Arena - Move 3' },
   'eudimon-move-4': { presentationConfigId: 'eudimon-move-4', name: 'EUDIMON Arena - Move 4' },
-  // A winner holds a starter and Pikachu, so Pikachu has requests of its own
-  'eudimon-battle-pikachu': {
-    presentationConfigId: 'eudimon-battle-pikachu',
-    name: 'EUDIMON Arena - Send out Pikachu',
+  // A winner holds a starter and Zaptero, so Zaptero has requests of its own
+  'eudimon-battle-zaptero': {
+    presentationConfigId: 'eudimon-battle-zaptero',
+    name: 'EUDIMON Arena - Send out Zaptero',
   },
-  'eudimon-pikachu-move-1': {
-    presentationConfigId: 'eudimon-pikachu-move-1',
-    name: 'EUDIMON Arena - Pikachu Move 1',
+  'eudimon-zaptero-move-1': {
+    presentationConfigId: 'eudimon-zaptero-move-1',
+    name: 'EUDIMON Arena - Zaptero Move 1',
   },
-  'eudimon-pikachu-move-2': {
-    presentationConfigId: 'eudimon-pikachu-move-2',
-    name: 'EUDIMON Arena - Pikachu Move 2',
+  'eudimon-zaptero-move-2': {
+    presentationConfigId: 'eudimon-zaptero-move-2',
+    name: 'EUDIMON Arena - Zaptero Move 2',
   },
-  'eudimon-pikachu-move-3': {
-    presentationConfigId: 'eudimon-pikachu-move-3',
-    name: 'EUDIMON Arena - Pikachu Move 3',
+  'eudimon-zaptero-move-3': {
+    presentationConfigId: 'eudimon-zaptero-move-3',
+    name: 'EUDIMON Arena - Zaptero Move 3',
   },
-  'eudimon-pikachu-move-4': {
-    presentationConfigId: 'eudimon-pikachu-move-4',
-    name: 'EUDIMON Arena - Pikachu Move 4',
+  'eudimon-zaptero-move-4': {
+    presentationConfigId: 'eudimon-zaptero-move-4',
+    name: 'EUDIMON Arena - Zaptero Move 4',
   },
 };
 
@@ -178,22 +178,22 @@ const ISSUANCE_USE_CASES: Record<
     flow: 'pre_authorized_code',
   },
   // One config per starter, so every EUDIMON gets its own card in the wallet
-  'eudimon-bulbasaur': {
-    credentialConfigId: 'eudimon-bulbasaur',
-    name: 'EUDIMON Starter Bulbasaur',
+  'eudimon-ferndon': {
+    credentialConfigId: 'eudimon-ferndon',
+    name: 'EUDIMON Starter Ferndon',
     flow: 'pre_authorized_code',
   },
-  'eudimon-charmander': {
-    credentialConfigId: 'eudimon-charmander',
-    name: 'EUDIMON Starter Charmander',
+  'eudimon-cindrex': {
+    credentialConfigId: 'eudimon-cindrex',
+    name: 'EUDIMON Starter Cindrex',
     flow: 'pre_authorized_code',
   },
-  'eudimon-squirtle': {
-    credentialConfigId: 'eudimon-squirtle',
-    name: 'EUDIMON Starter Squirtle',
+  'eudimon-ripplo': {
+    credentialConfigId: 'eudimon-ripplo',
+    name: 'EUDIMON Starter Ripplo',
     flow: 'pre_authorized_code',
   },
-  // eudimon-pikachu is missing on purpose: only the arena referee issues it,
+  // eudimon-zaptero is missing on purpose: only the arena referee issues it,
   // for a battle it saw won (src/eudimon-arena.ts)
   'mdl-issuance': {
     credentialConfigId: 'mdl',
@@ -597,7 +597,7 @@ app.post('/api/dc-api/complete', async (req: Request, res: Response) => {
   }
 });
 
-// EUDIMON arena: the server referees the battles and issues Pikachu to winners
+// EUDIMON arena: the server referees the battles and issues Zaptero to winners
 app.use(
   '/api/eudimon',
   eudimonArena({
@@ -605,8 +605,8 @@ app.use(
     createRewardOffer: (claims) =>
       withRetry(() =>
         createIssuanceOffer({
-          credentialConfigurationIds: ['eudimon-pikachu'],
-          claims: { 'eudimon-pikachu': claims },
+          credentialConfigurationIds: ['eudimon-zaptero'],
+          claims: { 'eudimon-zaptero': claims },
           flow: 'pre_authorized_code',
         })
       ),

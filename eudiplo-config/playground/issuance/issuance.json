@@ -1,7 +1,7 @@
 {
   "$schema": "https://eudiplo.dev/schemas/v8/IssuanceConfigFile.schema.json",
   "metadata": {
-    "generation": 8
+    "generation": 9
   },
   "spec": {
     "authorizationServers": [
@@ -28,7 +28,9 @@
         "upstream": {
           "issuer": "https://auth.sandbox.eudi-wallet.org/realms/playground",
           "clientId": "eudiplo",
-          "clientSecret": "${env:PLAYGROUND_CHAINED_AUTH_CLIENT_SECRET}",
+          "clientSecret": {
+            "secretRef": "chained-auth-upstream"
+          },
           "scopes": [
             "openid",
             "profile",

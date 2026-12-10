@@ -3,27 +3,27 @@
  * The server referees the arena battles with these rules, the browser uses the
  * same data for the lab, the move menu and the animations.
  *
- * Loosely Gen 1: the damage formula, stat stages, type effectiveness and
- * Leech Seed. Gary's EUDIMON knows the two moves a starter has at level 5 plus
+ * A classic turn-based monster battle: damage formula, stat stages, type
+ * effectiveness and Spore Drain. Kai's EUDIMON knows the two moves a starter has at level 5 plus
  * a type move that is super effective against yours, so attacking alone rarely
- * wins; weakening Gary with status moves first does.
+ * wins; weakening Kai with status moves first does.
  */
 
 export type EudimonType = 'Normal' | 'Fire' | 'Water' | 'Grass' | 'Poison' | 'Electric';
 
 /** How a move is animated in the arena */
 export type MoveFx =
-  | 'scratch'
-  | 'tackle'
-  | 'ember'
+  | 'claw'
+  | 'bump'
+  | 'flame'
   | 'bubble'
   | 'water'
   | 'vine'
   | 'seed'
   | 'thunder'
-  | 'growl'
-  | 'leer'
-  | 'tailwhip';
+  | 'grumble'
+  | 'stare'
+  | 'flutter';
 
 /** What a status move does to its target */
 export type MoveEffect = 'attack-down' | 'defense-down' | 'seed';
@@ -38,31 +38,60 @@ export interface Move {
   effect?: MoveEffect;
 }
 
-// Values as in Red/Blue (Gen 1)
+// Power and PP of each move
 export const MOVES: Record<string, Move> = {
-  Scratch: { name: 'Scratch', type: 'Normal', power: 40, pp: 35, fx: 'scratch' },
-  Tackle: { name: 'Tackle', type: 'Normal', power: 35, pp: 35, fx: 'tackle' },
-  'Quick Attack': { name: 'Quick Attack', type: 'Normal', power: 40, pp: 30, fx: 'tackle' },
-  Growl: { name: 'Growl', type: 'Normal', power: 0, pp: 40, fx: 'growl', effect: 'attack-down' },
-  Leer: { name: 'Leer', type: 'Normal', power: 0, pp: 30, fx: 'leer', effect: 'defense-down' },
-  'Tail Whip': {
-    name: 'Tail Whip',
+  'Claw Swipe': { name: 'Claw Swipe', type: 'Normal', power: 40, pp: 35, fx: 'claw' },
+  'Tail Swing': { name: 'Tail Swing', type: 'Normal', power: 35, pp: 35, fx: 'bump' },
+  Swoop: { name: 'Swoop', type: 'Normal', power: 40, pp: 30, fx: 'bump' },
+  Grumble: {
+    name: 'Grumble',
+    type: 'Normal',
+    power: 0,
+    pp: 40,
+    fx: 'grumble',
+    effect: 'attack-down',
+  },
+  'Stare Down': {
+    name: 'Stare Down',
     type: 'Normal',
     power: 0,
     pp: 30,
-    fx: 'tailwhip',
+    fx: 'stare',
     effect: 'defense-down',
   },
-  Ember: { name: 'Ember', type: 'Fire', power: 40, pp: 25, fx: 'ember' },
-  Bubble: { name: 'Bubble', type: 'Water', power: 20, pp: 30, fx: 'bubble' },
-  'Water Gun': { name: 'Water Gun', type: 'Water', power: 40, pp: 25, fx: 'water' },
-  'Vine Whip': { name: 'Vine Whip', type: 'Grass', power: 35, pp: 10, fx: 'vine' },
-  'Leech Seed': { name: 'Leech Seed', type: 'Grass', power: 0, pp: 10, fx: 'seed', effect: 'seed' },
-  'Thunder Shock': { name: 'Thunder Shock', type: 'Electric', power: 40, pp: 30, fx: 'thunder' },
+  'Fin Flick': {
+    name: 'Fin Flick',
+    type: 'Normal',
+    power: 0,
+    pp: 30,
+    fx: 'flutter',
+    effect: 'defense-down',
+  },
+  'Wing Flutter': {
+    name: 'Wing Flutter',
+    type: 'Normal',
+    power: 0,
+    pp: 30,
+    fx: 'flutter',
+    effect: 'defense-down',
+  },
+  'Cinder Spit': { name: 'Cinder Spit', type: 'Fire', power: 40, pp: 25, fx: 'flame' },
+  Fizz: { name: 'Fizz', type: 'Water', power: 20, pp: 30, fx: 'bubble' },
+  'Jet Spray': { name: 'Jet Spray', type: 'Water', power: 40, pp: 25, fx: 'water' },
+  'Frond Lash': { name: 'Frond Lash', type: 'Grass', power: 35, pp: 10, fx: 'vine' },
+  'Spore Drain': {
+    name: 'Spore Drain',
+    type: 'Grass',
+    power: 0,
+    pp: 10,
+    fx: 'seed',
+    effect: 'seed',
+  },
+  'Static Zap': { name: 'Static Zap', type: 'Electric', power: 40, pp: 30, fx: 'thunder' },
 };
 
-export type StarterId = 'bulbasaur' | 'charmander' | 'squirtle';
-export type EudimonId = StarterId | 'pikachu';
+export type StarterId = 'ferndon' | 'cindrex' | 'ripplo';
+export type EudimonId = StarterId | 'zaptero';
 
 export interface Eudimon {
   id: EudimonId;
@@ -71,7 +100,7 @@ export interface Eudimon {
   types: EudimonType[];
   /** Move 1 to 4 of the credential */
   moves: [string, string, string, string];
-  /** Gary picks the starter with the type advantage, like the rival in Red/Blue */
+  /** Kai picks the starter with the type advantage */
   rival: StarterId;
   /** HP at level 5 */
   hp: number;
@@ -83,49 +112,49 @@ export interface Starter extends Eudimon {
 
 export const STARTER_LEVEL = 5;
 
-/** The starters of Professor Oak's lab, the first two moves are the ones they know at level 5 */
+/** The starters of Professor Amber's lab, the first two moves are the ones they know at level 5 */
 export const STARTERS: Starter[] = [
   {
-    id: 'bulbasaur',
-    name: 'Bulbasaur',
+    id: 'ferndon',
+    name: 'Ferndon',
     dex: 1,
     types: ['Grass', 'Poison'],
-    moves: ['Tackle', 'Growl', 'Leech Seed', 'Vine Whip'],
-    rival: 'charmander',
+    moves: ['Tail Swing', 'Grumble', 'Spore Drain', 'Frond Lash'],
+    rival: 'cindrex',
     hp: 21,
   },
   {
-    id: 'charmander',
-    name: 'Charmander',
-    dex: 4,
+    id: 'cindrex',
+    name: 'Cindrex',
+    dex: 2,
     types: ['Fire'],
-    moves: ['Scratch', 'Growl', 'Ember', 'Leer'],
-    rival: 'squirtle',
+    moves: ['Claw Swipe', 'Grumble', 'Cinder Spit', 'Stare Down'],
+    rival: 'ripplo',
     hp: 20,
   },
   {
-    id: 'squirtle',
-    name: 'Squirtle',
-    dex: 7,
+    id: 'ripplo',
+    name: 'Ripplo',
+    dex: 3,
     types: ['Water'],
-    moves: ['Tackle', 'Tail Whip', 'Bubble', 'Water Gun'],
-    rival: 'bulbasaur',
+    moves: ['Tail Swing', 'Fin Flick', 'Fizz', 'Jet Spray'],
+    rival: 'ferndon',
     hp: 20,
   },
 ];
 
-/** Gary's reward for beating him in the arena. Grass resists Electric, so he sends out Bulbasaur */
-export const PIKACHU: Eudimon = {
-  id: 'pikachu',
-  name: 'Pikachu',
-  dex: 25,
+/** Kai's reward for beating him in the arena. Grass resists Electric, so he sends out Ferndon */
+export const ZAPTERO: Eudimon = {
+  id: 'zaptero',
+  name: 'Zaptero',
+  dex: 4,
   types: ['Electric'],
-  moves: ['Thunder Shock', 'Growl', 'Tail Whip', 'Quick Attack'],
-  rival: 'bulbasaur',
+  moves: ['Static Zap', 'Grumble', 'Wing Flutter', 'Swoop'],
+  rival: 'ferndon',
   hp: 19,
 };
 
-export const EUDIMON: Eudimon[] = [...STARTERS, PIKACHU];
+export const EUDIMON: Eudimon[] = [...STARTERS, ZAPTERO];
 
 export function getStarter(id: StarterId): Starter {
   return STARTERS.find((s) => s.id === id)!;
@@ -152,10 +181,10 @@ export function findEudimon(value: string): Eudimon | undefined {
 /** Moves that are not in the table (e.g. hand-crafted claims) act like a plain hit */
 export function findMove(name: string): Move {
   const known = Object.values(MOVES).find((m) => normalize(m.name) === normalize(name));
-  return known ?? { name, type: 'Normal', power: 35, pp: 35, fx: 'tackle' };
+  return known ?? { name, type: 'Normal', power: 35, pp: 35, fx: 'bump' };
 }
 
-// Gen 1 type chart, reduced to the types of the EUDIMON above
+// Type chart, reduced to the types of the EUDIMON above
 const EFFECTIVENESS: Partial<Record<EudimonType, Partial<Record<EudimonType, number>>>> = {
   Fire: { Grass: 2, Fire: 0.5, Water: 0.5 },
   Water: { Fire: 2, Water: 0.5, Grass: 0.5 },
@@ -178,23 +207,23 @@ export function upper(value: string): string {
 const DAMAGE_SCALE = 1;
 const MIN_STAGE = -6;
 
-/** Gen 1 gives a starter about two HP per level */
+/** A starter gains about two HP per level */
 const HP_PER_LEVEL = 2;
 
 /**
- * Gary's EUDIMON per EUDIMON you send out: its type move, how often he uses it
+ * Kai's EUDIMON per EUDIMON you send out: its type move, how often he uses it
  * and its level. Tuned per matchup: with status moves first a starter wins
  * about two thirds of the battles, by attacking with move 1 alone a third at
- * most. Against Pikachu Gary sends a trained Bulbasaur that resists Thunder
- * Shock: Pikachu wins almost always, but only with all its moves revealed.
+ * most. Against Zaptero Kai sends a trained Ferndon that resists Thunder
+ * Shock: Zaptero wins almost always, but only with all its moves revealed.
  */
-const GARYS_EUDIMON: Record<EudimonId, { typeMove: string; chance: number; level: number }> = {
-  bulbasaur: { typeMove: 'Ember', chance: 0.2, level: STARTER_LEVEL },
-  charmander: { typeMove: 'Water Gun', chance: 0.3, level: STARTER_LEVEL },
-  squirtle: { typeMove: 'Vine Whip', chance: 0.1, level: STARTER_LEVEL },
-  pikachu: { typeMove: 'Vine Whip', chance: 0.7, level: 7 },
+const KAIS_EUDIMON: Record<EudimonId, { typeMove: string; chance: number; level: number }> = {
+  ferndon: { typeMove: 'Cinder Spit', chance: 0.2, level: STARTER_LEVEL },
+  cindrex: { typeMove: 'Jet Spray', chance: 0.3, level: STARTER_LEVEL },
+  ripplo: { typeMove: 'Frond Lash', chance: 0.1, level: STARTER_LEVEL },
+  zaptero: { typeMove: 'Frond Lash', chance: 0.7, level: 7 },
 };
-const GARYS_STATUS_CHANCE = 0.1;
+const KAIS_STATUS_CHANCE = 0.1;
 
 export type Side = 'you' | 'foe';
 
@@ -244,7 +273,7 @@ export function createBattle(player: PlayerEudimon): Battle {
   const rival = eudimon
     ? getStarter(eudimon.rival)
     : STARTERS[Math.floor(Math.random() * STARTERS.length)];
-  const level = eudimon ? GARYS_EUDIMON[eudimon.id].level : STARTER_LEVEL;
+  const level = eudimon ? KAIS_EUDIMON[eudimon.id].level : STARTER_LEVEL;
   return {
     player,
     rivalId: rival.id,
@@ -266,7 +295,7 @@ function fighter(name: string, level: number, types: EudimonType[], hp: number):
   return { name, level, types, hp, maxHp: hp, attackStage: 0, defenseStage: 0, seeded: false };
 }
 
-/** Gen 1 stat stage multiplier */
+/** Stat stage multiplier */
 function stageFactor(stage: number): number {
   return stage >= 0 ? (2 + stage) / 2 : 2 / (2 - stage);
 }
@@ -280,7 +309,7 @@ function damage(
   const stab = attacker.types.includes(move.type) ? 1.5 : 1;
   const factor = effectiveness(move.type, defender.types);
   const stats = stageFactor(attacker.attackStage) / stageFactor(defender.defenseStage);
-  // Gen 1 random factor between 217/255 and 1
+  // Random factor between 217/255 and 1
   const random = (217 + Math.random() * 38) / 255;
   return {
     amount: Math.max(1, Math.floor(base * stab * factor * stats * random * DAMAGE_SCALE)),
@@ -306,9 +335,9 @@ export function useMove(battle: Battle, side: Side, move: Move): BattleEvent[] {
     target.hp = Math.max(0, target.hp - amount);
     events.push({ type: 'hp', side: targetSide, hp: target.hp, maxHp: target.maxHp });
     if (factor > 1) {
-      events.push({ type: 'text', text: "It's super effective!" });
+      events.push({ type: 'text', text: 'It hit a weak spot!' });
     } else if (factor < 1) {
-      events.push({ type: 'text', text: "It's not very effective..." });
+      events.push({ type: 'text', text: 'It barely left a mark...' });
     }
   } else if (move.effect === 'attack-down' || move.effect === 'defense-down') {
     const stat = move.effect === 'attack-down' ? 'attackStage' : 'defenseStage';
@@ -334,7 +363,7 @@ export function useMove(battle: Battle, side: Side, move: Move): BattleEvent[] {
   return events;
 }
 
-/** Leech Seed drains 1/16 of the max HP at the end of every turn */
+/** Spore Drain drains 1/16 of the max HP at the end of every turn */
 export function endTurn(battle: Battle): BattleEvent[] {
   const events: BattleEvent[] = [];
   for (const side of ['you', 'foe'] as Side[]) {
@@ -347,7 +376,7 @@ export function endTurn(battle: Battle): BattleEvent[] {
     seeded.hp -= drain;
     seeder.hp = Math.min(seeder.maxHp, seeder.hp + drain);
     events.push(
-      { type: 'text', text: `LEECH SEED saps ${seeded.name}!` },
+      { type: 'text', text: `SPORE DRAIN saps ${seeded.name}!` },
       { type: 'hp', side, hp: seeded.hp, maxHp: seeded.maxHp },
       { type: 'hp', side: other(side), hp: seeder.hp, maxHp: seeder.maxHp },
       ...faintCheck(battle, side)
@@ -366,31 +395,31 @@ function faintCheck(battle: Battle, side: Side): BattleEvent[] {
 }
 
 /**
- * Gary mostly attacks, sometimes with his type move, and now and then he uses
+ * Kai mostly attacks, sometimes with his type move, and now and then he uses
  * his status move while it still works
  */
-export function garysMove(battle: Battle): Move {
+export function kaisMove(battle: Battle): Move {
   const rival = getStarter(battle.rivalId);
   const [attack, status] = rival.moves.slice(0, 2).map(findMove);
-  const garys = battle.player.eudimonId ? GARYS_EUDIMON[battle.player.eudimonId] : undefined;
+  const kais = battle.player.eudimonId ? KAIS_EUDIMON[battle.player.eudimonId] : undefined;
   const stat = status.effect === 'attack-down' ? battle.you.attackStage : battle.you.defenseStage;
   const roll = Math.random();
-  const chance = garys?.chance ?? 0;
-  if (garys && roll < chance) {
-    return findMove(garys.typeMove);
+  const chance = kais?.chance ?? 0;
+  if (kais && roll < chance) {
+    return findMove(kais.typeMove);
   }
-  return stat > MIN_STAGE && roll < chance + GARYS_STATUS_CHANCE ? status : attack;
+  return stat > MIN_STAGE && roll < chance + KAIS_STATUS_CHANCE ? status : attack;
 }
 
 export function knownMove(battle: Battle, slot: number): KnownMove | undefined {
   return battle.knownMoves.find((move) => move.slot === slot);
 }
 
-/** A full turn: your move first, then Gary's, then Leech Seed */
+/** A full turn: your move first, then Kai's, then Spore Drain */
 export function playTurn(battle: Battle, move: Move): BattleEvent[] {
   const events = useMove(battle, 'you', move);
   if (!battle.outcome) {
-    events.push(...useMove(battle, 'foe', garysMove(battle)));
+    events.push(...useMove(battle, 'foe', kaisMove(battle)));
   }
   if (!battle.outcome) {
     events.push(...endTurn(battle));
@@ -400,18 +429,18 @@ export function playTurn(battle: Battle, move: Move): BattleEvent[] {
 
 // --- Arena requests --------------------------------------------------------------------
 // Presentation configs in eudiplo-config/playground/presentation/eudimon-*.json. Wallets
-// answer with the first matching option, and a winner holds a starter and Pikachu, so
-// Pikachu has requests of its own and the player picks on the page.
+// answer with the first matching option, and a winner holds a starter and Zaptero, so
+// Zaptero has requests of its own and the player picks on the page.
 
-/** Which EUDIMON the player sends out: any starter, or Gary's Pikachu */
-export type SendOutChoice = 'starter' | 'pikachu';
+/** Which EUDIMON the player sends out: any starter, or Kai's Zaptero */
+export type SendOutChoice = 'starter' | 'zaptero';
 
 export const SEND_OUT_CONFIGS: Record<SendOutChoice, string> = {
   starter: 'eudimon-battle',
-  pikachu: 'eudimon-battle-pikachu',
+  zaptero: 'eudimon-battle-zaptero',
 };
 
 /** The move request matching the EUDIMON in battle */
 export function moveConfig(eudimonId: EudimonId | undefined, slot: number): string {
-  return eudimonId === PIKACHU.id ? `eudimon-pikachu-move-${slot}` : `eudimon-move-${slot}`;
+  return eudimonId === ZAPTERO.id ? `eudimon-zaptero-move-${slot}` : `eudimon-move-${slot}`;
 }

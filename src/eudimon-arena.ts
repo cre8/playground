@@ -4,7 +4,7 @@
  * The battle runs on the server, the browser only plays the returned events.
  * It sends the session id of every presentation, and the server reads the
  * disclosed claims from EUDIPLO itself: a move counts only if a completed
- * presentation of the matching config disclosed it. Damage and Gary's moves are
+ * presentation of the matching config disclosed it. Damage and Kai's moves are
  * rolled here, so a manipulated browser can neither win nor claim the reward
  * of a battle it did not win.
  *
@@ -17,7 +17,7 @@ import { randomUUID } from 'node:crypto';
 import {
   type Battle,
   type BattleEvent,
-  PIKACHU,
+  ZAPTERO,
   SEND_OUT_CONFIGS,
   STARTER_LEVEL,
   createBattle,
@@ -50,7 +50,7 @@ export interface ArenaSession {
 
 export interface ArenaDeps {
   getSession(sessionId: string): Promise<ArenaSession>;
-  /** Pre-authorized offer for the eudimon-pikachu credential with these claims */
+  /** Pre-authorized offer for the eudimon-zaptero credential with these claims */
   createRewardOffer(claims: Claims): Promise<{ uri: string; sessionId: string }>;
 }
 
@@ -207,7 +207,7 @@ async function revealMove(
   const claims = await presentedEudimon(deps, sessionId, [
     moveConfig(stored.battle.player.eudimonId, slot),
   ]);
-  // The session is spent even if Gary rejects the EUDIMON, the wallet has to answer anew
+  // The session is spent even if Kai rejects the EUDIMON, the wallet has to answer anew
   claimSession(sessionId, stored.id);
   const { player } = stored.battle;
   const nickname = upper(asText(claims.nickname) || asText(claims.species) || 'EUDIMON');
@@ -226,21 +226,21 @@ async function revealMove(
 
 function rewardClaims(): Claims {
   return {
-    species: PIKACHU.name,
-    nickname: upper(PIKACHU.name),
-    dex_number: PIKACHU.dex,
-    type: PIKACHU.types.join('/'),
+    species: ZAPTERO.name,
+    nickname: upper(ZAPTERO.name),
+    dex_number: ZAPTERO.dex,
+    type: ZAPTERO.types.join('/'),
     level: STARTER_LEVEL,
-    trainer_name: 'GARY',
+    trainer_name: 'KAI',
     trainer_id: '00002',
-    move_1: PIKACHU.moves[0],
-    move_2: PIKACHU.moves[1],
-    move_3: PIKACHU.moves[2],
-    move_4: PIKACHU.moves[3],
+    move_1: ZAPTERO.moves[0],
+    move_2: ZAPTERO.moves[1],
+    move_3: ZAPTERO.moves[2],
+    move_4: ZAPTERO.moves[3],
   };
 }
 
-/** One turn: a move Gary already knows, or a new one with the session that disclosed it */
+/** One turn: a move Kai already knows, or a new one with the session that disclosed it */
 async function takeTurn(deps: ArenaDeps, stored: StoredBattle, slot: number, sessionId: string) {
   if (!MOVE_SLOTS.includes(slot)) {
     throw new RefereeError('invalid-move', `There is no move ${slot}`, 400);
@@ -320,13 +320,13 @@ export function eudimonArena(deps: ArenaDeps): Router {
     })
   );
 
-  // Gary hands over his Pikachu, once per won battle
+  // Kai hands over his Zaptero, once per won battle
   router.post(
     '/battles/:id/reward',
     handle((req) => {
       const stored = getBattle(String(req.params.id));
       return serialize(stored, async () => {
-        if (stored.battle.outcome !== 'won' || stored.battle.player.eudimonId === PIKACHU.id) {
+        if (stored.battle.outcome !== 'won' || stored.battle.player.eudimonId === ZAPTERO.id) {
           throw new RefereeError('no-reward', 'There is no reward for this battle', 403);
         }
         stored.reward ??= await deps.createRewardOffer(rewardClaims());
