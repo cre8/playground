@@ -53,7 +53,7 @@ const USE_CASES: Record<string, { presentationConfigId: string; name: string }> 
     name: 'Bank Onboarding - Identity Verification',
   },
   'sim-activation': {
-    presentationConfigId: 'playground-pid',
+    presentationConfigId: 'sim-activation-pid',
     name: 'SIM Activation - Identity Verification (TKG §172)',
   },
   'museum-discount': {
@@ -73,7 +73,7 @@ const USE_CASES: Record<string, { presentationConfigId: string; name: string }> 
     name: 'Job Portal - Diploma and Identity Verification',
   },
   'masters-application': {
-    presentationConfigId: 'diploma-pid',
+    presentationConfigId: 'masters-application-diploma-pid',
     name: 'Masters Application - Diploma and Identity Verification',
   },
   'sports-shop': {
@@ -89,7 +89,7 @@ const USE_CASES: Record<string, { presentationConfigId: string; name: string }> 
     name: 'Supplier Onboarding - DATEV Company + PID',
   },
   'event-access': {
-    presentationConfigId: 'playground-pid',
+    presentationConfigId: 'event-access-pid',
     name: 'Event Access - PID Verification for Event Attestation',
   },
   'crisis-helper': {
