@@ -1,0 +1,189 @@
+{
+  "$schema": "https://eudiplo.dev/schemas/v6/PresentationConfigFile.schema.json",
+  "metadata": {
+    "generation": 1
+  },
+  "spec": {
+    "registration_cert": {
+      "privacy_policy": "https://example.com/privacy",
+      "purpose": [
+        {
+          "content": "Um Ihre Identität zu prüfen und Ihnen eine Eintrittsberechtigung für die Veranstaltung auszustellen",
+          "lang": "de"
+        },
+        {
+          "content": "To verify your identity and issue your event access attestation",
+          "lang": "en"
+        }
+      ]
+    },
+    "dcql_query": {
+      "credential_sets": [
+        {
+          "options": [
+            [
+              "pid-sd-jwt"
+            ],
+            [
+              "pid-mso-mdoc"
+            ]
+          ]
+        }
+      ],
+      "credentials": [
+        {
+          "claims": [
+            {
+              "path": [
+                "given_name"
+              ]
+            },
+            {
+              "path": [
+                "family_name"
+              ]
+            },
+            {
+              "path": [
+                "birthdate"
+              ]
+            },
+            {
+              "path": [
+                "address",
+                "street_address"
+              ]
+            },
+            {
+              "path": [
+                "address",
+                "postal_code"
+              ]
+            },
+            {
+              "path": [
+                "address",
+                "locality"
+              ]
+            },
+            {
+              "path": [
+                "address",
+                "country"
+              ]
+            },
+            {
+              "path": [
+                "nationalities"
+              ]
+            }
+          ],
+          "format": "dc+sd-jwt",
+          "id": "pid-sd-jwt",
+          "meta": {
+            "vct_values": [
+              "urn:eudi:pid:de:1"
+            ]
+          },
+          "trusted_authorities": [
+            {
+              "type": "etsi_tl",
+              "values": [
+                {
+                  "trustListId": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3"
+                },
+                {
+                  "url": "https://trustlists-sandbox.eudihub.de/pid-provider.jwt",
+                  "verifierX509Der": "MIIEyjCCArSgAwIBAgIIJeTjiEtogGgwCwYJKoZIhvcNAQENMIGBMQswCQYDVQQGEwJERTETMBEGA1UECgwKU0lHTjggR21iSDEXMBUGA1UECwwOVHJ1c3QgU2VydmljZXMxITAfBgNVBGEMGE5UUkRFLURFRDI2MDFWLkhSQjI3MTU3MzEhMB8GA1UEAwwYU0lHTjggVUFUIFFFUyBTRUFMIENBIDAyMB4XDTI2MDkwOTE0MjIxN1oXDTMxMDkwODE0MjIxN1owVTELMAkGA1UEBhMCREUxGjAYBgNVBAoMEUNvbW1vbiBDb2RlcyBHbWJIMQ4wDAYDVQRhDAVOVFJERTEaMBgGA1UEAwwRQ29tbW9uIENvZGVzIEdtYkgwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ01Nh+9vG+rcTJLfbYeLOJYNbhw05mDtocOcaRvuyXY+/lO3qnhZVS0EHPTLlI3rjjqlREhUgM/rFvAwepq8Njo4IBPjCCATowDgYDVR0PAQH/BAQDAgZAMAkGA1UdEwQCMAAwHQYDVR0OBBYEFDHelckkKde4CABozuinCZbj3CegMDMGA1UdIAQsMCowHQYLKwYBBAGDxlUBBAAwDjAMBggrBgEFBQcCARYAMAkGBwQAi+xAAQMwWwYIKwYBBQUHAQEETzBNMCYGCCsGAQUFBzABhhpodHRwOi8vb2NzcC1xLnVhdC5zaWduOC5ldTAjBggrBgEFBQcwAoYXaHR0cHM6Ly9zaWduOC5ldS90cnVzdC8wSwYIKwYBBQUHAQMEPzA9MAgGBgQAjkYBATAIBgYEAI5GAQQwEgYGBACORgEFMAgwBhYADAJERTATBgYEAI5GAQYwCQYHBACORgEGAjAfBgNVHSMEGDAWgBTUCi74G1ljfUZsShpFhz20Mqy1/zALBgkqhkiG9w0BAQ0DggIBAJqDeY2OmObmG0DbGZ7EYRYrRlvXAtm3+UeDgA8i09pU4Scd0AxUFepUH8oRPOsHl3awDN+lnXxyouCM07KR/YJZ/QHtjJ/BWlQF0KS9CEmJiACqRi3AOAYT2H7XhsTvavs50kn4V+/GsRYEhOzV+nq3djz2f9a7B5KKTXyamhb6VUyLnolNjjxldkPxwj3UJzsXuRlBnsmBDtNV5fwWICJuf5dADmk1P1/qZypVrPLQILVCnongn0yBDfQWtO0J794MTNQvrXC0QcORG0lAUeHUKIT4qnD2li+BGcEomUmmrfnu/ozWPwy9nty9ETZ4gmEal2UUaw1LvC44gdn++I/8bsG+ma3xPY6LQ2O9UIhEoM5/As9x7JvATgMDldM7Wdf1NE+2dO6M8HJDFL/VK+azx8+YWf1SV8vP2Xi0SDoxLnNvJBX7ZQDvdavTcgIbTCBK5C/pnCDoHy/8u2S+dTJmLQibl8LhNPmrNmy7NB8xJTC68Wz1slPCHQ3DBg/3GjwfR/yKhxWt6HaWpv5Rp5F4n2E45SEfXCx9DpZW7bqW5OUFKosk3OahEGuNsTy+5Zb7nsUmeQPHiGN/zAeqKxWAXRr0ubbuaKfmkK1bGh8fQYbzCRjurjK5PlIpp5dJMw6IqoI6gTbwDPRKKWpmkMxjRpvYIr5GuqgOYn3pHY96"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "claims": [
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "given_name"
+              ]
+            },
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "family_name"
+              ]
+            },
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "birth_date"
+              ]
+            },
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "resident_street"
+              ]
+            },
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "resident_postal_code"
+              ]
+            },
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "resident_city"
+              ]
+            },
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "resident_country"
+              ]
+            },
+            {
+              "intent_to_retain": false,
+              "path": [
+                "eu.europa.ec.eudi.pid.1",
+                "nationality"
+              ]
+            }
+          ],
+          "format": "mso_mdoc",
+          "id": "pid-mso-mdoc",
+          "meta": {
+            "doctype_value": "eu.europa.ec.eudi.pid.1"
+          },
+          "trusted_authorities": [
+            {
+              "type": "etsi_tl",
+              "values": [
+                {
+                  "trustListId": "580831bc-ef11-43f4-a3be-a2b6bf1b29a3"
+                },
+                {
+                  "url": "https://trustlists-sandbox.eudihub.de/pid-provider.jwt",
+                  "verifierX509Der": "MIIEyjCCArSgAwIBAgIIJeTjiEtogGgwCwYJKoZIhvcNAQENMIGBMQswCQYDVQQGEwJERTETMBEGA1UECgwKU0lHTjggR21iSDEXMBUGA1UECwwOVHJ1c3QgU2VydmljZXMxITAfBgNVBGEMGE5UUkRFLURFRDI2MDFWLkhSQjI3MTU3MzEhMB8GA1UEAwwYU0lHTjggVUFUIFFFUyBTRUFMIENBIDAyMB4XDTI2MDkwOTE0MjIxN1oXDTMxMDkwODE0MjIxN1owVTELMAkGA1UEBhMCREUxGjAYBgNVBAoMEUNvbW1vbiBDb2RlcyBHbWJIMQ4wDAYDVQRhDAVOVFJERTEaMBgGA1UEAwwRQ29tbW9uIENvZGVzIEdtYkgwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ01Nh+9vG+rcTJLfbYeLOJYNbhw05mDtocOcaRvuyXY+/lO3qnhZVS0EHPTLlI3rjjqlREhUgM/rFvAwepq8Njo4IBPjCCATowDgYDVR0PAQH/BAQDAgZAMAkGA1UdEwQCMAAwHQYDVR0OBBYEFDHelckkKde4CABozuinCZbj3CegMDMGA1UdIAQsMCowHQYLKwYBBAGDxlUBBAAwDjAMBggrBgEFBQcCARYAMAkGBwQAi+xAAQMwWwYIKwYBBQUHAQEETzBNMCYGCCsGAQUFBzABhhpodHRwOi8vb2NzcC1xLnVhdC5zaWduOC5ldTAjBggrBgEFBQcwAoYXaHR0cHM6Ly9zaWduOC5ldS90cnVzdC8wSwYIKwYBBQUHAQMEPzA9MAgGBgQAjkYBATAIBgYEAI5GAQQwEgYGBACORgEFMAgwBhYADAJERTATBgYEAI5GAQYwCQYHBACORgEGAjAfBgNVHSMEGDAWgBTUCi74G1ljfUZsShpFhz20Mqy1/zALBgkqhkiG9w0BAQ0DggIBAJqDeY2OmObmG0DbGZ7EYRYrRlvXAtm3+UeDgA8i09pU4Scd0AxUFepUH8oRPOsHl3awDN+lnXxyouCM07KR/YJZ/QHtjJ/BWlQF0KS9CEmJiACqRi3AOAYT2H7XhsTvavs50kn4V+/GsRYEhOzV+nq3djz2f9a7B5KKTXyamhb6VUyLnolNjjxldkPxwj3UJzsXuRlBnsmBDtNV5fwWICJuf5dADmk1P1/qZypVrPLQILVCnongn0yBDfQWtO0J794MTNQvrXC0QcORG0lAUeHUKIT4qnD2li+BGcEomUmmrfnu/ozWPwy9nty9ETZ4gmEal2UUaw1LvC44gdn++I/8bsG+ma3xPY6LQ2O9UIhEoM5/As9x7JvATgMDldM7Wdf1NE+2dO6M8HJDFL/VK+azx8+YWf1SV8vP2Xi0SDoxLnNvJBX7ZQDvdavTcgIbTCBK5C/pnCDoHy/8u2S+dTJmLQibl8LhNPmrNmy7NB8xJTC68Wz1slPCHQ3DBg/3GjwfR/yKhxWt6HaWpv5Rp5F4n2E45SEfXCx9DpZW7bqW5OUFKosk3OahEGuNsTy+5Zb7nsUmeQPHiGN/zAeqKxWAXRr0ubbuaKfmkK1bGh8fQYbzCRjurjK5PlIpp5dJMw6IqoI6gTbwDPRKKWpmkMxjRpvYIr5GuqgOYn3pHY96"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "id": "event-access-pid",
+    "description": "Full PID Verification - Identity check before issuing an event access attestation",
+    "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/event-access/?session={sessionId}",
+    "lifeTime": 300
+  }
+}

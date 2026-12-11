@@ -19,7 +19,7 @@
       ]
     },
     "id": "playground-pid",
-    "description": "Full PID Verification - Complete identity verification for KYC, SIM activation, and similar use cases",
+    "description": "Full PID Verification - Complete identity verification to open a bank account",
     "redirectUri": "${EUDIPLO_PLAYGROUND__URL:https://playground.eudi-wallet.org}/bank-onboarding/?session={sessionId}",
     "dcql_query": {
       "credential_sets": [
