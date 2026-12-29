@@ -149,7 +149,6 @@ const ISSUANCE_USE_CASES: Record<
     credentialConfigId: 'pid',
     name: 'Personal ID (PID)',
     flow: 'pre_authorized_code',
-    preferredAuthServer: config.mdlPreferredAuthServer,
   },
   'university-diploma': {
     credentialConfigId: 'university-diploma',
