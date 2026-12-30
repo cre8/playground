@@ -47,6 +47,8 @@ export interface IssuanceResult {
   uri: string;
   txCode?: string;
   cardId?: string;
+  /** Data for the DC API issuance request, missing if the server could not build it */
+  dcApiOffer?: Record<string, unknown>;
 }
 
 export interface InlineCredentialClaim {
@@ -489,4 +491,81 @@ export async function verifyWithDcApi(
 
   // Include sessionId in the result for debugging/logging
   return { ...result, sessionId: requestData.sessionId };
+}
+
+const DC_API_ISSUANCE_PROTOCOL = 'openid4vci-v1';
+
+/**
+ * Check if the browser supports issuance over the Digital Credentials API.
+ * Chrome 141 to 154 can say yes with issuance turned off, create() then rejects
+ * with NotSupportedError.
+ */
+export function isDcApiIssuanceAvailable(): boolean {
+  const digitalCredential = (
+    globalThis as {
+      DigitalCredential?: { userAgentAllowsProtocol?: (protocol: string) => boolean };
+    }
+  ).DigitalCredential;
+  return (
+    typeof navigator.credentials?.create === 'function' &&
+    digitalCredential?.userAgentAllowsProtocol?.(DC_API_ISSUANCE_PROTOCOL) === true
+  );
+}
+
+function dcApiIssuanceErrorMessage(error: unknown): string {
+  const name = error instanceof Error ? error.name : '';
+  if (name === 'NotAllowedError') {
+    return 'Cancelled, or no wallet on this device can receive the credential.';
+  }
+  if (name === 'NotSupportedError') {
+    return 'This browser does not support issuance over the DC API yet.';
+  }
+  return `DC API request failed: ${error instanceof Error ? error.message : String(error)}`;
+}
+
+/**
+ * Add a button that hands the credential offer to a wallet through the browser.
+ * The offer stays the one of the QR code, so waitForSession() sees the result.
+ * Does nothing if the browser or the server has no support.
+ * @param container - Element with the wallet link, the button is appended to it
+ */
+export function addDcApiIssuanceButton(
+  container: HTMLElement,
+  dcApiOffer: Record<string, unknown> | undefined,
+  className = 'btn btn-secondary'
+): void {
+  if (!dcApiOffer || !isDcApiIssuanceAvailable()) {
+    return;
+  }
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = `${className} dc-api-issue-btn`;
+  button.textContent = 'Add with browser wallet (DC API)';
+
+  const hint = document.createElement('p');
+  hint.className = 'dc-api-issue-hint';
+  hint.setAttribute('role', 'status');
+
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    hint.textContent = 'Opening wallet...';
+    try {
+      // The browser wants a fresh click, so nothing may be awaited before create()
+      await navigator.credentials.create({
+        digital: {
+          requests: [{ protocol: DC_API_ISSUANCE_PROTOCOL, data: dcApiOffer }],
+        },
+      } as CredentialCreationOptions);
+      // Only says that the wallet took the offer, the session tells when it is issued
+      hint.textContent =
+        'Your wallet received the offer. Waiting for it to fetch the credential...';
+    } catch (error) {
+      console.error('DC API issuance failed', error);
+      hint.textContent = `${dcApiIssuanceErrorMessage(error)} You can still use the other options.`;
+    }
+    button.disabled = false;
+  });
+
+  container.append(button, hint);
 }

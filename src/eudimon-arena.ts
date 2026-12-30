@@ -48,10 +48,16 @@ export interface ArenaSession {
   credentials?: Array<Record<string, unknown>>;
 }
 
+export interface RewardOffer {
+  uri: string;
+  sessionId: string;
+  dcApiOffer?: Record<string, unknown>;
+}
+
 export interface ArenaDeps {
   getSession(sessionId: string): Promise<ArenaSession>;
   /** Pre-authorized offer for the eudimon-zaptero credential with these claims */
-  createRewardOffer(claims: Claims): Promise<{ uri: string; sessionId: string }>;
+  createRewardOffer(claims: Claims): Promise<RewardOffer>;
 }
 
 /** Why the referee did not accept a request, the browser shows a matching text */
@@ -84,7 +90,7 @@ interface StoredBattle {
   createdAt: number;
   /** Requests of a battle run one after the other */
   queue: Promise<unknown>;
-  reward?: { uri: string; sessionId: string };
+  reward?: RewardOffer;
 }
 
 const battles = new Map<string, StoredBattle>();

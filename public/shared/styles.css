@@ -321,6 +321,21 @@ header .badge {
   text-decoration: none;
 }
 
+.btn.dc-api-issue-btn {
+  display: block;
+  margin: 0.75rem auto 0;
+}
+
+.dc-api-issue-hint {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.dc-api-issue-hint:empty {
+  display: none;
+}
+
 .same-device-btn svg {
   flex-shrink: 0;
 }

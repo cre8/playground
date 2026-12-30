@@ -55,6 +55,7 @@ export interface TurnResult {
 export interface RewardOffer {
   uri: string;
   sessionId: string;
+  dcApiOffer?: Record<string, unknown>;
 }
 
 /** The referee did not accept a request, `reason` tells why (see Rejection in src/eudimon-arena.ts) */

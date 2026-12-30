@@ -462,7 +462,19 @@ a {
 
 .wallet-link {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: center;
+}
+
+.dc-api-issue-hint {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.dc-api-issue-hint:empty {
+  display: none;
 }
 
 .pin-box {

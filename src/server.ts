@@ -284,6 +284,82 @@ async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
+interface IssuanceOffer {
+  uri: string;
+  sessionId: string;
+  /** Request data for navigator.credentials.create(), missing if it could not be built */
+  dcApiOffer?: Record<string, unknown>;
+}
+
+// Load a metadata document of an issuer or authorization server. The ones EUDIPLO
+// hosts are read from EUDIPLO_URL, its public URL may not be reachable from here
+async function fetchMetadata(
+  wellKnown: string,
+  issuer: string,
+  credentialIssuer: string
+): Promise<Record<string, unknown>> {
+  const { origin, pathname } = new URL(issuer);
+  const base =
+    origin === new URL(credentialIssuer).origin ? config.eudiploUrl.replace(/\/+$/, '') : origin;
+  const response = await fetch(`${base}/.well-known/${wellKnown}${pathname.replace(/\/$/, '')}`, {
+    headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) {
+    throw new Error(`Metadata of ${issuer} answered HTTP ${response.status}`);
+  }
+  return (await response.json()) as Record<string, unknown>;
+}
+
+// Build the DC API request data (protocol openid4vci-v1): the credential offer by
+// value plus the metadata, which wallets read from the request instead of fetching
+// it. The offer comes from the session, because fetching the credential_offer_uri
+// would use it up and break the QR code.
+async function buildDcApiOffer(sessionId: string): Promise<Record<string, unknown> | undefined> {
+  try {
+    const { offer } = await getClient().getSession(sessionId);
+    if (!offer) {
+      throw new Error('The session has no credential offer');
+    }
+    const credentialIssuer = offer.credential_issuer as string;
+    const offeredIds = offer.credential_configuration_ids as string[];
+    const grants = (offer.grants ?? {}) as Record<string, { authorization_server?: string }>;
+
+    const issuerMetadata = await fetchMetadata(
+      'openid-credential-issuer',
+      credentialIssuer,
+      credentialIssuer
+    );
+    const authorizationServer =
+      Object.values(grants).find((grant) => grant.authorization_server)?.authorization_server ??
+      (issuerMetadata.authorization_servers as string[] | undefined)?.[0] ??
+      credentialIssuer;
+    const authorizationServerMetadata = await fetchMetadata(
+      'oauth-authorization-server',
+      authorizationServer,
+      credentialIssuer
+    );
+
+    return {
+      ...offer,
+      credential_issuer_metadata: {
+        ...issuerMetadata,
+        // Only the offered credentials, to keep the request small
+        credential_configurations_supported: Object.fromEntries(
+          Object.entries(
+            (issuerMetadata.credential_configurations_supported ?? {}) as Record<string, unknown>
+          ).filter(([id]) => offeredIds.includes(id))
+        ),
+      },
+      authorization_server_metadata: authorizationServerMetadata,
+    };
+  } catch (error) {
+    // The QR code and the wallet link work without it
+    console.warn('No DC API request for the credential offer:', error);
+    return undefined;
+  }
+}
+
 async function createIssuanceOffer(options: {
   credentialConfigurationIds: string[];
   claims?: Record<string, Record<string, unknown>>;
@@ -291,7 +367,7 @@ async function createIssuanceOffer(options: {
   flow: FlowType;
   txCode?: string;
   authorizationServer?: string;
-}): Promise<{ uri: string; sessionId: string }> {
+}): Promise<IssuanceOffer> {
   await getClient().authenticate();
 
   const credentialClaims =
@@ -326,6 +402,7 @@ async function createIssuanceOffer(options: {
   return {
     uri: response.data.uri,
     sessionId: response.data.session,
+    dcApiOffer: await buildDcApiOffer(response.data.session),
   };
 }
 
@@ -452,7 +529,7 @@ app.post('/api/issue', async (req: Request, res: Response) => {
         : undefined);
 
     // Create the issuance offer
-    const { uri, sessionId } = await withRetry(() =>
+    const { uri, sessionId, dcApiOffer } = await withRetry(() =>
       createIssuanceOffer({
         credentialConfigurationIds: [issuanceUseCase.credentialConfigId],
         credentialClaims: effectiveCredentialClaims,
@@ -466,6 +543,7 @@ app.post('/api/issue', async (req: Request, res: Response) => {
       uri,
       sessionId,
       txCode,
+      dcApiOffer,
       cardId:
         credentialId === 'honorary-engagement-card' ? String(claimPayload.card_id) : undefined,
     });

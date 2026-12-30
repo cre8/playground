@@ -5,6 +5,7 @@
  */
 
 import {
+  addDcApiIssuanceButton,
   createIssuanceOffer,
   generateVerificationUI,
   waitForSession,
@@ -243,6 +244,7 @@ async function handleGetCredential(): Promise<void> {
     // Show issuance section with QR code
     showSection(issuanceSection);
     await generateVerificationUI(qrCodeDiv, sameDeviceLink, result.uri);
+    addDcApiIssuanceButton(sameDeviceLink, result.dcApiOffer);
     statusText.textContent = 'Scan the QR code with your EUDI Wallet';
 
     // Wait for issuance to complete
