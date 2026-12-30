@@ -5,6 +5,7 @@
  */
 
 import {
+  addDcApiIssuanceButton,
   createIssuanceOffer,
   generateVerificationUI,
   waitForSession,
@@ -168,6 +169,7 @@ async function handleRegister(useSecure: boolean): Promise<void> {
     displaySessionIdInQrSection(result.sessionId);
 
     await generateVerificationUI(qrCodeDiv, sameDeviceLink, result.uri);
+    addDcApiIssuanceButton(sameDeviceLink, result.dcApiOffer);
 
     // Show transaction code if using secure flow
     if (useSecure && result.txCode) {

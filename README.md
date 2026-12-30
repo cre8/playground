@@ -82,6 +82,14 @@ so a third-party site cannot get a request bound to its own origin and relay a
 wallet response into a playground session. Set it to the URL users open, for
 example `PUBLIC_URL=https://playground.example.com`.
 
+The issuance pages also offer the credential over the DC API
+(`navigator.credentials.create()` with the protocol `openid4vci-v1`) when the
+browser supports it, which Chrome does by default since version 155. The request
+holds the same credential offer as the QR code, plus the issuer and authorization
+server metadata that wallets read from the request. The playground server reads
+the offer from the EUDIPLO session, so its client needs the role `issuance:offer`,
+and the metadata from `EUDIPLO_URL`.
+
 For local development, create a `.env` file:
 
 ```bash

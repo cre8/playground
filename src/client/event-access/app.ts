@@ -5,6 +5,7 @@
 
 import {
   createVerificationRequest,
+  addDcApiIssuanceButton,
   createIssuanceOffer,
   generateVerificationUI,
   waitForSession,
@@ -196,6 +197,7 @@ async function issueAttestation(pidSession: Session): Promise<void> {
 
     // Generate QR code for attestation issuance (polling detects completion, no redirect needed)
     await generateVerificationUI(qrCodeDiv, sameDeviceLink, issuanceOffer.uri);
+    addDcApiIssuanceButton(sameDeviceLink, issuanceOffer.dcApiOffer);
 
     statusText.textContent = 'Scan QR code with your wallet to receive event attestation...';
 

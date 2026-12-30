@@ -5,7 +5,13 @@
  * (eudimon-<starter>), so the wallet shows a card with the right EUDIMON.
  */
 
-import { createIssuanceOffer, generateQRCode, waitForSession, getElement } from '../shared/utils';
+import {
+  addDcApiIssuanceButton,
+  createIssuanceOffer,
+  generateQRCode,
+  waitForSession,
+  getElement,
+} from '../shared/utils';
 import {
   Dialog,
   STARTERS,
@@ -218,6 +224,7 @@ async function issue(): Promise<void> {
     qrFrame.classList.remove('hidden');
     await generateQRCode(qrCode, result.uri);
     renderWalletLink(walletLink, result.uri);
+    addDcApiIssuanceButton(walletLink, result.dcApiOffer, 'gb-btn');
     if (result.txCode) {
       pinValue.textContent = result.txCode;
       pinBox.classList.remove('hidden');

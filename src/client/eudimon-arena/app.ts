@@ -12,6 +12,7 @@
  */
 
 import {
+  addDcApiIssuanceButton,
   createVerificationRequest,
   generateQRCode,
   waitForSession,
@@ -760,6 +761,7 @@ async function offerReward(current: BattleState): Promise<void> {
     signal.throwIfAborted();
     await generateQRCode(rewardQr, offer.uri);
     renderWalletLink(rewardLink, offer.uri);
+    addDcApiIssuanceButton(rewardLink, offer.dcApiOffer, 'gb-btn');
     setRewardStatus('Waiting for your wallet...');
     await waitForSession(offer.sessionId, {
       flow: 'issuance',

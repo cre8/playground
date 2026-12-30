@@ -5,6 +5,7 @@
  */
 
 import {
+  addDcApiIssuanceButton,
   createIssuanceOffer,
   generateVerificationUI,
   waitForSession,
@@ -136,6 +137,7 @@ async function handleIssue(useTxCode: boolean): Promise<void> {
 
     showSection(issuanceSection);
     await generateVerificationUI(qrCodeDiv, sameDeviceLink, result.uri);
+    addDcApiIssuanceButton(sameDeviceLink, result.dcApiOffer);
 
     if (useTxCode && result.txCode) {
       txCodeValue.textContent = result.txCode;
