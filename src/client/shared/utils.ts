@@ -541,7 +541,7 @@ export function addDcApiIssuanceButton(
   const button = document.createElement('button');
   button.type = 'button';
   button.className = `${className} dc-api-issue-btn`;
-  button.textContent = 'Add with browser wallet (DC API)';
+  button.textContent = 'Use DC API';
 
   const hint = document.createElement('p');
   hint.className = 'dc-api-issue-hint';
